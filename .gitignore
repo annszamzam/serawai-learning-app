@@ -188,3 +188,32 @@ htmlcov/
 #
 # android/app/google-services.json
 # =========================================================
+# ==========================================
+# LOCAL / TEMPORARY FILES
+# ==========================================
+lib.zip
+devtools_options.yaml
+
+# ==========================================
+# SECRET FILES
+# ==========================================
+.env
+.env.*
+!.env.example
+
+**/serviceAccountKey.json
+**/*service-account*.json
+
+# Python environment
+nlp_backend/.venv/
+**/__pycache__/
+*.pyc
+
+# Android signing
+android/key.properties
+*.jks
+*.keystore
+
+# Build
+build/
+.dart_tool/

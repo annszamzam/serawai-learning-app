@@ -6,60 +6,36 @@ import '../models/question_model.dart';
 import '../models/vocabulary_model.dart';
 
 class PantunService {
-  final FirebaseFirestore _firestore =
-      FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   // =====================================
   // MENGAMBIL SEMUA PANTUN AKTIF
   // =====================================
 
-Future<List<PantunModel>>
-    getPantunByCategory(
-  String categoryId,
-) async {
-  try {
-    final snapshot = await _firestore
-        .collection('pantun')
-        .where(
-          'categoryId',
-          isEqualTo: categoryId,
-        )
-        .where(
-          'isActive',
-          isEqualTo: true,
-        )
-        .get();
+  Future<List<PantunModel>> getPantunByCategory(String categoryId) async {
+    try {
+      final snapshot = await _firestore
+          .collection('pantun')
+          .where('categoryId', isEqualTo: categoryId)
+          .where('isActive', isEqualTo: true)
+          .get();
 
-    final pantunList = snapshot.docs
-        .map(
-          (doc) => PantunModel.fromMap(
-            doc.id,
-            doc.data(),
-          ),
-        )
-        .toList();
+      final pantunList = snapshot.docs
+          .map((doc) => PantunModel.fromMap(doc.id, doc.data()))
+          .toList();
 
-    pantunList.sort(
-      (a, b) =>
-          a.orderInCategory.compareTo(
-        b.orderInCategory,
-      ),
-    );
+      pantunList.sort((a, b) => a.orderInCategory.compareTo(b.orderInCategory));
 
-    debugPrint(
-      'Pantun kategori $categoryId: '
-      '${pantunList.length}',
-    );
-
-    return pantunList;
-  } catch (e) {
-    debugPrint(
-      'ERROR GET PANTUN BY CATEGORY: $e',
-    );
-
-      throw Exception(
-        'Gagal mengambil data pantun: $e',
+      debugPrint(
+        'Pantun kategori $categoryId: '
+        '${pantunList.length}',
       );
+
+      return pantunList;
+    } catch (e) {
+      debugPrint('ERROR GET PANTUN BY CATEGORY: $e');
+
+      throw Exception('Gagal mengambil data pantun: $e');
     }
   }
 
@@ -67,9 +43,7 @@ Future<List<PantunModel>>
   // MENGAMBIL SATU PANTUN
   // =====================================
 
-  Future<PantunModel?> getPantunById(
-    String pantunId,
-  ) async {
+  Future<PantunModel?> getPantunById(String pantunId) async {
     try {
       final document = await _firestore
           .collection('pantun')
@@ -86,18 +60,11 @@ Future<List<PantunModel>>
         return null;
       }
 
-      return PantunModel.fromMap(
-        document.id,
-        data,
-      );
+      return PantunModel.fromMap(document.id, data);
     } catch (e) {
-      debugPrint(
-        'ERROR GET PANTUN BY ID: $e',
-      );
+      debugPrint('ERROR GET PANTUN BY ID: $e');
 
-      throw Exception(
-        'Gagal mengambil pantun: $e',
-      );
+      throw Exception('Gagal mengambil pantun: $e');
     }
   }
 
@@ -105,9 +72,7 @@ Future<List<PantunModel>>
   // MENGAMBIL QUESTIONS
   // =====================================
 
-  Future<List<QuestionModel>> getQuestions(
-    String pantunId,
-  ) async {
+  Future<List<QuestionModel>> getQuestions(String pantunId) async {
     try {
       final snapshot = await _firestore
           .collection('pantun')
@@ -121,27 +86,16 @@ Future<List<PantunModel>>
       );
 
       final questions = snapshot.docs
-          .map(
-            (doc) => QuestionModel.fromMap(
-              doc.id,
-              doc.data(),
-            ),
-          )
+          .map((doc) => QuestionModel.fromMap(doc.id, doc.data()))
           .toList();
 
-      questions.sort(
-        (a, b) => a.id.compareTo(b.id),
-      );
+      questions.sort((a, b) => a.id.compareTo(b.id));
 
       return questions;
     } catch (e) {
-      debugPrint(
-        'ERROR GET QUESTIONS: $e',
-      );
+      debugPrint('ERROR GET QUESTIONS: $e');
 
-      throw Exception(
-        'Gagal mengambil soal: $e',
-      );
+      throw Exception('Gagal mengambil soal: $e');
     }
   }
 
@@ -149,9 +103,7 @@ Future<List<PantunModel>>
   // MENGAMBIL VOCABULARY
   // =====================================
 
-  Future<List<VocabularyModel>> getVocabulary(
-    String pantunId,
-  ) async {
+  Future<List<VocabularyModel>> getVocabulary(String pantunId) async {
     try {
       final snapshot = await _firestore
           .collection('pantun')
@@ -165,27 +117,16 @@ Future<List<PantunModel>>
       );
 
       final vocabularyList = snapshot.docs
-          .map(
-            (doc) => VocabularyModel.fromMap(
-              doc.id,
-              doc.data(),
-            ),
-          )
+          .map((doc) => VocabularyModel.fromMap(doc.id, doc.data()))
           .toList();
 
-      vocabularyList.sort(
-        (a, b) => a.id.compareTo(b.id),
-      );
+      vocabularyList.sort((a, b) => a.id.compareTo(b.id));
 
       return vocabularyList;
     } catch (e) {
-      debugPrint(
-        'ERROR GET VOCABULARY: $e',
-      );
+      debugPrint('ERROR GET VOCABULARY: $e');
 
-      throw Exception(
-        'Gagal mengambil kosakata: $e',
-      );
+      throw Exception('Gagal mengambil kosakata: $e');
     }
   }
 }

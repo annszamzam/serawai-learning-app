@@ -13,9 +13,7 @@ class NlpService {
   String get baseUrl {
     // Jika diberikan lewat --dart-define,
     // gunakan URL tersebut.
-    const customUrl = String.fromEnvironment(
-      'NLP_BASE_URL',
-    );
+    const customUrl = String.fromEnvironment('NLP_BASE_URL');
 
     if (customUrl.isNotEmpty) {
       return customUrl;
@@ -27,8 +25,7 @@ class NlpService {
     }
 
     // Android Emulator
-    if (defaultTargetPlatform ==
-        TargetPlatform.android) {
+    if (defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2:8000';
     }
 
@@ -47,37 +44,22 @@ class NlpService {
     required String targetRhyme,
   }) async {
     try {
-      final uri = Uri.parse(
-        '$baseUrl/analyze',
-      );
+      final uri = Uri.parse('$baseUrl/analyze');
 
-      debugPrint(
-        'Menghubungi NLP API: $uri',
-      );
+      debugPrint('Menghubungi NLP API: $uri');
 
       final response = await http
           .post(
             uri,
-            headers: {
-              'Content-Type':
-                  'application/json',
-            },
+            headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
-              'template':
-                  template,
-              'userAnswer':
-                  userAnswer,
-              'referenceAnswer':
-                  referenceAnswer,
-              'targetRhyme':
-                  targetRhyme,
+              'template': template,
+              'userAnswer': userAnswer,
+              'referenceAnswer': referenceAnswer,
+              'targetRhyme': targetRhyme,
             }),
           )
-          .timeout(
-            const Duration(
-              seconds: 30,
-            ),
-          );
+          .timeout(const Duration(seconds: 30));
 
       debugPrint(
         'NLP Status Code: '
@@ -97,25 +79,15 @@ class NlpService {
         );
       }
 
-      final decoded =
-          jsonDecode(
-        response.body,
-      );
+      final decoded = jsonDecode(response.body);
 
-      if (decoded
-          is! Map<String, dynamic>) {
-        throw Exception(
-          'Format response NLP tidak valid.',
-        );
+      if (decoded is! Map<String, dynamic>) {
+        throw Exception('Format response NLP tidak valid.');
       }
 
-      return NlpResultModel.fromMap(
-        decoded,
-      );
+      return NlpResultModel.fromMap(decoded);
     } catch (e) {
-      debugPrint(
-        'ERROR NLP SERVICE: $e',
-      );
+      debugPrint('ERROR NLP SERVICE: $e');
 
       rethrow;
     }

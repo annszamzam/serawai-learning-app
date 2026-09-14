@@ -5,8 +5,6 @@ import '../controllers/materi_controller.dart';
 class MateriBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<MateriController>(
-      () => MateriController(),
-    );
+    Get.lazyPut<MateriController>(() => MateriController());
   }
 }

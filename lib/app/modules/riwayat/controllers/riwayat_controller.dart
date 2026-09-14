@@ -1,21 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../../data/models/latihan_history_model.dart';
 import '../../../data/services/history_service.dart';
-import '../../../routes/app_routes.dart';
 
-class RiwayatController
-    extends GetxController {
-  final HistoryService _historyService =
-      Get.find<HistoryService>();
+class RiwayatController extends GetxController {
+  // =====================================
+  // SERVICE
+  // =====================================
+
+  final HistoryService _historyService = Get.find<HistoryService>();
 
   // =====================================
   // STATE
   // =====================================
 
-  final histories =
-      <LatihanHistoryModel>[].obs;
+  final histories = <LatihanHistoryModel>[].obs;
 
   final isLoading = false.obs;
 
@@ -33,7 +33,7 @@ class RiwayatController
   }
 
   // =====================================
-  // LOAD
+  // LOAD HISTORY
   // =====================================
 
   Future<void> loadHistories() async {
@@ -42,87 +42,43 @@ class RiwayatController
 
       errorMessage.value = '';
 
-      final result =
-          await _historyService
-              .getHistories();
+      final result = await _historyService.getHistories();
 
-      histories.assignAll(
-        result,
-      );
-    } catch (e) {
-      errorMessage.value =
-          'Gagal mengambil riwayat latihan.';
+      histories.assignAll(result);
 
       debugPrint(
-        'ERROR LOAD HISTORIES: $e',
+        'Riwayat dimuat: '
+        '${histories.length}',
       );
+    } catch (e) {
+      errorMessage.value = 'Gagal mengambil riwayat latihan.';
+
+      debugPrint('ERROR LOAD HISTORY: $e');
     } finally {
       isLoading.value = false;
     }
   }
 
   // =====================================
-  // REFRESH
-  // =====================================
-
-  Future<void> refreshHistories() async {
-    await loadHistories();
-  }
-
-  // =====================================
   // TOTAL LATIHAN
   // =====================================
 
-  int get totalLatihan {
-    return histories.length;
-  }
+  int get totalLatihan => histories.length;
 
   // =====================================
-  // TOTAL BENAR
+  // TOTAL PANTUN UNIK
   // =====================================
 
-  int get totalBenar {
-    return histories.fold(
-      0,
-      (
-        total,
-        history,
-      ) =>
-          total +
-          history.correctCount,
-    );
-  }
+  int get totalPantunDipelajari {
+    final pantunIds = <String>{};
 
-  // =====================================
-  // TOTAL SALAH
-  // =====================================
+    for (final history in histories) {
+      if (history.pantunId.isNotEmpty) {
+        pantunIds.add(history.pantunId);
+      }
+    }
 
-  int get totalSalah {
-    return histories.fold(
-      0,
-      (
-        total,
-        history,
-      ) =>
-          total +
-          history.wrongCount,
-    );
-  }
-
-  // =====================================
-  // TOTAL SOAL
-  // =====================================
-
-  int get totalSoal {
-    return histories.fold(
-      0,
-      (
-        total,
-        history,
-      ) =>
-          total +
-          history.totalQuestions,
-    );
+    return pantunIds.length;
   }
 
   // =====================================
@@ -134,52 +90,13 @@ class RiwayatController
       return 0;
     }
 
-    final total =
-        histories.fold<double>(
-      0,
-      (
-        sum,
-        history,
-      ) =>
-          sum + history.score,
-    );
+    double total = 0;
 
-    return total /
-        histories.length;
-  }
-
-  // =====================================
-  // AKURASI
-  // =====================================
-
-  double get accuracy {
-    if (totalSoal == 0) {
-      return 0;
+    for (final history in histories) {
+      total += history.score;
     }
 
-    return totalBenar /
-        totalSoal *
-        100;
-  }
-
-  // =====================================
-  // PANTUN UNIK
-  // =====================================
-
-  int get totalPantunDipelajari {
-    final pantunIds =
-        histories
-            .map(
-              (history) =>
-                  history.pantunId,
-            )
-            .where(
-              (id) =>
-                  id.isNotEmpty,
-            )
-            .toSet();
-
-    return pantunIds.length;
+    return total / histories.length;
   }
 
   // =====================================
@@ -191,14 +108,11 @@ class RiwayatController
       return 0;
     }
 
-    double highest = 0;
+    double highest = histories.first.score;
 
-    for (final history
-        in histories) {
-      if (history.score >
-          highest) {
-        highest =
-            history.score;
+    for (final history in histories) {
+      if (history.score > highest) {
+        highest = history.score;
       }
     }
 
@@ -206,15 +120,82 @@ class RiwayatController
   }
 
   // =====================================
-  // BUKA DETAIL
+  // TOTAL BENAR
   // =====================================
 
-  void openHistory(
-    LatihanHistoryModel history,
-  ) {
-    Get.toNamed(
-      Routes.riwayatDetail,
-      arguments: history,
-    );
+  int get totalBenar {
+    int total = 0;
+
+    for (final history in histories) {
+      total += history.correctCount;
+    }
+
+    return total;
+  }
+
+  // =====================================
+  // TOTAL SALAH
+  // =====================================
+
+  int get totalSalah {
+    int total = 0;
+
+    for (final history in histories) {
+      total += history.wrongCount;
+    }
+
+    return total;
+  }
+
+  // =====================================
+  // AKURASI USER
+  // =====================================
+
+  double get accuracy {
+    final totalAnswers = totalBenar + totalSalah;
+
+    if (totalAnswers == 0) {
+      return 0;
+    }
+
+    return totalBenar / totalAnswers * 100;
+  }
+
+  // =====================================
+  // STATISTIK MODE JAWABAN
+  // =====================================
+
+  int get multipleChoiceAttempts {
+    return histories
+        .where((history) => history.answerMode == 'multiple_choice')
+        .length;
+  }
+
+  int get textInputAttempts {
+    return histories
+        .where((history) => history.answerMode == 'text_input')
+        .length;
+  }
+
+  // =====================================
+  // STATISTIK TINGKAT
+  // =====================================
+
+  int get pemulaAttempts {
+    return histories
+        .where((history) => history.difficultyLevel == 'pemula')
+        .length;
+  }
+
+  int get menengahAttempts {
+    return histories
+        .where((history) => history.difficultyLevel == 'menengah')
+        .length;
+  }
+
+  int get mahirAttempts {
+    return histories
+        .where((history) => history.difficultyLevel == 'mahir')
+        .length;
   }
 }

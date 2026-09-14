@@ -4,167 +4,354 @@ import 'package:get/get.dart';
 import '../../../data/models/answer_history_model.dart';
 import '../../../data/models/latihan_history_model.dart';
 
-class RiwayatDetailView
-    extends StatelessWidget {
-  const RiwayatDetailView({
-    super.key,
-  });
+class RiwayatDetailView extends StatelessWidget {
+  const RiwayatDetailView({super.key});
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
-    final argument =
-        Get.arguments;
+  Widget build(BuildContext context) {
+    final arguments = Get.arguments;
 
-    if (argument
-        is! LatihanHistoryModel) {
-      return const Scaffold(
-        body: Center(
-          child: Text(
-            'Data riwayat tidak ditemukan.',
-          ),
-        ),
-      );
+    // =====================================
+    // VALIDASI DATA
+    // =====================================
+
+    if (arguments is! LatihanHistoryModel) {
+      return _buildInvalidData(context);
     }
 
-    final history =
-        argument;
+    final history = arguments;
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
+      backgroundColor: colors.surface,
+
+      // =====================================
+      // APP BAR
+      // =====================================
       appBar: AppBar(
-        title:
-            const Text(
-          'Detail Riwayat',
+        elevation: 0,
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
+          'Riwayat Belajagh',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        centerTitle: true,
       ),
 
-      body: ListView(
-        padding:
-            const EdgeInsets.all(
-          16,
-        ),
+      // =====================================
+      // BODY
+      // =====================================
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // =================================
+                    // SUMMARY
+                    // =================================
+                    _buildSummary(context, history),
 
+                    const SizedBox(height: 30),
+
+                    // =================================
+                    // DETAIL JAWABAN
+                    // =================================
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.fact_check_outlined,
+                          size: 22,
+                          color: colors.primary,
+                        ),
+
+                        const SizedBox(width: 9),
+
+                        Text(
+                          'Rincian Jawaban',
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(fontWeight: FontWeight.w900),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    Text(
+                      'Liat hasil tiap soal yang udim dikerjau.',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+
+                    const SizedBox(height: 18),
+
+                    if (history.answers.isEmpty)
+                      _buildNoAnswerDetail(context)
+                    else
+                      ...List.generate(history.answers.length, (index) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _buildAnswerCard(
+                            context: context,
+                            answer: history.answers[index],
+                            questionNumber: index + 1,
+                          ),
+                        );
+                      }),
+
+                    const SizedBox(height: 22),
+
+                    // =================================
+                    // FOOTER
+                    // =================================
+                    _buildFooter(context),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // =====================================
+  // SUMMARY
+  // =====================================
+
+  Widget _buildSummary(BuildContext context, LatihanHistoryModel history) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final passed = history.score >= 70;
+
+    final accuracy = history.totalQuestions <= 0
+        ? 0.0
+        : history.correctCount / history.totalQuestions * 100;
+
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: passed ? colors.primaryContainer : colors.errorContainer,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // =================================
-          // INFO HASIL
+          // TITLE + STATUS
           // =================================
-
-          Card(
-            child: Padding(
-              padding:
-                  const EdgeInsets.all(
-                18,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(
+                  Icons.auto_stories_rounded,
+                  size: 25,
+                  color: passed ? colors.primary : colors.error,
+                ),
               ),
 
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment
-                        .stretch,
+              const SizedBox(width: 13),
 
-                children: [
-                  Text(
-                    history.pantunTitle,
-
-                    style:
-                        const TextStyle(
-                      fontSize: 21,
-                      fontWeight:
-                          FontWeight.bold,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      history.pantunTitle.isEmpty
+                          ? 'Latihan Pantun'
+                          : history.pantunTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        height: 1.2,
+                        color: passed
+                            ? colors.onPrimaryContainer
+                            : colors.onErrorContainer,
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(
-                    height: 5,
-                  ),
+                    if (history.kategori.isNotEmpty) ...[
+                      const SizedBox(height: 4),
 
-                  Text(
-                    'Kategori: '
-                    '${history.kategori}',
-                  ),
-
-                  const Divider(
-                    height: 28,
-                  ),
-
-                  Row(
-                    mainAxisAlignment:
-                        MainAxisAlignment
-                            .spaceAround,
-
-                    children: [
-                      _resultItem(
-                        'Nilai',
-                        history.score
-                            .toStringAsFixed(
-                          0,
+                      Text(
+                        history.kategori,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: passed
+                              ? colors.onPrimaryContainer.withValues(
+                                  alpha: 0.78,
+                                )
+                              : colors.onErrorContainer.withValues(alpha: 0.78),
                         ),
                       ),
-
-                      _resultItem(
-                        'Benar',
-                        '${history.correctCount}',
-                      ),
-
-                      _resultItem(
-                        'Salah',
-                        '${history.wrongCount}',
-                      ),
                     ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          const SizedBox(
-            height: 24,
-          ),
-
-          const Text(
-            'Detail Jawaban',
-
-            style:
-                TextStyle(
-              fontSize: 21,
-              fontWeight:
-                  FontWeight.bold,
-            ),
-          ),
-
-          const SizedBox(
-            height: 12,
-          ),
-
-          if (history.answers.isEmpty)
-            const Card(
-              child: Padding(
-                padding:
-                    EdgeInsets.all(
-                  20,
+                  ],
                 ),
+              ),
 
+              const SizedBox(width: 10),
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 child: Text(
-                  'Detail jawaban belum tersedia.',
-                  textAlign:
-                      TextAlign.center,
+                  passed ? 'LULUS' : 'LUM LULUS',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: passed ? colors.primary : colors.error,
+                  ),
                 ),
               ),
-            )
-          else
-            ...List.generate(
-              history.answers.length,
-              (index) {
-                return _answerCard(
-                  index + 1,
-                  history.answers[index],
-                );
-              },
-            ),
+            ],
+          ),
 
-          const SizedBox(
-            height: 30,
+          const SizedBox(height: 20),
+
+          // =================================
+          // SCORE
+          // =================================
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                history.score.toStringAsFixed(0),
+                style: theme.textTheme.displaySmall?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  height: 1,
+                  color: passed
+                      ? colors.onPrimaryContainer
+                      : colors.onErrorContainer,
+                ),
+              ),
+
+              const SizedBox(width: 6),
+
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  '/ 100',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: passed
+                        ? colors.onPrimaryContainer.withValues(alpha: 0.75)
+                        : colors.onErrorContainer.withValues(alpha: 0.75),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          LinearProgressIndicator(
+            value: (history.score / 100).clamp(0.0, 1.0).toDouble(),
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(10),
+            backgroundColor: colors.surface.withValues(alpha: 0.55),
+          ),
+
+          const SizedBox(height: 20),
+
+          // =================================
+          // STATISTIK SINGKAT
+          // =================================
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+            decoration: BoxDecoration(
+              color: colors.surface.withValues(alpha: 0.68),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildMetric(
+                    context: context,
+                    value: '${history.correctCount}',
+                    label: 'Benagh',
+                  ),
+                ),
+
+                Container(width: 1, height: 30, color: colors.outlineVariant),
+
+                Expanded(
+                  child: _buildMetric(
+                    context: context,
+                    value: '${history.wrongCount}',
+                    label: 'Lum Tepat',
+                  ),
+                ),
+
+                Container(width: 1, height: 30, color: colors.outlineVariant),
+
+                Expanded(
+                  child: _buildMetric(
+                    context: context,
+                    value: '${accuracy.toStringAsFixed(0)}%',
+                    label: 'Akurasi',
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // =================================
+          // METADATA
+          // =================================
+          if (_hasMetadata(history)) ...[
+            const SizedBox(height: 18),
+
+            _buildMetadata(context, history, passed),
+          ],
+
+          const SizedBox(height: 14),
+
+          // =================================
+          // DATE
+          // =================================
+          Row(
+            children: [
+              Icon(
+                Icons.schedule_outlined,
+                size: 15,
+                color: passed
+                    ? colors.onPrimaryContainer.withValues(alpha: 0.72)
+                    : colors.onErrorContainer.withValues(alpha: 0.72),
+              ),
+
+              const SizedBox(width: 6),
+
+              Text(
+                _formatDate(history.createdAt),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: passed
+                      ? colors.onPrimaryContainer.withValues(alpha: 0.72)
+                      : colors.onErrorContainer.withValues(alpha: 0.72),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -172,271 +359,563 @@ class RiwayatDetailView
   }
 
   // =====================================
-  // RESULT ITEM
+  // METADATA
   // =====================================
 
-  Widget _resultItem(
-    String label,
-    String value,
+  Widget _buildMetadata(
+    BuildContext context,
+    LatihanHistoryModel history,
+    bool passed,
   ) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final textColor = passed
+        ? colors.onPrimaryContainer
+        : colors.onErrorContainer;
+
+    final items = <String>[];
+
+    if (history.levelNumber > 0) {
+      items.add('Level ${history.levelNumber}');
+    }
+
+    if (history.difficultyLevel.isNotEmpty) {
+      items.add(history.difficultyLevelLabel);
+    }
+
+    if (history.pantunType.isNotEmpty) {
+      items.add(history.pantunTypeLabel);
+    }
+
+    if (history.answerMode.isNotEmpty) {
+      items.add(history.isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban');
+    }
+
+    return Wrap(
+      spacing: 7,
+      runSpacing: 7,
+      children: List.generate(items.length, (index) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (index > 0) ...[
+              Text(
+                '•',
+                style: TextStyle(color: textColor.withValues(alpha: 0.65)),
+              ),
+              const SizedBox(width: 7),
+            ],
+
+            Text(
+              items[index],
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: textColor.withValues(alpha: 0.82),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        );
+      }),
+    );
+  }
+
+  // =====================================
+  // METRIC
+  // =====================================
+
+  Widget _buildMetric({
+    required BuildContext context,
+    required String value,
+    required String label,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           value,
-
-          style:
-              const TextStyle(
-            fontSize: 22,
-            fontWeight:
-                FontWeight.bold,
+          maxLines: 1,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w900,
           ),
         ),
 
-        const SizedBox(
-          height: 3,
-        ),
+        const SizedBox(height: 3),
 
         Text(
           label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: colors.onSurfaceVariant,
+          ),
         ),
       ],
     );
   }
 
   // =====================================
-  // ANSWER
+  // ANSWER CARD
   // =====================================
 
-  Widget _answerCard(
-    int number,
-    AnswerHistoryModel answer,
-  ) {
-    return Card(
-      margin:
-          const EdgeInsets.only(
-        bottom: 12,
+  Widget _buildAnswerCard({
+    required BuildContext context,
+    required AnswerHistoryModel answer,
+    required int questionNumber,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final semantic = answer.semanticScore.clamp(0.0, 1.0).toDouble();
+
+    final contextScore = answer.contextScore.clamp(0.0, 1.0).toDouble();
+
+    final rhyme = answer.rhymeScore.clamp(0.0, 1.0).toDouble();
+
+    final finalScore = answer.finalScore.clamp(0.0, 1.0).toDouble();
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
       ),
-
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          18,
-        ),
-
-        child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment
-                  .stretch,
-
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  child: Text(
-                    '$number',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // =================================
+          // HEADER
+          // =================================
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: answer.isCorrect
+                      ? colors.primaryContainer
+                      : colors.errorContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '$questionNumber',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: answer.isCorrect
+                        ? colors.onPrimaryContainer
+                        : colors.onErrorContainer,
                   ),
                 ),
+              ),
 
-                const SizedBox(
-                  width: 12,
-                ),
+              const SizedBox(width: 11),
 
-                Expanded(
-                  child: Text(
-                    answer.isCorrect
-                        ? 'Jawaban Benar'
-                        : 'Jawaban Belum Tepat',
-
-                    style:
-                        const TextStyle(
-                      fontSize: 17,
-                      fontWeight:
-                          FontWeight.bold,
-                    ),
+              Expanded(
+                child: Text(
+                  'Soal $questionNumber',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
+              ),
 
-                Icon(
-                  answer.isCorrect
-                      ? Icons.check_circle
-                      : Icons.cancel,
+              Icon(
+                answer.isCorrect
+                    ? Icons.check_circle_rounded
+                    : Icons.cancel_rounded,
+                size: 24,
+                color: answer.isCorrect ? colors.primary : colors.error,
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 18),
+
+          // =================================
+          // USER ANSWER
+          // =================================
+          _buildAnswerInformation(
+            context: context,
+            icon: Icons.edit_outlined,
+            title: 'Jawaban',
+            value: answer.selectedAnswer,
+          ),
+
+          // =================================
+          // REFERENCE
+          // hanya tampil jika salah
+          // =================================
+          if (!answer.isCorrect) ...[
+            const SizedBox(height: 13),
+
+            _buildAnswerInformation(
+              context: context,
+              icon: Icons.lightbulb_outline_rounded,
+              title: 'Jawaban yang Tepat',
+              value: answer.referenceAnswer,
+            ),
+          ],
+
+          const SizedBox(height: 20),
+
+          // =================================
+          // SCORES
+          // =================================
+          _buildScore(context: context, label: 'Makna', score: semantic),
+
+          const SizedBox(height: 11),
+
+          _buildScore(context: context, label: 'Konteks', score: contextScore),
+
+          const SizedBox(height: 11),
+
+          _buildScore(context: context, label: 'Rima', score: rhyme),
+
+          const SizedBox(height: 18),
+
+          // =================================
+          // FINAL SCORE
+          // =================================
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Nilai Akhir',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ],
-            ),
-
-            const Divider(
-              height: 28,
-            ),
-
-            const Text(
-              'Jawaban Anda',
-              style:
-                  TextStyle(
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(
-              height: 4,
-            ),
-
-            Text(
-              answer.selectedAnswer,
-            ),
-
-            const SizedBox(
-              height: 14,
-            ),
-
-            const Text(
-              'Jawaban Referensi',
-              style:
-                  TextStyle(
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(
-              height: 4,
-            ),
-
-            Text(
-              answer.referenceAnswer,
-            ),
-
-            const SizedBox(
-              height: 20,
-            ),
-
-            _nlpScore(
-              'Makna',
-              answer.semanticScore,
-            ),
-
-            const SizedBox(
-              height: 12,
-            ),
-
-            _nlpScore(
-              'Konteks',
-              answer.contextScore,
-            ),
-
-            const SizedBox(
-              height: 12,
-            ),
-
-            _nlpScore(
-              'Rima',
-              answer.rhymeScore,
-            ),
-
-            const SizedBox(
-              height: 16,
-            ),
-
-            Text(
-              'Nilai NLP: '
-              '${(answer.finalScore * 100).toStringAsFixed(0)}%',
-
-              style:
-                  const TextStyle(
-                fontSize: 17,
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
-
-            if (answer
-                .explanation
-                .isNotEmpty) ...[
-              const SizedBox(
-                height: 16,
-              ),
-
-              const Text(
-                'Penjelasan',
-
-                style:
-                    TextStyle(
-                  fontWeight:
-                      FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(
-                height: 5,
               ),
 
               Text(
-                answer.explanation,
-
-                style:
-                    const TextStyle(
-                  height: 1.4,
+                '${(finalScore * 100).toStringAsFixed(0)}%',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  color: answer.isCorrect ? colors.primary : colors.error,
                 ),
               ),
             ],
+          ),
+
+          // =================================
+          // EXPLANATION
+          // =================================
+          if (answer.explanation.trim().isNotEmpty) ...[
+            const SizedBox(height: 16),
+
+            Container(
+              padding: const EdgeInsets.all(13),
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline_rounded,
+                    size: 19,
+                    color: colors.onSurfaceVariant,
+                  ),
+
+                  const SizedBox(width: 9),
+
+                  Expanded(
+                    child: Text(
+                      answer.explanation,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        height: 1.5,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
+        ],
+      ),
+    );
+  }
+
+  // =====================================
+  // ANSWER INFORMATION
+  // =====================================
+
+  Widget _buildAnswerInformation({
+    required BuildContext context,
+    required IconData icon,
+    required String title,
+    required String value,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 19, color: colors.primary),
+
+        const SizedBox(width: 9),
+
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+
+              const SizedBox(height: 3),
+
+              Text(
+                value.trim().isEmpty ? '-' : value,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // SCORE
+  // =====================================
+
+  Widget _buildScore({
+    required BuildContext context,
+    required String label,
+    required double score,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final percentage = score * 100;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+            ),
+
+            Text(
+              '${percentage.toStringAsFixed(0)}%',
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 6),
+
+        LinearProgressIndicator(
+          value: score,
+          minHeight: 5,
+          borderRadius: BorderRadius.circular(8),
+          backgroundColor: colors.surfaceContainerHighest,
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // NO ANSWERS
+  // =====================================
+
+  Widget _buildNoAnswerDetail(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 26),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.history_outlined,
+            size: 34,
+            color: colors.onSurfaceVariant,
+          ),
+
+          const SizedBox(height: 12),
+
+          Text(
+            'Rincian jawaban lum adau.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+
+          const SizedBox(height: 5),
+
+          Text(
+            'Riwayat lama mungkin lum nyimpan rincian soal.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              height: 1.45,
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================
+  // INVALID DATA
+  // =====================================
+
+  Widget _buildInvalidData(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Scaffold(
+      backgroundColor: colors.surface,
+
+      appBar: AppBar(
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
+          'Riwayat Belajagh',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 58,
+                height: 58,
+                decoration: BoxDecoration(
+                  color: colors.errorContainer,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  Icons.error_outline_rounded,
+                  color: colors.onErrorContainer,
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              Text(
+                'Riwayat lum pacak dibukau',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+
+              const SizedBox(height: 7),
+
+              Text(
+                'Data riwayat lum ditemukan.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              FilledButton.icon(
+                onPressed: Get.back,
+                icon: const Icon(Icons.arrow_back_rounded),
+                label: const Text('Baliak'),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   // =====================================
-  // NLP SCORE
+  // FOOTER
   // =====================================
 
-  Widget _nlpScore(
-    String title,
-    double score,
-  ) {
-    final safeScore =
-        score
-            .clamp(
-              0.0,
-              1.0,
-            )
-            .toDouble();
+  Widget _buildFooter(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.stretch,
-
       children: [
-        Row(
-          mainAxisAlignment:
-              MainAxisAlignment
-                  .spaceBetween,
+        Icon(Icons.auto_stories_outlined, size: 20, color: colors.primary),
 
-          children: [
-            Text(
-              'Kesesuaian $title',
-            ),
+        const SizedBox(height: 7),
 
-            Text(
-              '${(safeScore * 100).toStringAsFixed(0)}%',
-
-              style:
-                  const TextStyle(
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(
-          height: 6,
-        ),
-
-        LinearProgressIndicator(
-          value:
-              safeScore,
+        Text(
+          'Pantun Serawai • Bengkulu Selatan',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colors.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );
+  }
+
+  // =====================================
+  // HAS METADATA
+  // =====================================
+
+  bool _hasMetadata(LatihanHistoryModel history) {
+    return history.levelNumber > 0 ||
+        history.difficultyLevel.isNotEmpty ||
+        history.pantunType.isNotEmpty ||
+        history.answerMode.isNotEmpty;
+  }
+
+  // =====================================
+  // FORMAT DATE
+  // =====================================
+
+  String _formatDate(DateTime? date) {
+    if (date == null) {
+      return 'Waktu lum tersedia';
+    }
+
+    final day = date.day.toString().padLeft(2, '0');
+
+    final month = date.month.toString().padLeft(2, '0');
+
+    final year = date.year;
+
+    final hour = date.hour.toString().padLeft(2, '0');
+
+    final minute = date.minute.toString().padLeft(2, '0');
+
+    return '$day/$month/$year • $hour:$minute';
   }
 }

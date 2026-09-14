@@ -6,8 +6,7 @@ import '../../../data/models/vocabulary_model.dart';
 import '../../../data/services/pantun_service.dart';
 
 class MateriController extends GetxController {
-  final PantunService _pantunService =
-      Get.find<PantunService>();
+  final PantunService _pantunService = Get.find<PantunService>();
 
   // =====================================
   // DATA PANTUN
@@ -19,8 +18,7 @@ class MateriController extends GetxController {
   // STATE
   // =====================================
 
-  final vocabularyList =
-      <VocabularyModel>[].obs;
+  final vocabularyList = <VocabularyModel>[].obs;
 
   final isLoading = false.obs;
 
@@ -41,8 +39,7 @@ class MateriController extends GetxController {
 
       loadVocabulary();
     } else {
-      errorMessage.value =
-          'Data pantun tidak ditemukan.';
+      errorMessage.value = 'Data pantun tidak ditemukan.';
     }
   }
 
@@ -56,21 +53,13 @@ class MateriController extends GetxController {
 
       errorMessage.value = '';
 
-      final result =
-          await _pantunService.getVocabulary(
-        pantun.id,
-      );
+      final result = await _pantunService.getVocabulary(pantun.id);
 
-      vocabularyList.assignAll(
-        result,
-      );
+      vocabularyList.assignAll(result);
     } catch (e) {
-      errorMessage.value =
-          'Gagal mengambil kosakata.';
+      errorMessage.value = 'Gagal mengambil kosakata.';
 
-      debugPrint(
-        'ERROR LOAD VOCABULARY: $e',
-      );
+      debugPrint('ERROR LOAD VOCABULARY: $e');
     } finally {
       isLoading.value = false;
     }

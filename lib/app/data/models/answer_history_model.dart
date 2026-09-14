@@ -30,94 +30,49 @@ class AnswerHistoryModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'questionId':
-          questionId,
+      'questionId': questionId,
 
-      'lineIndex':
-          lineIndex,
+      'lineIndex': lineIndex,
 
-      'selectedAnswer':
-          selectedAnswer,
+      'selectedAnswer': selectedAnswer,
 
-      'referenceAnswer':
-          referenceAnswer,
+      'referenceAnswer': referenceAnswer,
 
-      'semanticScore':
-          semanticScore,
+      'semanticScore': semanticScore,
 
-      'contextScore':
-          contextScore,
+      'contextScore': contextScore,
 
-      'rhymeScore':
-          rhymeScore,
+      'rhymeScore': rhymeScore,
 
-      'finalScore':
-          finalScore,
+      'finalScore': finalScore,
 
-      'isCorrect':
-          isCorrect,
+      'isCorrect': isCorrect,
 
-      'explanation':
-          explanation,
+      'explanation': explanation,
     };
   }
 
-  factory AnswerHistoryModel.fromMap(
-    Map<String, dynamic> map,
-  ) {
+  factory AnswerHistoryModel.fromMap(Map<String, dynamic> map) {
     return AnswerHistoryModel(
-      questionId:
-          map['questionId']
-                  ?.toString() ??
-              '',
+      questionId: map['questionId']?.toString() ?? '',
 
-      lineIndex:
-          map['lineIndex'] is int
-              ? map['lineIndex'] as int
-              : 0,
+      lineIndex: map['lineIndex'] is int ? map['lineIndex'] as int : 0,
 
-      selectedAnswer:
-          map['selectedAnswer']
-                  ?.toString() ??
-              '',
+      selectedAnswer: map['selectedAnswer']?.toString() ?? '',
 
-      referenceAnswer:
-          map['referenceAnswer']
-                  ?.toString() ??
-              '',
+      referenceAnswer: map['referenceAnswer']?.toString() ?? '',
 
-      semanticScore:
-          (map['semanticScore']
-                      as num?)
-                  ?.toDouble() ??
-              0,
+      semanticScore: (map['semanticScore'] as num?)?.toDouble() ?? 0,
 
-      contextScore:
-          (map['contextScore']
-                      as num?)
-                  ?.toDouble() ??
-              0,
+      contextScore: (map['contextScore'] as num?)?.toDouble() ?? 0,
 
-      rhymeScore:
-          (map['rhymeScore']
-                      as num?)
-                  ?.toDouble() ??
-              0,
+      rhymeScore: (map['rhymeScore'] as num?)?.toDouble() ?? 0,
 
-      finalScore:
-          (map['finalScore']
-                      as num?)
-                  ?.toDouble() ??
-              0,
+      finalScore: (map['finalScore'] as num?)?.toDouble() ?? 0,
 
-      isCorrect:
-          map['isCorrect'] ==
-              true,
+      isCorrect: map['isCorrect'] == true,
 
-      explanation:
-          map['explanation']
-                  ?.toString() ??
-              '',
+      explanation: map['explanation']?.toString() ?? '',
     );
   }
 }

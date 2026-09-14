@@ -5,427 +5,494 @@ import '../../../data/models/category_model.dart';
 import '../../../data/models/pantun_model.dart';
 import '../../../routes/app_routes.dart';
 
-class PantunDetailView
-    extends StatelessWidget {
-  const PantunDetailView({
-    super.key,
-  });
+class PantunDetailView extends StatelessWidget {
+  const PantunDetailView({super.key});
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
-    // =====================================
-    // AMBIL ARGUMENT
-    // =====================================
-
-    final arguments =
-        Get.arguments;
+  Widget build(BuildContext context) {
+    final arguments = Get.arguments;
 
     // =====================================
-    // VALIDASI ARGUMENT
+    // VALIDASI DATA
     // =====================================
 
     if (arguments is! Map ||
-        arguments['pantun']
-            is! PantunModel ||
-        arguments['category']
-            is! CategoryModel) {
-      return Scaffold(
-        appBar: AppBar(
-          title:
-              const Text(
-            'Detail Pantun',
-          ),
-        ),
-        body:
-            const Center(
-          child: Text(
-            'Data pantun atau kategori '
-            'tidak ditemukan.',
-          ),
-        ),
-      );
+        arguments['pantun'] is! PantunModel ||
+        arguments['category'] is! CategoryModel) {
+      return _buildInvalidData(context);
     }
 
-    // =====================================
-    // DATA
-    // =====================================
+    final pantun = arguments['pantun'] as PantunModel;
 
-    final PantunModel pantun =
-        arguments['pantun']
-            as PantunModel;
+    final category = arguments['category'] as CategoryModel;
 
-    final CategoryModel category =
-        arguments['category']
-            as CategoryModel;
-
-    // =====================================
-    // VIEW
-    // =====================================
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
+      backgroundColor: colors.surface,
+
+      // =====================================
+      // APP BAR
+      // =====================================
       appBar: AppBar(
-        title:
-            Text(
-          pantun.judul,
+        elevation: 0,
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
+          'Pantun',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        centerTitle:
-            true,
       ),
 
+      // =====================================
+      // BODY
+      // =====================================
       body: SafeArea(
-        child:
-            SingleChildScrollView(
-          padding:
-              const EdgeInsets.all(
-            20,
-          ),
-
-          child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment
-                    .stretch,
-
-            children: [
-              // =================================
-              // INFO KATEGORI
-              // =================================
-
-              Card(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.all(
-                    16,
+        top: false,
+        child: Center(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // =================================
+                  // HERO
+                  // =================================
+                  _buildHero(
+                    context: context,
+                    pantun: pantun,
+                    category: category,
                   ),
 
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child:
-                            _InfoItem(
-                          title:
-                              'Kategori',
-                          value:
-                              category.nama,
-                        ),
-                      ),
+                  const SizedBox(height: 24),
 
-                      Expanded(
-                        child:
-                            _InfoItem(
-                          title:
-                              'Level',
-                          value:
-                              category.level,
-                        ),
-                      ),
+                  // =================================
+                  // CARA MENJAWAB
+                  // =================================
+                  _buildAnswerInfo(context: context, category: category),
 
-                      Expanded(
-                        child:
-                            _InfoItem(
-                          title:
-                              'Pantun',
-                          value:
-                              '${pantun.orderInCategory}'
-                              '/'
-                              '${category.totalPantun}',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+                  const SizedBox(height: 18),
 
-              const SizedBox(
-                height: 24,
-              ),
+                  // =================================
+                  // CATATAN
+                  // =================================
+                  _buildNote(context),
 
-              // =================================
-              // INFORMASI LATIHAN
-              // =================================
+                  const SizedBox(height: 28),
 
-              Card(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.all(
-                    22,
-                  ),
-
-                  child: Column(
-                    children: [
-                      const Icon(
-                        Icons.quiz_outlined,
-                        size: 55,
-                      ),
-
-                      const SizedBox(
-                        height: 16,
-                      ),
-
-                      Text(
-                        pantun.judul,
-
-                        textAlign:
-                            TextAlign.center,
-
-                        style:
-                            const TextStyle(
-                          fontSize: 21,
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(
-                        height: 10,
-                      ),
-
-                      Text(
-                        category
-                            .description,
-
-                        textAlign:
-                            TextAlign.center,
-
-                        style:
-                            const TextStyle(
-                          height: 1.5,
-                        ),
-                      ),
-
-                      const SizedBox(
-                        height: 18,
-                      ),
-
-                      const Text(
-                        'Lengkapi pantun '
-                        'Bahasa Serawai dengan '
-                        'memilih kata yang '
-                        'paling tepat.',
-
-                        textAlign:
-                            TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(
-                height: 20,
-              ),
-
-              // =================================
-              // INFORMASI LEVEL
-              // =================================
-
-              Card(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.all(
-                    16,
-                  ),
-
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons
-                            .school_outlined,
-                      ),
-
-                      const SizedBox(
-                        width: 12,
-                      ),
-
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment
-                                  .start,
-
-                          children: [
-                            const Text(
-                              'Tingkat Kesulitan',
-
-                              style:
-                                  TextStyle(
-                                fontWeight:
-                                    FontWeight
-                                        .bold,
-                              ),
-                            ),
-
-                            const SizedBox(
-                              height: 3,
-                            ),
-
-                            Text(
-                              pantun.level
-                                      .isEmpty
-                                  ? category
-                                      .level
-                                  : pantun
-                                      .level,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(
-                height: 20,
-              ),
-
-              // =================================
-              // CATATAN
-              // =================================
-
-              const Card(
-                child: Padding(
-                  padding:
-                      EdgeInsets.all(
-                    16,
-                  ),
-
-                  child: Row(
-                    crossAxisAlignment:
-                        CrossAxisAlignment
-                            .start,
-
-                    children: [
-                      Icon(
-                        Icons
-                            .info_outline,
-                      ),
-
-                      SizedBox(
-                        width: 12,
-                      ),
-
-                      Expanded(
-                        child: Text(
-                          'Pantun lengkap, '
-                          'terjemahan Bahasa '
-                          'Indonesia, pola rima, '
-                          'dan kosakata akan '
-                          'dapat dipelajari '
-                          'setelah latihan '
-                          'selesai.',
-                          style:
-                              TextStyle(
-                            height: 1.5,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(
-                height: 30,
-              ),
-
-              // =================================
-              // MULAI LATIHAN
-              // =================================
-
-              SizedBox(
-                height: 52,
-
-                child:
-                    ElevatedButton.icon(
-                  onPressed: () {
-                    Get.toNamed(
-                      Routes.latihan,
-
-                      arguments: {
-                        'pantun':
-                            pantun,
-                        'category':
-                            category,
+                  // =================================
+                  // MULAI
+                  // =================================
+                  SizedBox(
+                    height: 56,
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        Get.toNamed(
+                          Routes.latihan,
+                          arguments: {'pantun': pantun, 'category': category},
+                        );
                       },
-                    );
-                  },
-
-                  icon:
-                      const Icon(
-                    Icons.play_arrow,
+                      icon: const Icon(Icons.play_arrow_rounded, size: 25),
+                      label: const Text(
+                        'Mulai Latihan',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      style: FilledButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                    ),
                   ),
 
-                  label:
-                      const Text(
-                    'Mulai Latihan',
-                  ),
-                ),
-              ),
+                  const SizedBox(height: 28),
 
-              const SizedBox(
-                height: 20,
+                  // =================================
+                  // FOOTER
+                  // =================================
+                  _buildFooter(context),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
-}
 
-// ==========================================
-// WIDGET INFO
-// ==========================================
+  // =====================================
+  // HERO
+  // =====================================
 
-class _InfoItem
-    extends StatelessWidget {
-  final String title;
-  final String value;
+  Widget _buildHero({
+    required BuildContext context,
+    required PantunModel pantun,
+    required CategoryModel category,
+  }) {
+    final theme = Theme.of(context);
 
-  const _InfoItem({
-    required this.title,
-    required this.value,
-  });
+    final colors = theme.colorScheme;
 
-  @override
-  Widget build(
-    BuildContext context,
-  ) {
-    return Column(
-      children: [
-        Text(
-          title,
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [colors.primaryContainer, colors.secondaryContainer],
+        ),
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // =================================
+          // ICON + PANTUN NUMBER
+          // =================================
+          Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(
+                  Icons.auto_stories_rounded,
+                  size: 26,
+                  color: colors.primary,
+                ),
+              ),
 
-          style:
-              const TextStyle(
-            fontSize: 12,
+              const Spacer(),
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  'Pantun '
+                  '${pantun.orderInCategory}'
+                  '/'
+                  '${category.totalPantun}',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: colors.primary,
+                  ),
+                ),
+              ),
+            ],
           ),
 
-          textAlign:
-              TextAlign.center,
-        ),
+          const SizedBox(height: 22),
 
-        const SizedBox(
-          height: 5,
-        ),
+          // =================================
+          // TITLE
+          // =================================
+          Text(
+            pantun.judul,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w900,
+              height: 1.2,
+              color: colors.onPrimaryContainer,
+            ),
+          ),
+
+          const SizedBox(height: 14),
+
+          // =================================
+          // META
+          // =================================
+          Wrap(
+            spacing: 14,
+            runSpacing: 8,
+            children: [
+              _buildMetaItem(
+                context: context,
+                icon: Icons.stairs_outlined,
+                text: 'Level ${category.order}',
+              ),
+
+              _buildMetaItem(
+                context: context,
+                icon: Icons.auto_stories_outlined,
+                text: category.pantunTypeLabel,
+              ),
+
+              _buildMetaItem(
+                context: context,
+                icon: Icons.school_outlined,
+                text: category.levelLabel,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================
+  // META ITEM
+  // =====================================
+
+  Widget _buildMetaItem({
+    required BuildContext context,
+    required IconData icon,
+    required String text,
+  }) {
+    final theme = Theme.of(context);
+
+    final colors = theme.colorScheme;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: colors.onPrimaryContainer),
+
+        const SizedBox(width: 5),
 
         Text(
-          value.isEmpty
-              ? '-'
-              : value,
-
-          textAlign:
-              TextAlign.center,
-
-          style:
-              const TextStyle(
-            fontWeight:
-                FontWeight.bold,
+          text,
+          style: theme.textTheme.bodySmall?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: colors.onPrimaryContainer,
           ),
         ),
       ],
+    );
+  }
+
+  // =====================================
+  // ANSWER INFO
+  // =====================================
+
+  Widget _buildAnswerInfo({
+    required BuildContext context,
+    required CategoryModel category,
+  }) {
+    final theme = Theme.of(context);
+
+    final colors = theme.colorScheme;
+
+    final isTextInput = category.isTextInput;
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // =================================
+          // ICON
+          // =================================
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(
+              isTextInput
+                  ? Icons.keyboard_alt_outlined
+                  : Icons.touch_app_outlined,
+              size: 23,
+              color: colors.onPrimaryContainer,
+            ),
+          ),
+
+          const SizedBox(width: 13),
+
+          // =================================
+          // TEXT
+          // =================================
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+
+                const SizedBox(height: 5),
+
+                Text(
+                  isTextInput
+                      ? 'Tulis kata Serawai '
+                            'yang paling pas '
+                            'batan melengkapi pantun.'
+                      : 'Pilih kata yang paling '
+                            'pas batan melengkapi '
+                            'pantun.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    height: 1.5,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================
+  // NOTE
+  // =====================================
+
+  Widget _buildNote(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final colors = theme.colorScheme;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          Icons.info_outline_rounded,
+          size: 20,
+          color: colors.onSurfaceVariant,
+        ),
+
+        const SizedBox(width: 10),
+
+        Expanded(
+          child: Text(
+            'Pantun lengkap, arti Baso '
+            'Indonesia, rima, ngan kosakatau '
+            'pacak diliat udim latihan.',
+            style: theme.textTheme.bodySmall?.copyWith(
+              height: 1.5,
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // FOOTER
+  // =====================================
+
+  Widget _buildFooter(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final colors = theme.colorScheme;
+
+    return Column(
+      children: [
+        Icon(Icons.auto_stories_outlined, size: 20, color: colors.primary),
+
+        const SizedBox(height: 7),
+
+        Text(
+          'Pantun Serawai • Bengkulu Selatan',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colors.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // INVALID DATA
+  // =====================================
+
+  Widget _buildInvalidData(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final colors = theme.colorScheme;
+
+    return Scaffold(
+      backgroundColor: colors.surface,
+
+      appBar: AppBar(
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
+          'Pantun',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  color: colors.errorContainer,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  Icons.error_outline_rounded,
+                  size: 29,
+                  color: colors.onErrorContainer,
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              Text(
+                'Pantun lum pacak dibukau',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+
+              const SizedBox(height: 7),
+
+              Text(
+                'Data pantun atau tingkat '
+                'belajagh lum lengkap.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              FilledButton.icon(
+                onPressed: () {
+                  Get.back();
+                },
+                icon: const Icon(Icons.arrow_back_rounded),
+                label: const Text('Baliak'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -3,322 +3,298 @@ import 'package:get/get.dart';
 
 import '../controllers/materi_controller.dart';
 
-class MateriView
-    extends GetView<MateriController> {
-  const MateriView({
-    super.key,
-  });
+class MateriView extends GetView<MateriController> {
+  const MateriView({super.key});
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
+      backgroundColor: colors.surface,
+
+      // =====================================
+      // APP BAR
+      // =====================================
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
         title: const Text(
-          'Pelajari Pantun',
+          'Pelajaghi Pantun',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        centerTitle: true,
       ),
 
-      body: Obx(
-        () {
-          if (controller
-              .errorMessage
-              .value
-              .isNotEmpty) {
-            return _buildError();
+      // =====================================
+      // BODY
+      // =====================================
+      body: SafeArea(
+        top: false,
+        child: Obx(() {
+          if (controller.errorMessage.value.isNotEmpty) {
+            return _buildError(context);
           }
 
           return RefreshIndicator(
-            onRefresh:
-                controller.refreshVocabulary,
-
+            onRefresh: controller.refreshVocabulary,
             child: ListView(
-              padding:
-                  const EdgeInsets.all(
-                20,
-              ),
-
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
-                // =========================
-                // JUDUL
-                // =========================
+                // =================================
+                // HEADER MATERI
+                // =================================
+                _buildHeader(context),
 
-                Text(
-                  controller.pantun.judul,
+                const SizedBox(height: 28),
 
-                  style:
-                      const TextStyle(
-                    fontSize: 25,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
+                // =================================
+                // PANTUN
+                // =================================
+                _buildSectionTitle(
+                  context: context,
+                  icon: Icons.auto_stories_outlined,
+                  title: 'Pantun Serawai',
                 ),
 
-                const SizedBox(
-                  height: 8,
-                ),
+                const SizedBox(height: 12),
 
-                Text(
-                  'Kategori: '
-                  '${controller.pantun.kategori}',
-                ),
+                _buildPantunCard(context),
 
-                const SizedBox(
-                  height: 4,
-                ),
+                const SizedBox(height: 28),
 
-                Text(
-                  'Tingkat: '
-                  '${controller.pantun.level}',
-                ),
-
-                const SizedBox(
-                  height: 24,
-                ),
-
-                // =========================
-                // POLA RIMA
-                // =========================
-
-                _buildRhymeCard(),
-
-                const SizedBox(
-                  height: 24,
-                ),
-
-                // =========================
-                // PANTUN LENGKAP
-                // =========================
-
-                const Text(
-                  'Pantun Bahasa Serawai',
-
-                  style:
-                      TextStyle(
-                    fontSize: 20,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 12,
-                ),
-
-                _buildPantunCard(),
-
-                const SizedBox(
-                  height: 28,
-                ),
-
-                // =========================
+                // =================================
                 // TERJEMAHAN
-                // =========================
-
-                const Text(
-                  'Terjemahan Bahasa Indonesia',
-
-                  style:
-                      TextStyle(
-                    fontSize: 20,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
+                // =================================
+                _buildSectionTitle(
+                  context: context,
+                  icon: Icons.translate_rounded,
+                  title: 'Arti Baso Indonesia',
                 ),
 
-                const SizedBox(
-                  height: 12,
-                ),
+                const SizedBox(height: 12),
 
-                _buildTranslationCard(),
+                _buildTranslationCard(context),
 
-                const SizedBox(
-                  height: 28,
-                ),
+                const SizedBox(height: 28),
 
-                // =========================
-                // PANTUN + ARTI PER BARIS
-                // =========================
-
-                const Text(
-                  'Makna Setiap Baris',
-
-                  style:
-                      TextStyle(
-                    fontSize: 20,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 12,
-                ),
-
-                _buildLineTranslation(),
-
-                const SizedBox(
-                  height: 28,
-                ),
-
-                // =========================
+                // =================================
                 // KOSAKATA
-                // =========================
-
-                const Text(
-                  'Kosakata Bahasa Serawai',
-
-                  style:
-                      TextStyle(
-                    fontSize: 20,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
+                // =================================
+                _buildSectionTitle(
+                  context: context,
+                  icon: Icons.menu_book_outlined,
+                  title: 'Kosakatau Serawai',
                 ),
 
-                const SizedBox(
-                  height: 12,
-                ),
+                const SizedBox(height: 12),
 
-                if (controller
-                    .isLoading.value)
-                  const Center(
-                    child: Padding(
-                      padding:
-                          EdgeInsets.all(
-                        25,
-                      ),
-                      child:
-                          CircularProgressIndicator(),
-                    ),
-                  )
-                else if (controller
-                    .vocabularyList
-                    .isEmpty)
-                  const Card(
-                    child: Padding(
-                      padding:
-                          EdgeInsets.all(
-                        20,
-                      ),
-                      child: Text(
-                        'Belum ada kosakata '
-                        'untuk pantun ini.',
-                        textAlign:
-                            TextAlign.center,
-                      ),
-                    ),
-                  )
-                else
-                  ...controller
-                      .vocabularyList
-                      .map(
-                    (vocabulary) =>
-                        _buildVocabularyCard(
-                      serawai:
-                          vocabulary.serawai,
-                      indonesia:
-                          vocabulary.indonesia,
-                      keterangan:
-                          vocabulary.keterangan,
-                    ),
-                  ),
+                _buildVocabularySection(context),
 
-                const SizedBox(
-                  height: 30,
-                ),
+                const SizedBox(height: 30),
 
-                // =========================
+                // =================================
                 // SELESAI
-                // =========================
-
+                // =================================
                 SizedBox(
-                  height: 52,
-
-                  child:
-                      ElevatedButton.icon(
+                  height: 56,
+                  child: FilledButton.icon(
                     onPressed: () {
                       Get.back();
                     },
-
-                    icon:
-                        const Icon(
-                      Icons.check_circle_outline,
+                    icon: const Icon(Icons.check_circle_outline_rounded),
+                    label: const Text(
+                      'Udim Belajagh',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-
-                    label:
-                        const Text(
-                      'Selesai Belajar',
+                    style: FilledButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
                     ),
                   ),
                 ),
 
-                const SizedBox(
-                  height: 30,
-                ),
+                const SizedBox(height: 26),
+
+                // =================================
+                // FOOTER
+                // =================================
+                _buildFooter(context),
               ],
             ),
           );
-        },
+        }),
       ),
     );
   }
 
   // =====================================
-  // RIMA
+  // HEADER
   // =====================================
 
-  Widget _buildRhymeCard() {
-    return Card(
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          18,
-        ),
+  Widget _buildHeader(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-        child: Row(
-          children: [
-            const CircleAvatar(
-              child:
-                  Icon(
-                Icons.music_note,
-              ),
-            ),
-
-            const SizedBox(
-              width: 15,
-            ),
-
-            const Expanded(
-              child: Text(
-                'Pola Rima',
-
-                style:
-                    TextStyle(
-                  fontSize: 16,
-                  fontWeight:
-                      FontWeight.bold,
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // =================================
+          // ICON + RIMA
+          // =================================
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(
+                  Icons.auto_stories_rounded,
+                  size: 25,
+                  color: colors.primary,
                 ),
               ),
-            ),
 
-            Text(
-              controller
-                  .pantun
-                  .polaRima,
+              const Spacer(),
 
-              style:
-                  const TextStyle(
-                fontSize: 22,
-                fontWeight:
-                    FontWeight.bold,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.surface.withValues(alpha: 0.78),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.music_note_rounded,
+                      size: 16,
+                      color: colors.primary,
+                    ),
+
+                    const SizedBox(width: 5),
+
+                    Text(
+                      controller.pantun.polaRima,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colors.primary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+            ],
+          ),
+
+          const SizedBox(height: 22),
+
+          // =================================
+          // TITLE
+          // =================================
+          Text(
+            controller.pantun.judul,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w900,
+              height: 1.2,
+              color: colors.onPrimaryContainer,
             ),
-          ],
-        ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // =================================
+          // META
+          // =================================
+          Row(
+            children: [
+              Icon(
+                Icons.category_outlined,
+                size: 16,
+                color: colors.onPrimaryContainer.withValues(alpha: 0.75),
+              ),
+
+              const SizedBox(width: 6),
+
+              Expanded(
+                child: Text(
+                  controller.pantun.kategori,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.onPrimaryContainer.withValues(alpha: 0.82),
+                  ),
+                ),
+              ),
+
+              const SizedBox(width: 12),
+
+              Icon(
+                Icons.stairs_outlined,
+                size: 16,
+                color: colors.onPrimaryContainer.withValues(alpha: 0.75),
+              ),
+
+              const SizedBox(width: 5),
+
+              Text(
+                controller.pantun.level,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: colors.onPrimaryContainer.withValues(alpha: 0.82),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
+    );
+  }
+
+  // =====================================
+  // SECTION TITLE
+  // =====================================
+
+  Widget _buildSectionTitle({
+    required BuildContext context,
+    required IconData icon,
+    required String title,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Row(
+      children: [
+        Icon(icon, size: 21, color: colors.primary),
+
+        const SizedBox(width: 8),
+
+        Expanded(
+          child: Text(
+            title,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -326,352 +302,317 @@ class MateriView
   // PANTUN
   // =====================================
 
-  Widget _buildPantunCard() {
-    return Card(
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          20,
-        ),
+  Widget _buildPantunCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-        child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
-
-          children:
-              List.generate(
-            controller
-                .pantun
-                .baris
-                .length,
-
-            (index) {
-              return Padding(
-                padding:
-                    const EdgeInsets
-                        .symmetric(
-                  vertical: 6,
-                ),
-
-                child: Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-
-                  children: [
-                    SizedBox(
-                      width: 28,
-
-                      child: Text(
-                        '${index + 1}.',
-                        style:
-                            const TextStyle(
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
-                      ),
-                    ),
-
-                    Expanded(
-                      child: Text(
-                        controller
-                            .pantun
-                            .baris[index],
-
-                        style:
-                            const TextStyle(
-                          fontSize: 17,
-                          height: 1.5,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
       ),
-    );
-  }
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: List.generate(controller.pantun.baris.length, (index) {
+          final line = controller.pantun.baris[index];
 
-  // =====================================
-  // TERJEMAHAN
-  // =====================================
-
-  Widget _buildTranslationCard() {
-    return Card(
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          20,
-        ),
-
-        child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
-
-          children:
-              List.generate(
-            controller
-                .pantun
-                .terjemahan
-                .length,
-
-            (index) {
-              return Padding(
-                padding:
-                    const EdgeInsets
-                        .symmetric(
-                  vertical: 6,
-                ),
-
-                child: Row(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-
-                  children: [
-                    SizedBox(
-                      width: 28,
-
-                      child: Text(
-                        '${index + 1}.',
-                        style:
-                            const TextStyle(
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
-                      ),
-                    ),
-
-                    Expanded(
-                      child: Text(
-                        controller
-                            .pantun
-                            .terjemahan[
-                          index
-                        ],
-
-                        style:
-                            const TextStyle(
-                          fontSize: 16,
-                          height: 1.5,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-
-  // =====================================
-  // PANTUN + TERJEMAHAN PER BARIS
-  // =====================================
-
-  Widget _buildLineTranslation() {
-    final pantunLines =
-        controller.pantun.baris;
-
-    final translations =
-        controller.pantun.terjemahan;
-
-    final count =
-        pantunLines.length <
-                translations.length
-            ? pantunLines.length
-            : translations.length;
-
-    return Column(
-      children: List.generate(
-        count,
-        (index) {
-          return Card(
-            margin:
-                const EdgeInsets.only(
-              bottom: 10,
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: index == controller.pantun.baris.length - 1 ? 0 : 12,
             ),
-
-            child: Padding(
-              padding:
-                  const EdgeInsets.all(
-                16,
-              ),
-
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
-
-                children: [
-                  Text(
-                    'Baris ${index + 1}',
-
-                    style:
-                        const TextStyle(
-                      fontWeight:
-                          FontWeight.bold,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colors.primaryContainer,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    '${index + 1}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: colors.onPrimaryContainer,
                     ),
                   ),
+                ),
 
-                  const SizedBox(
-                    height: 8,
-                  ),
+                const SizedBox(width: 11),
 
-                  Text(
-                    pantunLines[index],
-
-                    style:
-                        const TextStyle(
-                      fontSize: 16,
+                Expanded(
+                  child: Text(
+                    line,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontSize: 17,
+                      height: 1.55,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-
-                  const Divider(
-                    height: 24,
-                  ),
-
-                  Row(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-
-                    children: [
-                      const Icon(
-                        Icons.translate,
-                        size: 18,
-                      ),
-
-                      const SizedBox(
-                        width: 8,
-                      ),
-
-                      Expanded(
-                        child: Text(
-                          translations[
-                            index
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           );
-        },
+        }),
       ),
     );
   }
 
   // =====================================
-  // KOSAKATA CARD
+  // TRANSLATION
   // =====================================
 
-  Widget _buildVocabularyCard({
+  Widget _buildTranslationCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: List.generate(controller.pantun.terjemahan.length, (index) {
+          final translation = controller.pantun.terjemahan[index];
+
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: index == controller.pantun.terjemahan.length - 1 ? 0 : 12,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    '${index + 1}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: colors.onSecondaryContainer,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(width: 11),
+
+                Expanded(
+                  child: Text(
+                    translation,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 16,
+                      height: 1.55,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  // =====================================
+  // VOCABULARY SECTION
+  // =====================================
+
+  Widget _buildVocabularySection(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    if (controller.isLoading.value) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 28),
+        child: Column(
+          children: [
+            const CircularProgressIndicator(),
+
+            const SizedBox(height: 13),
+
+            Text(
+              'Ngambik kosakatau...',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (controller.vocabularyList.isEmpty) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: colors.outlineVariant),
+        ),
+        child: Column(
+          children: [
+            Icon(
+              Icons.menu_book_outlined,
+              size: 30,
+              color: colors.onSurfaceVariant,
+            ),
+
+            const SizedBox(height: 10),
+
+            Text(
+              'Lum adau kosakatau batan pantun ni.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        children: List.generate(controller.vocabularyList.length, (index) {
+          final vocabulary = controller.vocabularyList[index];
+
+          final isLast = index == controller.vocabularyList.length - 1;
+
+          return Column(
+            children: [
+              _buildVocabularyItem(
+                context: context,
+                serawai: vocabulary.serawai,
+                indonesia: vocabulary.indonesia,
+                keterangan: vocabulary.keterangan,
+              ),
+
+              if (!isLast)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  child: Divider(height: 1, color: colors.outlineVariant),
+                ),
+            ],
+          );
+        }),
+      ),
+    );
+  }
+
+  // =====================================
+  // VOCABULARY ITEM
+  // =====================================
+
+  Widget _buildVocabularyItem({
+    required BuildContext context,
     required String serawai,
     required String indonesia,
     required String keterangan,
   }) {
-    return Card(
-      margin:
-          const EdgeInsets.only(
-        bottom: 10,
-      ),
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          16,
-        ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              Icons.translate_rounded,
+              size: 19,
+              color: colors.onPrimaryContainer,
+            ),
+          ),
 
-        child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
+          const SizedBox(width: 13),
 
-          children: [
-            Row(
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.translate,
+                Text(
+                  serawai,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
 
-                const SizedBox(
-                  width: 12,
+                const SizedBox(height: 4),
+
+                Text(
+                  indonesia,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
                 ),
 
-                Expanded(
-                  child: Text(
-                    serawai,
+                if (keterangan.trim().isNotEmpty) ...[
+                  const SizedBox(height: 6),
 
-                    style:
-                        const TextStyle(
-                      fontSize: 18,
-                      fontWeight:
-                          FontWeight.bold,
+                  Text(
+                    keterangan,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      height: 1.4,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
-                ),
+                ],
               ],
             ),
-
-            const SizedBox(
-              height: 10,
-            ),
-
-            Row(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
-
-              children: [
-                const SizedBox(
-                  width: 36,
-                ),
-
-                const Text(
-                  'Arti: ',
-                  style:
-                      TextStyle(
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
-                ),
-
-                Expanded(
-                  child: Text(
-                    indonesia,
-                  ),
-                ),
-              ],
-            ),
-
-            if (keterangan
-                .trim()
-                .isNotEmpty) ...[
-              const SizedBox(
-                height: 8,
-              ),
-
-              Padding(
-                padding:
-                    const EdgeInsets.only(
-                  left: 36,
-                ),
-
-                child: Text(
-                  keterangan,
-
-                  style:
-                      const TextStyle(
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
+    );
+  }
+
+  // =====================================
+  // FOOTER
+  // =====================================
+
+  Widget _buildFooter(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Column(
+      children: [
+        Icon(Icons.auto_stories_outlined, size: 20, color: colors.primary),
+
+        const SizedBox(height: 7),
+
+        Text(
+          'Pantun Serawai • Bengkulu Selatan',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colors.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 
@@ -679,55 +620,55 @@ class MateriView
   // ERROR
   // =====================================
 
-  Widget _buildError() {
+  Widget _buildError(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Center(
       child: Padding(
-        padding:
-            const EdgeInsets.all(
-          24,
-        ),
-
+        padding: const EdgeInsets.all(28),
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
-
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 70,
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                Icons.error_outline_rounded,
+                color: colors.onErrorContainer,
+              ),
             ),
 
-            const SizedBox(
-              height: 16,
-            ),
+            const SizedBox(height: 18),
 
             Text(
-              controller
-                  .errorMessage
-                  .value,
-
-              textAlign:
-                  TextAlign.center,
+              'Materi lum pacak dibukau',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
 
-            const SizedBox(
-              height: 20,
+            const SizedBox(height: 8),
+
+            Text(
+              controller.errorMessage.value,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
 
-            ElevatedButton.icon(
-              onPressed:
-                  controller
-                      .loadVocabulary,
+            const SizedBox(height: 22),
 
-              icon:
-                  const Icon(
-                Icons.refresh,
-              ),
-
-              label:
-                  const Text(
-                'Coba Lagi',
-              ),
+            FilledButton.icon(
+              onPressed: controller.loadVocabulary,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Cubau Lagi'),
             ),
           ],
         ),

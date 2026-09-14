@@ -10,34 +10,16 @@ import '../data/services/progress_service.dart';
 class InitialBinding extends Bindings {
   @override
   void dependencies() {
-    Get.put<AuthService>(
-      AuthService(),
-      permanent: true,
-    );
+    Get.put<AuthService>(AuthService(), permanent: true);
 
-    Get.put<CategoryService>(
-      CategoryService(),
-      permanent: true,
-    );
+    Get.put<CategoryService>(CategoryService(), permanent: true);
 
-    Get.put<PantunService>(
-      PantunService(),
-      permanent: true,
-    );
+    Get.put<PantunService>(PantunService(), permanent: true);
 
-    Get.put<ProgressService>(
-      ProgressService(),
-      permanent: true,
-    );
+    Get.put<ProgressService>(ProgressService(), permanent: true);
 
-    Get.put<HistoryService>(
-      HistoryService(),
-      permanent: true,
-    );
+    Get.put<HistoryService>(HistoryService(), permanent: true);
 
-    Get.put<NlpService>(
-      NlpService(),
-      permanent: true,
-    );
+    Get.put<NlpService>(NlpService(), permanent: true);
   }
 }

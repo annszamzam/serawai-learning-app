@@ -28,43 +28,29 @@ class PantunModel {
     required this.isActive,
   });
 
-  factory PantunModel.fromMap(
-    String documentId,
-    Map<String, dynamic> map,
-  ) {
+  factory PantunModel.fromMap(String documentId, Map<String, dynamic> map) {
     return PantunModel(
       id: documentId,
 
-      categoryId:
-          map['categoryId']?.toString() ?? '',
+      categoryId: map['categoryId']?.toString() ?? '',
 
-      orderInCategory:
-          map['orderInCategory'] is num
-              ? (map['orderInCategory'] as num).toInt()
-              : 0,
+      orderInCategory: map['orderInCategory'] is num
+          ? (map['orderInCategory'] as num).toInt()
+          : 0,
 
-      judul:
-          map['judul']?.toString() ?? '',
+      judul: map['judul']?.toString() ?? '',
 
-      kategori:
-          map['kategori']?.toString() ?? '',
+      kategori: map['kategori']?.toString() ?? '',
 
-      level:
-          map['level']?.toString() ?? '',
+      level: map['level']?.toString() ?? '',
 
-      baris: List<String>.from(
-        map['baris'] ?? [],
-      ),
+      baris: List<String>.from(map['baris'] ?? []),
 
-      terjemahan: List<String>.from(
-        map['terjemahan'] ?? [],
-      ),
+      terjemahan: List<String>.from(map['terjemahan'] ?? []),
 
-      polaRima:
-          map['polaRima']?.toString() ?? '',
+      polaRima: map['polaRima']?.toString() ?? '',
 
-      isActive:
-          map['isActive'] == true,
+      isActive: map['isActive'] == true,
     );
   }
 

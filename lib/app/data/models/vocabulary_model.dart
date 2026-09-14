@@ -13,20 +13,13 @@ class VocabularyModel {
     required this.keterangan,
   });
 
-  factory VocabularyModel.fromMap(
-    String documentId,
-    Map<String, dynamic> map,
-  ) {
+  factory VocabularyModel.fromMap(String documentId, Map<String, dynamic> map) {
     return VocabularyModel(
       id: documentId,
-      pantunId:
-          map['pantunId']?.toString() ?? '',
-      serawai:
-          map['serawai']?.toString() ?? '',
-      indonesia:
-          map['indonesia']?.toString() ?? '',
-      keterangan:
-          map['keterangan']?.toString() ?? '',
+      pantunId: map['pantunId']?.toString() ?? '',
+      serawai: map['serawai']?.toString() ?? '',
+      indonesia: map['indonesia']?.toString() ?? '',
+      keterangan: map['keterangan']?.toString() ?? '',
     );
   }
 

@@ -17,37 +17,19 @@ class NlpResultModel {
     required this.explanation,
   });
 
-  factory NlpResultModel.fromMap(
-    Map<String, dynamic> map,
-  ) {
+  factory NlpResultModel.fromMap(Map<String, dynamic> map) {
     return NlpResultModel(
-      semanticScore:
-          (map['semanticScore'] as num?)
-                  ?.toDouble() ??
-              0,
+      semanticScore: (map['semanticScore'] as num?)?.toDouble() ?? 0,
 
-      contextScore:
-          (map['contextScore'] as num?)
-                  ?.toDouble() ??
-              0,
+      contextScore: (map['contextScore'] as num?)?.toDouble() ?? 0,
 
-      rhymeScore:
-          (map['rhymeScore'] as num?)
-                  ?.toDouble() ??
-              0,
+      rhymeScore: (map['rhymeScore'] as num?)?.toDouble() ?? 0,
 
-      finalScore:
-          (map['finalScore'] as num?)
-                  ?.toDouble() ??
-              0,
+      finalScore: (map['finalScore'] as num?)?.toDouble() ?? 0,
 
-      isCorrect:
-          map['isCorrect'] == true,
+      isCorrect: map['isCorrect'] == true,
 
-      explanation:
-          map['explanation']
-                  ?.toString() ??
-              '',
+      explanation: map['explanation']?.toString() ?? '',
     );
   }
 }

@@ -7,14 +7,11 @@ import '../../../data/models/latihan_history_model.dart';
 import '../../../data/models/nlp_result_model.dart';
 import '../../../data/models/pantun_model.dart';
 import '../../../data/models/question_model.dart';
-
 import '../../../data/services/history_service.dart';
 import '../../../data/services/nlp_service.dart';
 import '../../../data/services/pantun_service.dart';
 import '../../../data/services/progress_service.dart';
-
 import '../../../routes/app_routes.dart';
-
 import '../../kategori/controllers/kategori_controller.dart';
 
 class LatihanController extends GetxController {
@@ -22,92 +19,101 @@ class LatihanController extends GetxController {
   // SERVICES
   // =====================================
 
-  final PantunService _pantunService =
-      Get.find<PantunService>();
+  final PantunService _pantunService = Get.find<PantunService>();
 
-  final HistoryService _historyService =
-      Get.find<HistoryService>();
+  final HistoryService _historyService = Get.find<HistoryService>();
 
-  final NlpService _nlpService =
-      Get.find<NlpService>();
+  final NlpService _nlpService = Get.find<NlpService>();
 
-  final ProgressService _progressService =
-      Get.find<ProgressService>();
+  final ProgressService _progressService = Get.find<ProgressService>();
 
   // =====================================
   // DATA UTAMA
   // =====================================
 
   late final PantunModel pantun;
-
   late final CategoryModel category;
+
+  // =====================================
+  // INPUT JAWABAN TEKS
+  // =====================================
+
+  /// Digunakan ketika:
+  /// answerMode = text_input.
+  final TextEditingController typedAnswerController = TextEditingController();
 
   // =====================================
   // STATE SOAL
   // =====================================
 
-  final questions =
-      <QuestionModel>[].obs;
+  final questions = <QuestionModel>[].obs;
 
-  final currentIndex =
-      0.obs;
+  final currentIndex = 0.obs;
 
-  final selectedAnswer =
-      ''.obs;
+  final selectedAnswer = ''.obs;
 
-  final displayedOptions =
-      <String>[].obs;
+  final displayedOptions = <String>[].obs;
 
-  final isLoading =
-      false.obs;
+  final isLoading = false.obs;
 
-  final isChecking =
-      false.obs;
+  final isChecking = false.obs;
 
-  final isAnswered =
-      false.obs;
+  final isAnswered = false.obs;
 
-  final isCorrect =
-      false.obs;
+  final isCorrect = false.obs;
 
-  final errorMessage =
-      ''.obs;
+  final errorMessage = ''.obs;
 
   // =====================================
   // STATE HASIL
   // =====================================
 
-  final correctCount =
-      0.obs;
+  final correctCount = 0.obs;
 
-  final wrongCount =
-      0.obs;
+  final wrongCount = 0.obs;
 
-  final isSavingResult =
-      false.obs;
+  final isSavingResult = false.obs;
 
-  final resultSaved =
-      false.obs;
+  final resultSaved = false.obs;
 
-  final progressSaved =
-      false.obs;
+  final progressSaved = false.obs;
 
   // =====================================
   // NLP
   // =====================================
 
-  final nlpResult =
-      Rxn<NlpResultModel>();
+  final nlpResult = Rxn<NlpResultModel>();
 
   // =====================================
   // HISTORY JAWABAN
   // =====================================
 
-  final answerHistory =
-      <AnswerHistoryModel>[].obs;
+  final answerHistory = <AnswerHistoryModel>[].obs;
 
   // =====================================
-  // GETTERS
+  // GETTER MODE JAWABAN
+  // =====================================
+
+  bool get isMultipleChoice => category.isMultipleChoice;
+
+  bool get isTextInput => category.isTextInput;
+
+  String get answerModeLabel => category.answerModeLabel;
+
+  String get answerInstruction {
+    if (isTextInput) {
+      return 'Ketik sendiri kata yang paling tepat '
+          'untuk melengkapi pantun.';
+    }
+
+    return 'Pilih kata yang paling tepat '
+        'untuk melengkapi pantun.';
+  }
+
+  bool get hasAnswer => selectedAnswer.value.trim().isNotEmpty;
+
+  // =====================================
+  // GETTER SOAL
   // =====================================
 
   QuestionModel? get currentQuestion {
@@ -115,14 +121,11 @@ class LatihanController extends GetxController {
       return null;
     }
 
-    if (currentIndex.value < 0 ||
-        currentIndex.value >=
-            questions.length) {
+    if (currentIndex.value < 0 || currentIndex.value >= questions.length) {
       return null;
     }
 
-    return questions[
-        currentIndex.value];
+    return questions[currentIndex.value];
   }
 
   int get currentNumber {
@@ -133,17 +136,14 @@ class LatihanController extends GetxController {
     return currentIndex.value + 1;
   }
 
-  int get totalQuestions {
-    return questions.length;
-  }
+  int get totalQuestions => questions.length;
 
   bool get isLastQuestion {
     if (questions.isEmpty) {
       return true;
     }
 
-    return currentIndex.value ==
-        questions.length - 1;
+    return currentIndex.value == questions.length - 1;
   }
 
   double get score {
@@ -151,15 +151,10 @@ class LatihanController extends GetxController {
       return 0;
     }
 
-    return correctCount.value /
-        questions.length *
-        100;
+    return correctCount.value / questions.length * 100;
   }
 
-  bool get isPassed {
-    return score >=
-        ProgressService.passingScore;
-  }
+  bool get isPassed => score >= ProgressService.passingScore;
 
   // =====================================
   // INIT
@@ -169,21 +164,45 @@ class LatihanController extends GetxController {
   void onInit() {
     super.onInit();
 
-    final arguments =
-        Get.arguments;
+    final arguments = Get.arguments;
 
     if (arguments is Map &&
-        arguments['pantun']
-            is PantunModel &&
-        arguments['category']
-            is CategoryModel) {
-      pantun =
-          arguments['pantun']
-              as PantunModel;
+        arguments['pantun'] is PantunModel &&
+        arguments['category'] is CategoryModel) {
+      pantun = arguments['pantun'] as PantunModel;
 
-      category =
-          arguments['category']
-              as CategoryModel;
+      category = arguments['category'] as CategoryModel;
+
+      debugPrint('==============================');
+
+      debugPrint('LATIHAN DIBUKA');
+
+      debugPrint(
+        'Level       : '
+        '${category.order}',
+      );
+
+      debugPrint(
+        'Tingkat     : '
+        '${category.levelLabel}',
+      );
+
+      debugPrint(
+        'Jenis       : '
+        '${category.pantunTypeLabel}',
+      );
+
+      debugPrint(
+        'Cara jawab  : '
+        '${category.answerModeLabel}',
+      );
+
+      debugPrint(
+        'Pantun      : '
+        '${pantun.id}',
+      );
+
+      debugPrint('==============================');
 
       loadQuestions();
 
@@ -200,59 +219,58 @@ class LatihanController extends GetxController {
     );
   }
 
+  @override
+  void onClose() {
+    typedAnswerController.dispose();
+
+    super.onClose();
+  }
+
   // =====================================
   // LOAD QUESTIONS
   // =====================================
 
   Future<void> loadQuestions() async {
     try {
-      isLoading.value =
-          true;
+      isLoading.value = true;
 
-      errorMessage.value =
-          '';
+      errorMessage.value = '';
 
-      final result =
-          await _pantunService
-              .getQuestions(
-        pantun.id,
-      );
+      final result = await _pantunService.getQuestions(pantun.id);
 
-      questions.assignAll(
-        result,
-      );
+      questions.assignAll(result);
 
-      currentIndex.value =
-          0;
+      currentIndex.value = 0;
 
-      correctCount.value =
-          0;
+      correctCount.value = 0;
 
-      wrongCount.value =
-          0;
+      wrongCount.value = 0;
 
       answerHistory.clear();
 
-      resultSaved.value =
-          false;
+      resultSaved.value = false;
 
-      progressSaved.value =
-          false;
+      progressSaved.value = false;
 
-      nlpResult.value =
-          null;
+      nlpResult.value = null;
 
       _prepareCurrentQuestion();
-    } catch (e) {
-      errorMessage.value =
-          'Gagal mengambil soal latihan.';
 
       debugPrint(
-        'ERROR LOAD QUESTIONS: $e',
+        'Jumlah soal: '
+        '${questions.length}',
       );
+
+      debugPrint(
+        'Mode latihan: '
+        '${category.answerMode}',
+      );
+    } catch (e) {
+      errorMessage.value = 'Gagal mengambil soal latihan.';
+
+      debugPrint('ERROR LOAD QUESTIONS: $e');
     } finally {
-      isLoading.value =
-          false;
+      isLoading.value = false;
     }
   }
 
@@ -261,20 +279,17 @@ class LatihanController extends GetxController {
   // =====================================
 
   void _prepareCurrentQuestion() {
-    selectedAnswer.value =
-        '';
+    selectedAnswer.value = '';
 
-    isAnswered.value =
-        false;
+    typedAnswerController.clear();
 
-    isCorrect.value =
-        false;
+    isAnswered.value = false;
 
-    nlpResult.value =
-        null;
+    isCorrect.value = false;
 
-    final question =
-        currentQuestion;
+    nlpResult.value = null;
+
+    final question = currentQuestion;
 
     if (question == null) {
       displayedOptions.clear();
@@ -282,32 +297,49 @@ class LatihanController extends GetxController {
       return;
     }
 
-    final options =
-        List<String>.from(
-      question.options,
-    );
+    // =================================
+    // MODE PILIH JAWABAN
+    // =================================
 
-    options.shuffle();
+    if (isMultipleChoice) {
+      final options = List<String>.from(question.options)
+        ..removeWhere((option) => option.trim().isEmpty)
+        ..shuffle();
 
-    displayedOptions.assignAll(
-      options,
-    );
+      displayedOptions.assignAll(options);
+
+      return;
+    }
+
+    // =================================
+    // MODE KETIK
+    // =================================
+
+    displayedOptions.clear();
   }
 
   // =====================================
   // PILIH JAWABAN
   // =====================================
 
-  void selectAnswer(
-    String answer,
-  ) {
-    if (isAnswered.value ||
-        isChecking.value) {
+  void selectAnswer(String answer) {
+    if (!isMultipleChoice || isAnswered.value || isChecking.value) {
       return;
     }
 
-    selectedAnswer.value =
-        answer;
+    selectedAnswer.value = answer.trim();
+  }
+
+  // =====================================
+  // KETIK JAWABAN
+  // =====================================
+
+  void setTypedAnswer(String answer) {
+    if (!isTextInput || isAnswered.value || isChecking.value) {
+      return;
+    }
+
+    selectedAnswer.value = answer;
   }
 
   // =====================================
@@ -315,68 +347,82 @@ class LatihanController extends GetxController {
   // =====================================
 
   Future<void> checkAnswer() async {
-    if (selectedAnswer
-        .value
-        .isEmpty) {
-      Get.snackbar(
-        'Pilih jawaban',
-        'Silakan pilih salah satu '
-            'jawaban terlebih dahulu.',
-        snackPosition:
-            SnackPosition.BOTTOM,
-      );
-
+    if (isAnswered.value || isChecking.value) {
       return;
     }
 
-    if (isAnswered.value ||
-        isChecking.value) {
-      return;
-    }
-
-    final question =
-        currentQuestion;
+    final question = currentQuestion;
 
     if (question == null) {
       return;
     }
 
+    final answer = selectedAnswer.value.trim();
+
+    // =================================
+    // VALIDASI JAWABAN
+    // =================================
+
+    if (answer.isEmpty) {
+      Get.snackbar(
+        isTextInput ? 'Ketik jawaban' : 'Pilih jawaban',
+        isTextInput
+            ? 'Silakan ketik jawaban '
+                  'terlebih dahulu.'
+            : 'Silakan pilih salah satu '
+                  'jawaban terlebih dahulu.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return;
+    }
+
+    // =================================
+    // VALIDASI OPTIONS
+    // =================================
+
+    if (isMultipleChoice && displayedOptions.isEmpty) {
+      Get.snackbar(
+        'Pilihan jawaban belum tersedia',
+        'Soal ini belum mempunyai '
+            'pilihan jawaban. '
+            'Periksa dataset soal.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return;
+    }
+
     try {
-      isChecking.value =
-          true;
+      isChecking.value = true;
+
+      // Simpan versi jawaban yang
+      // sudah dibersihkan.
+      selectedAnswer.value = answer;
 
       // =================================
       // KIRIM KE NLP BACKEND
       // =================================
 
-      final result =
-          await _nlpService
-              .analyzeAnswer(
-        template:
-            question.template,
+      final result = await _nlpService.analyzeAnswer(
+        template: question.template,
 
-        userAnswer:
-            selectedAnswer.value,
+        userAnswer: answer,
 
-        referenceAnswer:
-            question.referenceAnswer,
+        referenceAnswer: question.referenceAnswer,
 
-        targetRhyme:
-            question.targetRhyme,
+        targetRhyme: question.targetRhyme,
       );
 
       // =================================
-      // SIMPAN HASIL NLP
+      // HASIL NLP
       // =================================
 
-      nlpResult.value =
-          result;
+      nlpResult.value = result;
 
-      isCorrect.value =
-          result.isCorrect;
+      isCorrect.value = result.isCorrect;
 
-      isAnswered.value =
-          true;
+      isAnswered.value = true;
 
       // =================================
       // HITUNG BENAR / SALAH
@@ -394,35 +440,25 @@ class LatihanController extends GetxController {
 
       answerHistory.add(
         AnswerHistoryModel(
-          questionId:
-              question.id,
+          questionId: question.id,
 
-          lineIndex:
-              question.lineIndex,
+          lineIndex: question.lineIndex,
 
-          selectedAnswer:
-              selectedAnswer.value,
+          selectedAnswer: answer,
 
-          referenceAnswer:
-              question.referenceAnswer,
+          referenceAnswer: question.referenceAnswer,
 
-          semanticScore:
-              result.semanticScore,
+          semanticScore: result.semanticScore,
 
-          contextScore:
-              result.contextScore,
+          contextScore: result.contextScore,
 
-          rhymeScore:
-              result.rhymeScore,
+          rhymeScore: result.rhymeScore,
 
-          finalScore:
-              result.finalScore,
+          finalScore: result.finalScore,
 
-          isCorrect:
-              result.isCorrect,
+          isCorrect: result.isCorrect,
 
-          explanation:
-              result.explanation,
+          explanation: result.explanation,
         ),
       );
 
@@ -430,12 +466,28 @@ class LatihanController extends GetxController {
       // DEBUG
       // =================================
 
+      debugPrint('==============================');
+
+      debugPrint('HASIL ANALISIS NLP');
+
       debugPrint(
-        '==============================',
+        'Level       : '
+        '${category.order}',
       );
 
       debugPrint(
-        'HASIL ANALISIS NLP',
+        'Tingkat     : '
+        '${category.level}',
+      );
+
+      debugPrint(
+        'Jenis       : '
+        '${category.pantunType}',
+      );
+
+      debugPrint(
+        'Mode        : '
+        '${category.answerMode}',
       );
 
       debugPrint(
@@ -445,7 +497,7 @@ class LatihanController extends GetxController {
 
       debugPrint(
         'Jawaban User: '
-        '${selectedAnswer.value}',
+        '$answer',
       );
 
       debugPrint(
@@ -478,24 +530,22 @@ class LatihanController extends GetxController {
         '${result.isCorrect}',
       );
 
-      debugPrint(
-        '==============================',
-      );
+      debugPrint('==============================');
     } catch (e) {
       debugPrint(
-        'ERROR CHECK ANSWER NLP: $e',
+        'ERROR CHECK ANSWER NLP: '
+        '$e',
       );
 
       Get.snackbar(
         'NLP tidak dapat diakses',
-        'Pastikan server NLP sedang berjalan '
-            'dan alamat API sudah benar.',
-        snackPosition:
-            SnackPosition.BOTTOM,
+        'Pastikan server NLP sedang '
+            'berjalan dan alamat API '
+            'sudah benar.',
+        snackPosition: SnackPosition.BOTTOM,
       );
     } finally {
-      isChecking.value =
-          false;
+      isChecking.value = false;
     }
   }
 
@@ -507,9 +557,9 @@ class LatihanController extends GetxController {
     if (!isAnswered.value) {
       Get.snackbar(
         'Periksa jawaban',
-        'Periksa jawaban terlebih dahulu.',
-        snackPosition:
-            SnackPosition.BOTTOM,
+        'Periksa jawaban '
+            'terlebih dahulu.',
+        snackPosition: SnackPosition.BOTTOM,
       );
 
       return;
@@ -536,53 +586,77 @@ class LatihanController extends GetxController {
     }
 
     try {
-      isSavingResult.value =
-          true;
+      isSavingResult.value = true;
 
       // =================================
       // 1. SIMPAN HISTORY
       // =================================
 
       if (!resultSaved.value) {
-        final history =
-            LatihanHistoryModel(
-          pantunId:
-              pantun.id,
+        final history = LatihanHistoryModel(
+          // ===============================
+          // PANTUN
+          // ===============================
+          pantunId: pantun.id,
 
-          pantunTitle:
-              pantun.judul,
+          pantunTitle: pantun.judul,
 
-          kategori:
-              category.nama,
+          // ===============================
+          // LEVEL / KATEGORI
+          // ===============================
+          categoryId: category.id,
 
-          totalQuestions:
-              questions.length,
+          kategori: category.nama,
 
-          correctCount:
-              correctCount.value,
+          levelNumber: category.order,
 
-          wrongCount:
-              wrongCount.value,
+          difficultyLevel: category.level,
 
-          score:
-              score,
+          pantunType: category.pantunType,
 
-          answers:
-              List<AnswerHistoryModel>.from(
-            answerHistory,
-          ),
+          answerMode: category.answerMode,
+
+          // ===============================
+          // HASIL
+          // ===============================
+          totalQuestions: questions.length,
+
+          correctCount: correctCount.value,
+
+          wrongCount: wrongCount.value,
+
+          score: score,
+
+          // ===============================
+          // DETAIL NLP
+          // ===============================
+          answers: List<AnswerHistoryModel>.from(answerHistory),
         );
 
-        await _historyService
-            .saveHistory(
-          history,
-        );
+        await _historyService.saveHistory(history);
 
-        resultSaved.value =
-            true;
+        resultSaved.value = true;
+
+        debugPrint('History berhasil disimpan.');
 
         debugPrint(
-          'History berhasil disimpan.',
+          'History Level: '
+          '${category.order}',
+        );
+
+        debugPrint(
+          'History Tingkat: '
+          '${category.level}',
+        );
+
+        debugPrint(
+          'History Jenis: '
+          '${category.pantunType}',
+        );
+
+        debugPrint(
+          'History Mode: '
+          '${category.answerMode}',
         );
       }
 
@@ -591,26 +665,19 @@ class LatihanController extends GetxController {
       // =================================
 
       if (!progressSaved.value) {
-        await _progressService
-            .updatePantunProgress(
-          categoryId:
-              category.id,
+        await _progressService.updatePantunProgress(
+          categoryId: category.id,
 
-          categoryOrder:
-              category.order,
+          categoryOrder: category.order,
 
-          totalPantun:
-              category.totalPantun,
+          totalPantun: category.totalPantun,
 
-          pantunId:
-              pantun.id,
+          pantunId: pantun.id,
 
-          score:
-              score,
+          score: score,
         );
 
-        progressSaved.value =
-            true;
+        progressSaved.value = true;
 
         debugPrint(
           'Progress Firestore '
@@ -618,14 +685,19 @@ class LatihanController extends GetxController {
         );
 
         // =================================
-        // 3. REFRESH KATEGORI
+        // 3. REFRESH LEVEL
         // =================================
 
         await _refreshKategori();
 
         debugPrint(
-          'Progress pantun '
-          'berhasil diperbarui.',
+          'Progress pantun berhasil '
+          'diperbarui.',
+        );
+
+        debugPrint(
+          'Level    : '
+          '${category.order}',
         );
 
         debugPrint(
@@ -639,11 +711,13 @@ class LatihanController extends GetxController {
         );
 
         debugPrint(
-          'Nilai    : $score',
+          'Nilai    : '
+          '$score',
         );
 
         debugPrint(
-          'Lulus    : $isPassed',
+          'Lulus    : '
+          '$isPassed',
         );
       }
 
@@ -654,7 +728,8 @@ class LatihanController extends GetxController {
       showResult();
     } catch (e) {
       debugPrint(
-        'ERROR FINISH QUIZ: $e',
+        'ERROR FINISH QUIZ: '
+        '$e',
       );
 
       Get.snackbar(
@@ -662,31 +737,25 @@ class LatihanController extends GetxController {
         'Hasil latihan dapat dilihat, '
             'tetapi sebagian data mungkin '
             'belum tersimpan.',
-        snackPosition:
-            SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.BOTTOM,
       );
 
       showResult();
     } finally {
-      isSavingResult.value =
-          false;
+      isSavingResult.value = false;
     }
   }
 
   // =====================================
-  // REFRESH KATEGORI
+  // REFRESH LEVEL / KATEGORI
   // =====================================
 
   Future<void> _refreshKategori() async {
     try {
-      if (Get.isRegistered<
-          KategoriController>()) {
-        final kategoriController =
-            Get.find<
-                KategoriController>();
+      if (Get.isRegistered<KategoriController>()) {
+        final kategoriController = Get.find<KategoriController>();
 
-        await kategoriController
-            .loadData();
+        await kategoriController.loadData();
 
         debugPrint(
           'KategoriController '
@@ -694,7 +763,7 @@ class LatihanController extends GetxController {
         );
 
         debugPrint(
-          'Kategori terbuka sampai: '
+          'Level terbuka sampai: '
           '${kategoriController.highestUnlockedCategory.value}',
         );
       } else {
@@ -705,7 +774,8 @@ class LatihanController extends GetxController {
       }
     } catch (e) {
       debugPrint(
-        'ERROR REFRESH KATEGORI: $e',
+        'ERROR REFRESH KATEGORI: '
+        '$e',
       );
     }
   }
@@ -717,34 +787,51 @@ class LatihanController extends GetxController {
   void showResult() {
     Get.dialog(
       AlertDialog(
-        title:
-            const Text(
-          'Latihan Selesai',
-        ),
+        title: const Text('Latihan Selesai'),
 
         content: SingleChildScrollView(
           child: Column(
-            mainAxisSize:
-                MainAxisSize.min,
+            mainAxisSize: MainAxisSize.min,
 
             children: [
+              // ===========================
+              // JUDUL
+              // ===========================
               Text(
                 pantun.judul,
 
-                textAlign:
-                    TextAlign.center,
+                textAlign: TextAlign.center,
 
-                style:
-                    const TextStyle(
-                  fontWeight:
-                      FontWeight.bold,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
 
-              const SizedBox(
-                height: 16,
+              const SizedBox(height: 8),
+
+              // ===========================
+              // INFORMASI LEVEL
+              // ===========================
+              Text(
+                'Level '
+                '${category.order} • '
+                '${category.levelLabel}',
+
+                textAlign: TextAlign.center,
               ),
 
+              const SizedBox(height: 4),
+
+              Text(
+                '${category.pantunTypeLabel} • '
+                '${category.answerModeLabel}',
+
+                textAlign: TextAlign.center,
+              ),
+
+              const SizedBox(height: 16),
+
+              // ===========================
+              // HASIL
+              // ===========================
               Text(
                 'Total Soal: '
                 '${questions.length}',
@@ -760,140 +847,117 @@ class LatihanController extends GetxController {
                 '${wrongCount.value}',
               ),
 
-              const SizedBox(
-                height: 16,
-              ),
+              const SizedBox(height: 16),
 
               Text(
                 'Nilai: '
                 '${score.toStringAsFixed(0)}',
 
-                style:
-                    const TextStyle(
+                style: const TextStyle(
                   fontSize: 24,
-                  fontWeight:
-                      FontWeight.bold,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
 
-              const SizedBox(
-                height: 12,
-              ),
+              const SizedBox(height: 12),
 
               // ===========================
               // STATUS LULUS
               // ===========================
-
               if (isPassed)
                 const Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-                    Icon(
-                      Icons.check_circle,
-                    ),
+                    Icon(Icons.check_circle),
 
-                    SizedBox(
-                      width: 7,
-                    ),
+                    SizedBox(width: 7),
 
                     Text(
                       'LULUS',
 
-                      style:
-                          TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
-                      ),
+                      style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
                 )
               else
                 const Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-                    Icon(
-                      Icons.info_outline,
-                    ),
+                    Icon(Icons.info_outline),
 
-                    SizedBox(
-                      width: 7,
-                    ),
+                    SizedBox(width: 7),
 
                     Text(
                       'BELUM LULUS',
 
-                      style:
-                          TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
-                      ),
+                      style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
 
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
 
               Text(
                 isPassed
                     ? 'Pantun ini telah '
-                        'diselesaikan.'
-                    : 'Nilai minimal kelulusan '
-                        '${ProgressService.passingScore.toStringAsFixed(0)}. '
-                        'Silakan coba lagi.',
+                          'diselesaikan.'
+                    : 'Nilai minimal '
+                          'kelulusan '
+                          '${ProgressService.passingScore.toStringAsFixed(0)}. '
+                          'Silakan coba lagi.',
 
-                textAlign:
-                    TextAlign.center,
+                textAlign: TextAlign.center,
               ),
 
+              // ===========================
+              // INFORMASI PROGRESS LEVEL
+              // ===========================
               if (isPassed) ...[
-                const SizedBox(
-                  height: 8,
-                ),
+                const SizedBox(height: 8),
 
                 Text(
-                  category.totalPantun == 1
+                  category.totalPantun <= 1
                       ? 'Jika seluruh pantun '
-                          'dalam kategori telah selesai, '
-                          'kategori berikutnya akan terbuka.'
-                      : 'Lanjutkan pantun berikutnya '
-                          'untuk menyelesaikan kategori.',
+                            'pada Level '
+                            '${category.order} '
+                            'telah selesai, '
+                            'level berikutnya '
+                            'akan terbuka.'
+                      : 'Selesaikan '
+                            '${category.totalPantun} '
+                            'pantun pada Level '
+                            '${category.order} '
+                            'untuk membuka '
+                            'level berikutnya.',
 
-                  textAlign:
-                      TextAlign.center,
+                  textAlign: TextAlign.center,
                 ),
               ],
 
+              // ===========================
+              // STATUS SAVE
+              // ===========================
               if (resultSaved.value) ...[
-                const SizedBox(
-                  height: 12,
-                ),
+                const SizedBox(height: 12),
 
                 const Text(
                   'Riwayat latihan '
                   'telah tersimpan.',
 
-                  textAlign:
-                      TextAlign.center,
+                  textAlign: TextAlign.center,
                 ),
               ],
 
               if (progressSaved.value) ...[
-                const SizedBox(
-                  height: 5,
-                ),
+                const SizedBox(height: 5),
 
                 const Text(
                   'Progres belajar '
                   'telah diperbarui.',
 
-                  textAlign:
-                      TextAlign.center,
+                  textAlign: TextAlign.center,
                 ),
               ],
             ],
@@ -901,10 +965,9 @@ class LatihanController extends GetxController {
         ),
 
         actions: [
-          // ===============================
+          // =============================
           // ULANGI
-          // ===============================
-
+          // =============================
           TextButton(
             onPressed: () {
               Get.back();
@@ -912,84 +975,53 @@ class LatihanController extends GetxController {
               restartQuiz();
             },
 
-            child:
-                const Text(
-              'Ulangi',
-            ),
+            child: const Text('Ulangi'),
           ),
 
-          // ===============================
-          // LIHAT TERJEMAHAN / MATERI
-          // ===============================
-
+          // =============================
+          // LIHAT TERJEMAHAN
+          // =============================
           TextButton(
             onPressed: () {
               Get.back();
 
-              Get.offNamed(
-                Routes.materi,
-                arguments: pantun,
-              );
+              Get.offNamed(Routes.materi, arguments: pantun);
             },
 
-            child:
-                const Text(
-              'Lihat Terjemahan',
-            ),
+            child: const Text('Lihat Terjemahan'),
           ),
 
-          // ===============================
-          // KEMBALI KE KATEGORI
-          // ===============================
-
-          ElevatedButton(
-            onPressed:
-                backToCategory,
-
-            child:
-                const Text(
-              'Kategori',
-            ),
-          ),
+          // =============================
+          // KEMBALI KE LEVEL
+          // =============================
+          ElevatedButton(onPressed: backToCategory, child: const Text('Level')),
         ],
       ),
 
-      barrierDismissible:
-          false,
+      barrierDismissible: false,
     );
   }
 
   // =====================================
-  // KEMBALI KE HALAMAN KATEGORI
+  // KEMBALI KE HALAMAN LEVEL
   // =====================================
 
   Future<void> backToCategory() async {
-    // Tutup dialog hasil
+    // Tutup dialog hasil.
     Get.back();
 
-    // Kembali sampai halaman kategori
-    Get.until(
-      (route) =>
-          route.settings.name ==
-          Routes.kategori,
-    );
+    // Kembali ke halaman level.
+    Get.until((route) => route.settings.name == Routes.kategori);
 
-    // Baca ulang data Firestore
-    if (Get.isRegistered<
-        KategoriController>()) {
-      final kategoriController =
-          Get.find<
-              KategoriController>();
+    if (Get.isRegistered<KategoriController>()) {
+      final kategoriController = Get.find<KategoriController>();
 
-      await kategoriController
-          .loadData();
+      await kategoriController.loadData();
+
+      debugPrint('Kembali ke halaman level.');
 
       debugPrint(
-        'Kembali ke kategori.',
-      );
-
-      debugPrint(
-        'Kategori terbuka sampai: '
+        'Level terbuka sampai: '
         '${kategoriController.highestUnlockedCategory.value}',
       );
     }
@@ -1000,34 +1032,31 @@ class LatihanController extends GetxController {
   // =====================================
 
   void restartQuiz() {
-    currentIndex.value =
-        0;
+    currentIndex.value = 0;
 
-    correctCount.value =
-        0;
+    correctCount.value = 0;
 
-    wrongCount.value =
-        0;
+    wrongCount.value = 0;
 
     answerHistory.clear();
 
-    resultSaved.value =
-        false;
+    resultSaved.value = false;
 
-    progressSaved.value =
-        false;
+    progressSaved.value = false;
 
-    selectedAnswer.value =
-        '';
+    selectedAnswer.value = '';
 
-    isAnswered.value =
-        false;
+    typedAnswerController.clear();
 
-    isCorrect.value =
-        false;
+    isAnswered.value = false;
 
-    nlpResult.value =
-        null;
+    isCorrect.value = false;
+
+    isChecking.value = false;
+
+    isSavingResult.value = false;
+
+    nlpResult.value = null;
 
     _prepareCurrentQuestion();
   }

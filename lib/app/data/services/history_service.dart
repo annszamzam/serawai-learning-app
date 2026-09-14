@@ -5,11 +5,9 @@ import 'package:flutter/foundation.dart';
 import '../models/latihan_history_model.dart';
 
 class HistoryService {
-  final FirebaseFirestore _firestore =
-      FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  final FirebaseAuth _auth =
-      FirebaseAuth.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   // =====================================
   // CURRENT USER
@@ -19,58 +17,55 @@ class HistoryService {
     final user = _auth.currentUser;
 
     if (user == null) {
-      throw Exception(
-        'Pengguna belum login.',
-      );
+      throw Exception('Pengguna belum login.');
     }
 
     return user;
   }
 
   // =====================================
-  // SIMPAN RIWAYAT
+  // SAVE HISTORY
   // =====================================
 
-  Future<String> saveHistory(
-    LatihanHistoryModel history,
-  ) async {
+  Future<String> saveHistory(LatihanHistoryModel history) async {
     try {
       final user = _currentUser;
 
-      final document = await _firestore
+      final historyRef = _firestore
           .collection('users')
           .doc(user.uid)
           .collection('histories')
-          .add({
-        ...history.toMap(),
+          .doc();
 
-        'userId': user.uid,
+      final data = history.toMap();
 
-        'createdAt':
-            FieldValue.serverTimestamp(),
-      });
+      // Pastikan userId tidak dapat
+      // diambil dari input sembarangan.
+      data['userId'] = user.uid;
+
+      // Timestamp berasal dari server.
+      data['createdAt'] = FieldValue.serverTimestamp();
+
+      await historyRef.set(data);
 
       debugPrint(
         'Riwayat berhasil disimpan: '
-        '${document.id}',
+        '${historyRef.id}',
       );
 
-      return document.id;
+      return historyRef.id;
     } catch (e) {
-      debugPrint(
-        'ERROR SAVE HISTORY: $e',
-      );
+      debugPrint('ERROR SAVE HISTORY: $e');
 
       rethrow;
     }
   }
 
   // =====================================
-  // AMBIL SEMUA RIWAYAT
+  // GET HISTORIES
   // =====================================
 
-  Future<List<LatihanHistoryModel>>
-      getHistories() async {
+  Future<List<LatihanHistoryModel>> getHistories() async {
     try {
       final user = _currentUser;
 
@@ -78,21 +73,12 @@ class HistoryService {
           .collection('users')
           .doc(user.uid)
           .collection('histories')
-          .orderBy(
-            'createdAt',
-            descending: true,
-          )
+          .orderBy('createdAt', descending: true)
           .get();
 
-      final histories = snapshot.docs
-          .map(
-            (doc) =>
-                LatihanHistoryModel.fromMap(
-              doc.id,
-              doc.data(),
-            ),
-          )
-          .toList();
+      final histories = snapshot.docs.map((document) {
+        return LatihanHistoryModel.fromMap(document.id, document.data());
+      }).toList();
 
       debugPrint(
         'Jumlah riwayat: '
@@ -101,38 +87,7 @@ class HistoryService {
 
       return histories;
     } catch (e) {
-      debugPrint(
-        'ERROR GET HISTORIES: $e',
-      );
-
-      rethrow;
-    }
-  }
-
-  // =====================================
-  // HAPUS SATU RIWAYAT
-  // =====================================
-
-  Future<void> deleteHistory(
-    String historyId,
-  ) async {
-    try {
-      final user = _currentUser;
-
-      await _firestore
-          .collection('users')
-          .doc(user.uid)
-          .collection('histories')
-          .doc(historyId)
-          .delete();
-
-      debugPrint(
-        'Riwayat dihapus: $historyId',
-      );
-    } catch (e) {
-      debugPrint(
-        'ERROR DELETE HISTORY: $e',
-      );
+      debugPrint('ERROR GET HISTORIES: $e');
 
       rethrow;
     }

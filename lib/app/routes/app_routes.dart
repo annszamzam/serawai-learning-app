@@ -9,20 +9,14 @@ abstract class Routes {
 
   static const pantun = '/pantun';
 
-  static const pantunDetail =
-      '/pantun-detail';
-      
-    static const latihan =
-      '/latihan';
+  static const pantunDetail = '/pantun-detail';
 
-      static const materi = 
-      '/materi';
-      static const riwayat =
-    '/riwayat';
+  static const latihan = '/latihan';
 
-static const riwayatDetail =
-    '/riwayat-detail';
+  static const materi = '/materi';
+  static const riwayat = '/riwayat';
 
-    static const kategori =
-    '/kategori';
+  static const riwayatDetail = '/riwayat-detail';
+
+  static const kategori = '/kategori';
 }

@@ -2,300 +2,296 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../data/models/latihan_history_model.dart';
+import '../../../routes/app_routes.dart';
 import '../controllers/riwayat_controller.dart';
 
 class RiwayatView extends GetView<RiwayatController> {
-  const RiwayatView({
-    super.key,
-  });
+  const RiwayatView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
+      backgroundColor: colors.surface,
+
+      // =====================================
+      // APP BAR
+      // =====================================
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
         title: const Text(
-          'Riwayat & Progres',
+          'Riwayat Belajagh',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        centerTitle: true,
       ),
 
-      body: Obx(
-        () {
-          // =====================================
+      // =====================================
+      // BODY
+      // =====================================
+      body: SafeArea(
+        top: false,
+        child: Obx(() {
+          // =================================
           // LOADING
-          // =====================================
-
+          // =================================
           if (controller.isLoading.value) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return _buildLoading(context);
           }
 
-          // =====================================
+          // =================================
           // ERROR
-          // =====================================
-
+          // =================================
           if (controller.errorMessage.value.isNotEmpty) {
-            return _buildError();
+            return _buildError(context);
           }
 
-          // =====================================
+          // =================================
           // CONTENT
-          // =====================================
-
+          // =================================
           return RefreshIndicator(
-            onRefresh: controller.refreshHistories,
+            onRefresh: controller.loadHistories,
             child: ListView(
-              physics:
-                  const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(16),
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
               children: [
-                // =================================
-                // PROGRES
-                // =================================
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 540),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // =================================
+                        // SUMMARY
+                        // =================================
+                        _buildSummary(context),
 
-                _buildProgressSummary(),
+                        const SizedBox(height: 30),
 
-                const SizedBox(
-                  height: 28,
-                ),
+                        // =================================
+                        // TITLE
+                        // =================================
+                        _buildHistoryTitle(context),
 
-                // =================================
-                // RIWAYAT
-                // =================================
+                        const SizedBox(height: 16),
 
-                const Text(
-                  'Riwayat Latihan',
-                  style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.bold,
+                        // =================================
+                        // HISTORY LIST
+                        // =================================
+                        if (controller.histories.isEmpty)
+                          _buildEmpty(context)
+                        else
+                          ...controller.histories.map(
+                            (history) => Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: _buildHistoryCard(context, history),
+                            ),
+                          ),
+
+                        const SizedBox(height: 26),
+
+                        // =================================
+                        // FOOTER
+                        // =================================
+                        _buildFooter(context),
+                      ],
+                    ),
                   ),
-                ),
-
-                const SizedBox(
-                  height: 12,
-                ),
-
-                if (controller.histories.isEmpty)
-                  _buildEmpty()
-                else
-                  ...controller.histories.map(
-                    _buildHistoryCard,
-                  ),
-
-                const SizedBox(
-                  height: 30,
                 ),
               ],
             ),
           );
-        },
+        }),
       ),
     );
   }
 
   // =====================================
-  // PROGRESS SUMMARY
+  // SUMMARY
   // =====================================
 
-  Widget _buildProgressSummary() {
-    return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.stretch,
-      children: [
-        const Text(
-          'Progres Belajar',
-          style: TextStyle(
-            fontSize: 21,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+  Widget _buildSummary(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-        const SizedBox(
-          height: 14,
-        ),
+    final accuracy = controller.accuracy.clamp(0.0, 100.0).toDouble();
 
-        // =================================
-        // GRID RESPONSIF
-        // =================================
-
-        LayoutBuilder(
-          builder: (
-            context,
-            constraints,
-          ) {
-            final width =
-                constraints.maxWidth;
-
-            int crossAxisCount = 2;
-
-            if (width >= 900) {
-              crossAxisCount = 4;
-            } else if (width >= 650) {
-              crossAxisCount = 3;
-            }
-
-            return GridView.builder(
-              shrinkWrap: true,
-              physics:
-                  const NeverScrollableScrollPhysics(),
-              itemCount: 6,
-              gridDelegate:
-                  SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount:
-                    crossAxisCount,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-
-                // Tinggi tetap agar tidak
-                // terjadi RenderFlex overflow.
-                mainAxisExtent: 125,
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // =================================
+          // HEADER
+          // =================================
+          Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(
+                  Icons.insights_rounded,
+                  size: 25,
+                  color: colors.primary,
+                ),
               ),
-              itemBuilder: (
-                context,
-                index,
-              ) {
-                switch (index) {
-                  case 0:
-                    return _buildSummaryCard(
-                      icon:
-                          Icons.quiz_outlined,
-                      title:
-                          'Total Latihan',
-                      value:
-                          '${controller.totalLatihan}',
-                    );
 
-                  case 1:
-                    return _buildSummaryCard(
-                      icon:
-                          Icons.auto_stories,
-                      title:
-                          'Pantun Dipelajari',
-                      value:
-                          '${controller.totalPantunDipelajari}',
-                    );
+              const SizedBox(width: 13),
 
-                  case 2:
-                    return _buildSummaryCard(
-                      icon:
-                          Icons.analytics_outlined,
-                      title:
-                          'Rata-rata Nilai',
-                      value:
-                          controller.averageScore
-                              .toStringAsFixed(
-                            0,
-                          ),
-                    );
-
-                  case 3:
-                    return _buildSummaryCard(
-                      icon:
-                          Icons.emoji_events_outlined,
-                      title:
-                          'Nilai Tertinggi',
-                      value:
-                          controller.highestScore
-                              .toStringAsFixed(
-                            0,
-                          ),
-                    );
-
-                  case 4:
-                    return _buildSummaryCard(
-                      icon:
-                          Icons.check_circle_outline,
-                      title:
-                          'Jawaban Benar',
-                      value:
-                          '${controller.totalBenar}',
-                    );
-
-                  case 5:
-                    return _buildSummaryCard(
-                      icon:
-                          Icons.cancel_outlined,
-                      title:
-                          'Jawaban Salah',
-                      value:
-                          '${controller.totalSalah}',
-                    );
-
-                  default:
-                    return const SizedBox.shrink();
-                }
-              },
-            );
-          },
-        ),
-
-        const SizedBox(
-          height: 18,
-        ),
-
-        // =================================
-        // AKURASI
-        // =================================
-
-        Card(
-          child: Padding(
-            padding:
-                const EdgeInsets.all(
-              18,
-            ),
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.stretch,
-              children: [
-                Row(
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Expanded(
-                      child: Text(
-                        'Akurasi Jawaban',
-                        style: TextStyle(
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
+                    Text(
+                      'Progres Belajagh',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        color: colors.onPrimaryContainer,
                       ),
                     ),
 
+                    const SizedBox(height: 3),
+
                     Text(
-                      '${controller.accuracy.toStringAsFixed(0)}%',
-                      style: const TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
+                      'Ringkasan hasil latihan.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onPrimaryContainer.withValues(
+                          alpha: 0.78,
+                        ),
                       ),
                     ),
                   ],
                 ),
+              ),
+            ],
+          ),
 
-                const SizedBox(
-                  height: 12,
+          const SizedBox(height: 24),
+
+          // =================================
+          // METRICS
+          // =================================
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+            decoration: BoxDecoration(
+              color: colors.surface.withValues(alpha: 0.72),
+              borderRadius: BorderRadius.circular(17),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildMetric(
+                    context: context,
+                    value: '${controller.totalLatihan}',
+                    label: 'Latihan',
+                  ),
                 ),
 
-                LinearProgressIndicator(
-                  value:
-                      (controller.accuracy / 100)
-                          .clamp(
-                            0.0,
-                            1.0,
-                          )
-                          .toDouble(),
-                  minHeight: 7,
+                _buildMetricDivider(context),
+
+                Expanded(
+                  child: _buildMetric(
+                    context: context,
+                    value: controller.averageScore.toStringAsFixed(0),
+                    label: 'Ratau Nilai',
+                  ),
                 ),
 
-                const SizedBox(
-                  height: 10,
-                ),
+                _buildMetricDivider(context),
 
-                Text(
-                  '${controller.totalBenar} '
-                  'jawaban benar dari '
-                  '${controller.totalSoal} soal.',
+                Expanded(
+                  child: _buildMetric(
+                    context: context,
+                    value: '${accuracy.toStringAsFixed(0)}%',
+                    label: 'Akurasi',
+                  ),
                 ),
               ],
             ),
+          ),
+
+          const SizedBox(height: 18),
+
+          // =================================
+          // ACCURACY
+          // =================================
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Jawaban Benagh',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colors.onPrimaryContainer,
+                  ),
+                ),
+              ),
+
+              Text(
+                '${controller.totalBenar} / $_totalSoal',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: colors.onPrimaryContainer,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 8),
+
+          LinearProgressIndicator(
+            value: accuracy / 100,
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(10),
+            backgroundColor: colors.surface.withValues(alpha: 0.55),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================
+  // METRIC
+  // =====================================
+
+  Widget _buildMetric({
+    required BuildContext context,
+    required String value,
+    required String label,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          maxLines: 1,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+
+        const SizedBox(height: 4),
+
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: colors.onSurfaceVariant,
           ),
         ),
       ],
@@ -303,67 +299,44 @@ class RiwayatView extends GetView<RiwayatController> {
   }
 
   // =====================================
-  // SUMMARY CARD
+  // METRIC DIVIDER
   // =====================================
 
-  Widget _buildSummaryCard({
-    required IconData icon,
-    required String title,
-    required String value,
-  }) {
-    return Card(
-      child: Padding(
-        padding:
-            const EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 10,
+  Widget _buildMetricDivider(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Container(width: 1, height: 34, color: colors.outlineVariant);
+  }
+
+  // =====================================
+  // HISTORY TITLE
+  // =====================================
+
+  Widget _buildHistoryTitle(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Latihan yang Udim',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w900,
+          ),
         ),
-        child: Column(
-          mainAxisSize:
-              MainAxisSize.min,
-          mainAxisAlignment:
-              MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 27,
-            ),
 
-            const SizedBox(
-              height: 6,
-            ),
+        const SizedBox(height: 5),
 
-            Text(
-              value,
-              maxLines: 1,
-              style: const TextStyle(
-                fontSize: 21,
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(
-              height: 4,
-            ),
-
-            Flexible(
-              child: Text(
-                title,
-                maxLines: 2,
-                overflow:
-                    TextOverflow.ellipsis,
-                textAlign:
-                    TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 11,
-                  height: 1.15,
-                ),
-              ),
-            ),
-          ],
+        Text(
+          controller.histories.isEmpty
+              ? 'Lum adau latihan yang tersimpan.'
+              : '${controller.histories.length} riwayat latihan tersimpan.',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: colors.onSurfaceVariant,
+          ),
         ),
-      ),
+      ],
     );
   }
 
@@ -371,168 +344,157 @@ class RiwayatView extends GetView<RiwayatController> {
   // HISTORY CARD
   // =====================================
 
-  Widget _buildHistoryCard(
-    LatihanHistoryModel history,
-  ) {
-    return Card(
-      margin:
-          const EdgeInsets.only(
-        bottom: 12,
-      ),
+  Widget _buildHistoryCard(BuildContext context, LatihanHistoryModel history) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final passed = history.score >= 70;
+
+    return Material(
+      color: colors.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(19),
       child: InkWell(
-        borderRadius:
-            BorderRadius.circular(
-          12,
-        ),
+        borderRadius: BorderRadius.circular(19),
         onTap: () {
-          controller.openHistory(
-            history,
-          );
+          Get.toNamed(Routes.riwayatDetail, arguments: history);
         },
-        child: Padding(
-          padding:
-              const EdgeInsets.all(
-            16,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(19),
+            border: Border.all(color: colors.outlineVariant),
           ),
-          child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // ===========================
-              // HEADER
-              // ===========================
+              // =================================
+              // SCORE
+              // =================================
+              Container(
+                width: 54,
+                height: 54,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: passed
+                      ? colors.primaryContainer
+                      : colors.errorContainer,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Text(
+                  history.score.toStringAsFixed(0),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: passed
+                        ? colors.onPrimaryContainer
+                        : colors.onErrorContainer,
+                  ),
+                ),
+              ),
 
-              Row(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
-                children: [
-                  const CircleAvatar(
-                    child: Icon(
-                      Icons.history,
+              const SizedBox(width: 14),
+
+              // =================================
+              // CONTENT
+              // =================================
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // =================================
+                    // TITLE
+                    // =================================
+                    Text(
+                      history.pantunTitle.isEmpty
+                          ? 'Latihan Pantun'
+                          : history.pantunTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(
-                    width: 12,
-                  ),
+                    const SizedBox(height: 5),
 
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                    // =================================
+                    // METADATA
+                    // =================================
+                    Text(
+                      _historyMetadata(history),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+
+                    const SizedBox(height: 9),
+
+                    // =================================
+                    // STATUS + DATE
+                    // =================================
+                    Row(
                       children: [
+                        Icon(
+                          passed
+                              ? Icons.check_circle_rounded
+                              : Icons.info_outline_rounded,
+                          size: 16,
+                          color: passed ? colors.primary : colors.error,
+                        ),
+
+                        const SizedBox(width: 5),
+
                         Text(
-                          history.pantunTitle,
-                          style:
-                              const TextStyle(
-                            fontSize: 16,
-                            fontWeight:
-                                FontWeight.bold,
+                          passed ? 'Lulus' : 'Lum Lulus',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: passed ? colors.primary : colors.error,
                           ),
                         ),
 
-                        const SizedBox(
-                          height: 5,
-                        ),
+                        const SizedBox(width: 8),
 
                         Text(
-                          'Kategori: '
-                          '${history.kategori}',
-                          style:
-                              const TextStyle(
-                            fontSize: 13,
+                          '•',
+                          style: TextStyle(color: colors.onSurfaceVariant),
+                        ),
+
+                        const SizedBox(width: 8),
+
+                        Icon(
+                          Icons.schedule_outlined,
+                          size: 14,
+                          color: colors.onSurfaceVariant,
+                        ),
+
+                        const SizedBox(width: 4),
+
+                        Expanded(
+                          child: Text(
+                            _formatDate(history.createdAt),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ),
-
-                  const SizedBox(
-                    width: 6,
-                  ),
-
-                  const Icon(
-                    Icons.chevron_right,
-                  ),
-                ],
+                  ],
+                ),
               ),
 
-              const Divider(
-                height: 26,
-              ),
+              const SizedBox(width: 8),
 
-              // ===========================
-              // NILAI
-              // ===========================
-
-              Row(
-                children: [
-                  Expanded(
-                    child:
-                        _buildSmallInfo(
-                      'Nilai',
-                      history.score
-                          .toStringAsFixed(
-                        0,
-                      ),
-                    ),
-                  ),
-
-                  Expanded(
-                    child:
-                        _buildSmallInfo(
-                      'Benar',
-                      '${history.correctCount}',
-                    ),
-                  ),
-
-                  Expanded(
-                    child:
-                        _buildSmallInfo(
-                      'Salah',
-                      '${history.wrongCount}',
-                    ),
-                  ),
-
-                  Expanded(
-                    child:
-                        _buildSmallInfo(
-                      'Soal',
-                      '${history.totalQuestions}',
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(
-                height: 14,
-              ),
-
-              // ===========================
-              // TANGGAL
-              // ===========================
-
-              Row(
-                children: [
-                  const Icon(
-                    Icons.schedule,
-                    size: 15,
-                  ),
-
-                  const SizedBox(
-                    width: 6,
-                  ),
-
-                  Text(
-                    _formatDate(
-                      history.createdAt,
-                    ),
-                    style:
-                        const TextStyle(
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
+              // =================================
+              // OPEN
+              // =================================
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 23,
+                color: colors.onSurfaceVariant,
               ),
             ],
           ),
@@ -542,132 +504,127 @@ class RiwayatView extends GetView<RiwayatController> {
   }
 
   // =====================================
-  // SMALL INFO
+  // HISTORY METADATA
   // =====================================
 
-  Widget _buildSmallInfo(
-    String label,
-    String value,
-  ) {
-    return Column(
-      children: [
-        Text(
-          value,
-          maxLines: 1,
-          style:
-              const TextStyle(
-            fontSize: 15,
-            fontWeight:
-                FontWeight.bold,
-          ),
-        ),
+  String _historyMetadata(LatihanHistoryModel history) {
+    final values = <String>[];
 
-        const SizedBox(
-          height: 3,
-        ),
+    if (history.levelNumber > 0) {
+      values.add('Level ${history.levelNumber}');
+    }
 
-        Text(
-          label,
-          maxLines: 1,
-          overflow:
-              TextOverflow.ellipsis,
-          textAlign:
-              TextAlign.center,
-          style:
-              const TextStyle(
-            fontSize: 11,
-          ),
-        ),
-      ],
-    );
+    if (history.pantunType.isNotEmpty) {
+      values.add(history.pantunTypeLabel);
+    } else if (history.kategori.isNotEmpty) {
+      values.add(history.kategori);
+    }
+
+    if (history.answerMode.isNotEmpty) {
+      values.add(history.isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban');
+    }
+
+    if (values.isEmpty) {
+      return 'Pantun Serawai';
+    }
+
+    return values.join(' • ');
   }
 
   // =====================================
-  // FORMAT TANGGAL
+  // TOTAL SOAL
   // =====================================
 
-  String _formatDate(
-    DateTime? date,
-  ) {
-    if (date == null) {
-      return 'Waktu tidak tersedia';
+  int get _totalSoal {
+    int total = 0;
+
+    for (final history in controller.histories) {
+      total += history.totalQuestions;
     }
 
-    final day =
-        date.day.toString().padLeft(
-              2,
-              '0',
-            );
-
-    final month =
-        date.month.toString().padLeft(
-              2,
-              '0',
-            );
-
-    final year =
-        date.year;
-
-    final hour =
-        date.hour.toString().padLeft(
-              2,
-              '0',
-            );
-
-    final minute =
-        date.minute.toString().padLeft(
-              2,
-              '0',
-            );
-
-    return '$day/$month/$year '
-        '$hour:$minute';
+    return total;
   }
 
   // =====================================
   // EMPTY
   // =====================================
 
-  Widget _buildEmpty() {
-    return const Card(
-      child: Padding(
-        padding:
-            EdgeInsets.all(
-          30,
-        ),
-        child: Column(
-          children: [
-            Icon(
-              Icons.history_toggle_off,
-              size: 60,
-            ),
+  Widget _buildEmpty(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-            SizedBox(
-              height: 12,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(16),
             ),
+            child: Icon(
+              Icons.history_rounded,
+              size: 27,
+              color: colors.onPrimaryContainer,
+            ),
+          ),
 
-            Text(
-              'Belum ada riwayat latihan.',
-              textAlign:
-                  TextAlign.center,
-              style: TextStyle(
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
+          const SizedBox(height: 16),
 
-            SizedBox(
-              height: 6,
+          Text(
+            'Lum adau riwayat',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
             ),
+          ),
 
-            Text(
-              'Selesaikan latihan pantun '
-              'untuk melihat progres belajar.',
-              textAlign:
-                  TextAlign.center,
+          const SizedBox(height: 6),
+
+          Text(
+            'Udimkah latihan pantun batan '
+            'ngeliat progres belajagh di sini.',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.5,
+              color: colors.onSurfaceVariant,
             ),
-          ],
-        ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================
+  // LOADING
+  // =====================================
+
+  Widget _buildLoading(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircularProgressIndicator(),
+
+          const SizedBox(height: 16),
+
+          Text(
+            'Ngambik riwayat...',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -676,51 +633,107 @@ class RiwayatView extends GetView<RiwayatController> {
   // ERROR
   // =====================================
 
-  Widget _buildError() {
+  Widget _buildError(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Center(
       child: Padding(
-        padding:
-            const EdgeInsets.all(
-          24,
-        ),
+        padding: const EdgeInsets.all(28),
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 70,
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                Icons.error_outline_rounded,
+                color: colors.onErrorContainer,
+              ),
             ),
 
-            const SizedBox(
-              height: 16,
+            const SizedBox(height: 18),
+
+            Text(
+              'Riwayat lum pacak dibukau',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
+
+            const SizedBox(height: 8),
 
             Text(
               controller.errorMessage.value,
-              textAlign:
-                  TextAlign.center,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
 
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 22),
 
-            ElevatedButton.icon(
-              onPressed:
-                  controller.loadHistories,
-              icon:
-                  const Icon(
-                Icons.refresh,
-              ),
-              label:
-                  const Text(
-                'Coba Lagi',
-              ),
+            FilledButton.icon(
+              onPressed: controller.loadHistories,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Cubau Lagi'),
             ),
           ],
         ),
       ),
     );
+  }
+
+  // =====================================
+  // FOOTER
+  // =====================================
+
+  Widget _buildFooter(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Column(
+      children: [
+        Icon(Icons.auto_stories_outlined, size: 20, color: colors.primary),
+
+        const SizedBox(height: 7),
+
+        Text(
+          'Pantun Serawai • Bengkulu Selatan',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: colors.onSurfaceVariant,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // FORMAT DATE
+  // =====================================
+
+  String _formatDate(DateTime? date) {
+    if (date == null) {
+      return 'Waktu lum tersedia';
+    }
+
+    final day = date.day.toString().padLeft(2, '0');
+
+    final month = date.month.toString().padLeft(2, '0');
+
+    final year = date.year;
+
+    final hour = date.hour.toString().padLeft(2, '0');
+
+    final minute = date.minute.toString().padLeft(2, '0');
+
+    return '$day/$month/$year • $hour:$minute';
   }
 }

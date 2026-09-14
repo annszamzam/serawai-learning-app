@@ -4,34 +4,20 @@ import 'package:flutter/foundation.dart';
 import '../models/category_model.dart';
 
 class CategoryService {
-  final FirebaseFirestore _firestore =
-      FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<List<CategoryModel>>
-      getActiveCategories() async {
+  Future<List<CategoryModel>> getActiveCategories() async {
     try {
       final snapshot = await _firestore
           .collection('categories')
-          .where(
-            'isActive',
-            isEqualTo: true,
-          )
+          .where('isActive', isEqualTo: true)
           .get();
 
       final categories = snapshot.docs
-          .map(
-            (doc) => CategoryModel.fromMap(
-              doc.id,
-              doc.data(),
-            ),
-          )
+          .map((doc) => CategoryModel.fromMap(doc.id, doc.data()))
           .toList();
 
-      categories.sort(
-        (a, b) => a.order.compareTo(
-          b.order,
-        ),
-      );
+      categories.sort((a, b) => a.order.compareTo(b.order));
 
       debugPrint(
         'Jumlah kategori: '
@@ -40,9 +26,7 @@ class CategoryService {
 
       return categories;
     } catch (e) {
-      debugPrint(
-        'ERROR GET CATEGORIES: $e',
-      );
+      debugPrint('ERROR GET CATEGORIES: $e');
 
       rethrow;
     }

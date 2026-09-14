@@ -3,300 +3,3634 @@
     {
       "id": "category_01",
       "order": 1,
-      "nama": "Nasihat dan Budi Bahasa",
-      "description": "Pantun tentang nasihat, budi bahasa, dan hubungan baik antarsesama.",
+      "nama": "Pantun Nasihat Pemula I",
+      "description": "Pelajari 2 pantun nasihat tingkat Pemula dengan mode Pilih Jawaban.",
       "level": "pemula",
-      "totalPantun": 1,
+      "pantunType": "nasihat",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
       "isActive": true
     },
     {
       "id": "category_02",
       "order": 2,
-      "nama": "Perenungan dan Kehidupan",
-      "description": "Pantun tentang kehidupan, masa muda, dan perenungan dalam menjalani kehidupan.",
+      "nama": "Pantun Nasihat Pemula II",
+      "description": "Pelajari 2 pantun nasihat tingkat Pemula dengan mode Pilih Jawaban.",
       "level": "pemula",
-      "totalPantun": 1,
+      "pantunType": "nasihat",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
       "isActive": true
     },
     {
       "id": "category_03",
       "order": 3,
-      "nama": "Persahabatan dan Merantau",
-      "description": "Pantun tentang persahabatan, kebersamaan, dan hubungan meskipun berada di tempat yang berbeda.",
+      "nama": "Pantun Jenaka Pemula I",
+      "description": "Pelajari 2 pantun jenaka tingkat Pemula dengan mode Pilih Jawaban.",
       "level": "pemula",
-      "totalPantun": 1,
+      "pantunType": "jenaka",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_04",
+      "order": 4,
+      "nama": "Pantun Jenaka Pemula II",
+      "description": "Pelajari 2 pantun jenaka tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "jenaka",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_05",
+      "order": 5,
+      "nama": "Pantun Teka-Teki Pemula I",
+      "description": "Pelajari 2 pantun teka-teki tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "teka_teki",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_06",
+      "order": 6,
+      "nama": "Pantun Teka-Teki Pemula II",
+      "description": "Pelajari 2 pantun teka-teki tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "teka_teki",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_07",
+      "order": 7,
+      "nama": "Pantun Kiasan Pemula I",
+      "description": "Pelajari 2 pantun kiasan tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "kiasan",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_08",
+      "order": 8,
+      "nama": "Pantun Kiasan Pemula II",
+      "description": "Pelajari 2 pantun kiasan tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "kiasan",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_09",
+      "order": 9,
+      "nama": "Pantun Agama Pemula I",
+      "description": "Pelajari 2 pantun agama tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "agama",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_10",
+      "order": 10,
+      "nama": "Pantun Agama Pemula II",
+      "description": "Pelajari 2 pantun agama tingkat Pemula dengan mode Pilih Jawaban.",
+      "level": "pemula",
+      "pantunType": "agama",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_11",
+      "order": 11,
+      "nama": "Pantun Nasihat Menengah I",
+      "description": "Pelajari 2 pantun nasihat tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "nasihat",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_12",
+      "order": 12,
+      "nama": "Pantun Nasihat Menengah II",
+      "description": "Pelajari 2 pantun nasihat tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "nasihat",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_13",
+      "order": 13,
+      "nama": "Pantun Jenaka Menengah I",
+      "description": "Pelajari 2 pantun jenaka tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "jenaka",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_14",
+      "order": 14,
+      "nama": "Pantun Jenaka Menengah II",
+      "description": "Pelajari 2 pantun jenaka tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "jenaka",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_15",
+      "order": 15,
+      "nama": "Pantun Teka-Teki Menengah I",
+      "description": "Pelajari 2 pantun teka-teki tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "teka_teki",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_16",
+      "order": 16,
+      "nama": "Pantun Teka-Teki Menengah II",
+      "description": "Pelajari 2 pantun teka-teki tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "teka_teki",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_17",
+      "order": 17,
+      "nama": "Pantun Kiasan Menengah I",
+      "description": "Pelajari 2 pantun kiasan tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "kiasan",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_18",
+      "order": 18,
+      "nama": "Pantun Kiasan Menengah II",
+      "description": "Pelajari 2 pantun kiasan tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "kiasan",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_19",
+      "order": 19,
+      "nama": "Pantun Agama Menengah I",
+      "description": "Pelajari 2 pantun agama tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "agama",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_20",
+      "order": 20,
+      "nama": "Pantun Agama Menengah II",
+      "description": "Pelajari 2 pantun agama tingkat Menengah dengan mode Ketik Jawaban.",
+      "level": "menengah",
+      "pantunType": "agama",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_21",
+      "order": 21,
+      "nama": "Pantun Nasihat Mahir I",
+      "description": "Pelajari 2 pantun nasihat tingkat Mahir dengan mode Pilih Jawaban.",
+      "level": "mahir",
+      "pantunType": "nasihat",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_22",
+      "order": 22,
+      "nama": "Pantun Nasihat Mahir II",
+      "description": "Pelajari 2 pantun nasihat tingkat Mahir dengan mode Pilih Jawaban.",
+      "level": "mahir",
+      "pantunType": "nasihat",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_23",
+      "order": 23,
+      "nama": "Pantun Jenaka Mahir I",
+      "description": "Pelajari 2 pantun jenaka tingkat Mahir dengan mode Pilih Jawaban.",
+      "level": "mahir",
+      "pantunType": "jenaka",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_24",
+      "order": 24,
+      "nama": "Pantun Jenaka Mahir II",
+      "description": "Pelajari 2 pantun jenaka tingkat Mahir dengan mode Pilih Jawaban.",
+      "level": "mahir",
+      "pantunType": "jenaka",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_25",
+      "order": 25,
+      "nama": "Pantun Teka-Teki Mahir I",
+      "description": "Pelajari 2 pantun teka-teki tingkat Mahir dengan mode Pilih Jawaban.",
+      "level": "mahir",
+      "pantunType": "teka_teki",
+      "answerMode": "multiple_choice",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_26",
+      "order": 26,
+      "nama": "Pantun Teka-Teki Mahir II",
+      "description": "Pelajari 2 pantun teka-teki tingkat Mahir dengan mode Ketik Jawaban.",
+      "level": "mahir",
+      "pantunType": "teka_teki",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_27",
+      "order": 27,
+      "nama": "Pantun Kiasan Mahir I",
+      "description": "Pelajari 2 pantun kiasan tingkat Mahir dengan mode Ketik Jawaban.",
+      "level": "mahir",
+      "pantunType": "kiasan",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_28",
+      "order": 28,
+      "nama": "Pantun Kiasan Mahir II",
+      "description": "Pelajari 2 pantun kiasan tingkat Mahir dengan mode Ketik Jawaban.",
+      "level": "mahir",
+      "pantunType": "kiasan",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_29",
+      "order": 29,
+      "nama": "Pantun Agama Mahir I",
+      "description": "Pelajari 2 pantun agama tingkat Mahir dengan mode Ketik Jawaban.",
+      "level": "mahir",
+      "pantunType": "agama",
+      "answerMode": "text_input",
+      "totalPantun": 2,
+      "isActive": true
+    },
+    {
+      "id": "category_30",
+      "order": 30,
+      "nama": "Pantun Agama Mahir II",
+      "description": "Pelajari 2 pantun agama tingkat Mahir dengan mode Ketik Jawaban.",
+      "level": "mahir",
+      "pantunType": "agama",
+      "answerMode": "text_input",
+      "totalPantun": 2,
       "isActive": true
     }
   ],
-
   "pantun": [
     {
       "id": "pantun_001",
       "categoryId": "category_01",
       "orderInCategory": 1,
-
-      "judul": "Pantun Nasihat / Budi Bahasa",
-      "kategori": "nasihat",
+      "judul": "Pantun Nasihat 01",
+      "kategori": "Pantun Nasihat",
       "level": "pemula",
-
       "baris": [
-        "Anak ikan di makan ikan,",
-        "Anak tenggiri di aik laut.",
-        "Sanak ukan keluarga ukan,",
-        "Karnau budi jalanau tersangkut."
+        "Ayiak kecik turun ke muarau",
+        "Ikan berenang dekat titi",
+        "Hormati mak ngan bak kitau",
+        "Supayau selamat sampai mati"
       ],
-
       "terjemahan": [
-        "Anak ikan dimakan ikan,",
-        "Anak tenggiri di air laut.",
-        "Keluarga bukan saudara bukan,",
-        "Karena budi bahasa kita jadi terikat."
+        "Air kecil mengalir ke muara",
+        "Ikan berenang dekat titian",
+        "Hormatilah ibu dan ayah kita",
+        "Agar selamat sampai akhir hayat"
       ],
-
       "polaRima": "ABAB",
       "isActive": true,
-
+      "sourceNo": "N01",
+      "temaKunci": "Hormat orang tua",
+      "basis": "R1, R2, R7",
       "questions": [
         {
           "id": "q_001_01",
           "lineIndex": 2,
-
-          "template": "Anak ikan di makan ikan,\nAnak tenggiri di aik laut.\nSanak ukan keluarga ____,\nKarnau budi jalanau tersangkut.",
-
-          "referenceAnswer": "ukan",
-
+          "template": "Ayiak kecik turun ke muarau\nIkan berenang dekat titi\nHormati mak ngan bak ____\nSupayau selamat sampai mati",
+          "referenceAnswer": "kitau",
+          "targetRhyme": "au",
           "options": [
-            "ukan",
-            "laut",
-            "ikan",
-            "budi"
-          ],
-
-          "targetRhyme": "an",
-
-          "explanation": "Kata 'ukan' melengkapi baris ketiga dan mempertahankan pola rima A-B-A-B dengan bunyi akhir -an."
+            "ukurannau",
+            "dilupau",
+            "kitau",
+            "gayau",
+            "duau",
+            "damau",
+            "kelau",
+            "jemau",
+            "sajau",
+            "lupau"
+          ]
         },
-
         {
           "id": "q_001_02",
           "lineIndex": 3,
-
-          "template": "Anak ikan di makan ikan,\nAnak tenggiri di aik laut.\nSanak ukan keluarga ukan,\nKarnau budi jalanau ____.",
-
-          "referenceAnswer": "tersangkut",
-
+          "template": "Ayiak kecik turun ke muarau\nIkan berenang dekat titi\nHormati mak ngan bak kitau\nSupayau selamat sampai ____",
+          "referenceAnswer": "mati",
+          "targetRhyme": "ti",
           "options": [
-            "tersangkut",
-            "ukan",
-            "ikan",
-            "padang"
-          ],
-
-          "targetRhyme": "ut",
-
-          "explanation": "Kata 'tersangkut' sesuai dengan isi pantun dan memiliki bunyi akhir -ut yang berpasangan dengan kata 'laut'."
+            "mati",
+            "ini",
+            "budi",
+            "beseri",
+            "ramai",
+            "menghakimi",
+            "hati",
+            "dighi",
+            "dicari",
+            "hari"
+          ]
         }
       ],
-
-      "vocabulary": [
-        {
-          "id": "v_001_01",
-          "serawai": "aik",
-          "indonesia": "air",
-          "keterangan": "Kosakata Bahasa Serawai yang digunakan pada baris kedua."
-        },
-
-        {
-          "id": "v_001_02",
-          "serawai": "ukan",
-          "indonesia": "bukan",
-          "keterangan": "Kosakata Bahasa Serawai yang digunakan pada baris ketiga."
-        },
-
-        {
-          "id": "v_001_03",
-          "serawai": "karnau",
-          "indonesia": "karena",
-          "keterangan": "Kosakata Bahasa Serawai yang digunakan pada baris keempat."
-        },
-
-        {
-          "id": "v_001_04",
-          "serawai": "sanak",
-          "indonesia": "saudara atau kerabat",
-          "keterangan": "Kosakata yang berkaitan dengan hubungan kekerabatan."
-        }
-      ]
+      "vocabulary": []
     },
-
     {
       "id": "pantun_002",
-      "categoryId": "category_02",
-      "orderInCategory": 1,
-
-      "judul": "Pantun Perenungan / Kehidupan",
-      "kategori": "kehidupan",
+      "categoryId": "category_01",
+      "orderInCategory": 2,
+      "judul": "Pantun Nasihat 02",
+      "kategori": "Pantun Nasihat",
       "level": "pemula",
-
       "baris": [
-        "Kayu balam di tengah padang,",
-        "Rimbun daun tempat bepaut.",
-        "Masa muda jangan dibuang,",
-        "Bila tuo menyesal surut."
+        "Pagi-pagi pegi ke umau",
+        "Serindak dipakai di palak",
+        "Kalu berjanji jangan lupau",
+        "Janji ditepati perangai alap"
       ],
-
       "terjemahan": [
-        "Kayu balam di tengah padang,",
-        "Rimbun daun tempat bergantung.",
-        "Masa muda jangan disia-siakan,",
-        "Kalau sudah tua barulah menyesal."
+        "Pagi-pagi pergi ke ladang",
+        "Tudung dipakai di kepala",
+        "Kalau berjanji jangan lupa",
+        "Menepati janji adalah perangai yang baik"
       ],
-
       "polaRima": "ABAB",
       "isActive": true,
-
+      "sourceNo": "N02",
+      "temaKunci": "Menepati janji",
+      "basis": "R2, R3",
       "questions": [
         {
           "id": "q_002_01",
           "lineIndex": 2,
-
-          "template": "Kayu balam di tengah padang,\nRimbun daun tempat bepaut.\nMasa muda jangan ____,\nBila tuo menyesal surut.",
-
-          "referenceAnswer": "dibuang",
-
+          "template": "Pagi-pagi pegi ke umau\nSerindak dipakai di palak\nKalu berjanji jangan ____\nJanji ditepati perangai alap",
+          "referenceAnswer": "lupau",
+          "targetRhyme": "au",
           "options": [
-            "dibuang",
-            "bepaut",
-            "surut",
-            "tuo"
-          ],
-
-          "targetRhyme": "ang",
-
-          "explanation": "Kata 'dibuang' sesuai dengan makna nasihat agar masa muda tidak disia-siakan dan mempertahankan bunyi akhir -ang."
+            "sajau",
+            "ukurannau",
+            "duau",
+            "damau",
+            "gayau",
+            "jemau",
+            "lupau",
+            "kelau",
+            "kitau",
+            "dilupau"
+          ]
         },
-
         {
           "id": "q_002_02",
           "lineIndex": 3,
-
-          "template": "Kayu balam di tengah padang,\nRimbun daun tempat bepaut.\nMasa muda jangan dibuang,\nBila tuo menyesal ____.",
-
-          "referenceAnswer": "surut",
-
+          "template": "Pagi-pagi pegi ke umau\nSerindak dipakai di palak\nKalu berjanji jangan lupau\nJanji ditepati perangai ____",
+          "referenceAnswer": "alap",
+          "targetRhyme": "ap",
           "options": [
-            "surut",
-            "padang",
-            "dibuang",
-            "balam"
-          ],
-
-          "targetRhyme": "ut",
-
-          "explanation": "Kata 'surut' melengkapi baris keempat dan memiliki bunyi akhir -ut yang berpasangan dengan kata 'bepaut'."
+            "mati",
+            "kawan",
+            "alap",
+            "cakap",
+            "lupau",
+            "gelap",
+            "hari",
+            "kitau",
+            "kelau",
+            "lelap"
+          ]
         }
       ],
-
-      "vocabulary": [
-        {
-          "id": "v_002_01",
-          "serawai": "bepaut",
-          "indonesia": "bergantung atau berpaut",
-          "keterangan": "Kosakata yang digunakan pada baris kedua pantun."
-        },
-
-        {
-          "id": "v_002_02",
-          "serawai": "tuo",
-          "indonesia": "tua",
-          "keterangan": "Kosakata Bahasa Serawai untuk kata tua."
-        }
-      ]
+      "vocabulary": []
     },
-
     {
       "id": "pantun_003",
-      "categoryId": "category_03",
+      "categoryId": "category_02",
       "orderInCategory": 1,
-
-      "judul": "Pantun Persahabatan / Merantau",
-      "kategori": "persahabatan",
+      "judul": "Pantun Nasihat 03",
+      "kategori": "Pantun Nasihat",
       "level": "pemula",
-
       "baris": [
-        "Buah durian masak di dahan,",
-        "Jatuh sebutir di dekat sumur.",
-        "Kito berjalan berlainan badan,",
-        "Asal hati tetep sepekan umur."
+        "Buluah tinggi dekat laman",
+        "Burung kecik hinggap di dahan",
+        "Jangan galak merendah kawan",
+        "Alap perangai jadi teladan"
       ],
-
       "terjemahan": [
-        "Buah durian masak di dahan,",
-        "Jatuh sebutir di dekat sumur.",
-        "Kita berjalan terpisah badan,",
-        "Asalkan hati tetap sejalan dan akur."
+        "Bambu tinggi dekat halaman",
+        "Burung kecil hinggap di dahan",
+        "Jangan suka merendahkan teman",
+        "Perangai baik menjadi teladan"
       ],
-
       "polaRima": "ABAB",
       "isActive": true,
-
+      "sourceNo": "N03",
+      "temaKunci": "Menghargai orang",
+      "basis": "R1, R2",
       "questions": [
         {
           "id": "q_003_01",
           "lineIndex": 2,
-
-          "template": "Buah durian masak di dahan,\nJatuh sebutir di dekat sumur.\nKito berjalan berlainan ____,\nAsal hati tetep sepekan umur.",
-
-          "referenceAnswer": "badan",
-
-          "options": [
-            "badan",
-            "sumur",
-            "umur",
-            "tetep"
-          ],
-
+          "template": "Buluah tinggi dekat laman\nBurung kecik hinggap di dahan\nJangan galak merendah ____\nAlap perangai jadi teladan",
+          "referenceAnswer": "kawan",
           "targetRhyme": "an",
-
-          "explanation": "Kata 'badan' sesuai dengan konteks perpisahan secara fisik dan memiliki rima -an yang berpasangan dengan kata 'dahan'."
+          "options": [
+            "jaminan",
+            "kawan",
+            "ujian",
+            "minuman",
+            "pergaulan",
+            "jalan",
+            "beriman",
+            "ucapan",
+            "ingatan",
+            "teladan"
+          ]
         },
-
         {
           "id": "q_003_02",
           "lineIndex": 3,
-
-          "template": "Buah durian masak di dahan,\nJatuh sebutir di dekat sumur.\nKito berjalan berlainan badan,\nAsal hati tetep sepekan ____.",
-
-          "referenceAnswer": "umur",
-
+          "template": "Buluah tinggi dekat laman\nBurung kecik hinggap di dahan\nJangan galak merendah kawan\nAlap perangai jadi ____",
+          "referenceAnswer": "teladan",
+          "targetRhyme": "an",
           "options": [
-            "umur",
-            "dahan",
-            "badan",
-            "durian"
-          ],
-
-          "targetRhyme": "ur",
-
-          "explanation": "Kata 'umur' melengkapi baris keempat dan menghasilkan bunyi akhir -ur yang berpasangan dengan kata 'sumur'."
+            "berjalan",
+            "pergaulan",
+            "undangan",
+            "beriman",
+            "minuman",
+            "jaminan",
+            "ingatan",
+            "kawan",
+            "teladan",
+            "ucapan"
+          ]
         }
       ],
-
-      "vocabulary": [
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_004",
+      "categoryId": "category_02",
+      "orderInCategory": 2,
+      "judul": "Pantun Nasihat 04",
+      "kategori": "Pantun Nasihat",
+      "level": "pemula",
+      "baris": [
+        "Ayiak Manna bening pagi",
+        "Perahu kecik menuju ulu",
+        "Rajin belajar tiap hari",
+        "Ilmu jadi bekal kelau"
+      ],
+      "terjemahan": [
+        "Air Manna jernih di pagi hari",
+        "Perahu kecil menuju hulu",
+        "Rajinlah belajar setiap hari",
+        "Ilmu menjadi bekal kelak"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N04",
+      "temaKunci": "Rajin belajar",
+      "basis": "R1, R2",
+      "questions": [
         {
-          "id": "v_003_01",
-          "serawai": "kito",
-          "indonesia": "kita",
-          "keterangan": "Kosakata Bahasa Serawai untuk kata kita."
+          "id": "q_004_01",
+          "lineIndex": 2,
+          "template": "Ayiak Manna bening pagi\nPerahu kecik menuju ulu\nRajin belajar tiap ____\nIlmu jadi bekal kelau",
+          "referenceAnswer": "hari",
+          "targetRhyme": "ri",
+          "options": [
+            "sendiri",
+            "ini",
+            "sehari",
+            "hari",
+            "dicari",
+            "dighi",
+            "budi",
+            "beseri",
+            "menghakimi",
+            "mati"
+          ]
         },
-
         {
-          "id": "v_003_02",
-          "serawai": "tetep",
-          "indonesia": "tetap",
-          "keterangan": "Kosakata yang digunakan pada baris keempat pantun."
+          "id": "q_004_02",
+          "lineIndex": 3,
+          "template": "Ayiak Manna bening pagi\nPerahu kecik menuju ulu\nRajin belajar tiap hari\nIlmu jadi bekal ____",
+          "referenceAnswer": "kelau",
+          "targetRhyme": "au",
+          "options": [
+            "sajau",
+            "ukurannau",
+            "duau",
+            "damau",
+            "lupau",
+            "kitau",
+            "jemau",
+            "gayau",
+            "kelau",
+            "dilupau"
+          ]
         }
-      ]
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_005",
+      "categoryId": "category_03",
+      "orderInCategory": 1,
+      "judul": "Pantun Jenaka 01",
+      "kategori": "Pantun Jenaka",
+      "level": "pemula",
+      "baris": [
+        "Ayam putih naik paghar",
+        "Kucing nyubuk bawah peti",
+        "Bujang belagak besisir lebar",
+        "Sisir dicari di palak sendiri"
+      ],
+      "terjemahan": [
+        "Ayam putih naik pagar",
+        "Kucing mengintip dari bawah peti",
+        "Si bujang bergaya hendak bersisir",
+        "Ternyata sisir sudah ada di kepalanya sendiri"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J01",
+      "temaKunci": "Lupa sisir",
+      "basis": "R1, R3, R7",
+      "questions": [
+        {
+          "id": "q_005_01",
+          "lineIndex": 2,
+          "template": "Ayam putih naik paghar\nKucing nyubuk bawah peti\nBujang belagak besisir ____\nSisir dicari di palak sendiri",
+          "referenceAnswer": "lebar",
+          "targetRhyme": "ar",
+          "options": [
+            "belajar",
+            "apo",
+            "beseri",
+            "ngalir",
+            "diumbar",
+            "lebar",
+            "pikir",
+            "terukur",
+            "duau",
+            "diantar"
+          ]
+        },
+        {
+          "id": "q_005_02",
+          "lineIndex": 3,
+          "template": "Ayam putih naik paghar\nKucing nyubuk bawah peti\nBujang belagak besisir lebar\nSisir dicari di palak ____",
+          "referenceAnswer": "sendiri",
+          "targetRhyme": "ri",
+          "options": [
+            "budi",
+            "dicari",
+            "sehari",
+            "ramai",
+            "beseri",
+            "sekali",
+            "bermimpi",
+            "sendiri",
+            "hari",
+            "dighi"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_006",
+      "categoryId": "category_03",
+      "orderInCategory": 2,
+      "judul": "Pantun Jenaka 02",
+      "kategori": "Pantun Jenaka",
+      "level": "pemula",
+      "baris": [
+        "Pegi berayak ke Pasar Manna",
+        "Meli kecepik warna hijau",
+        "Pak uncu bingung bukan karna apo",
+        "Kecepik kanan dipakai duau"
+      ],
+      "terjemahan": [
+        "Pergi berjalan-jalan ke Pasar Manna",
+        "Membeli sandal berwarna hijau",
+        "Paman bingung bukan karena apa",
+        "Dua-duanya ternyata sandal sebelah kanan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J02",
+      "temaKunci": "Salah sandal",
+      "basis": "R1, R3",
+      "questions": [
+        {
+          "id": "q_006_01",
+          "lineIndex": 2,
+          "template": "Pegi berayak ke Pasar Manna\nMeli kecepik warna hijau\nPak uncu bingung bukan karna ____\nKecepik kanan dipakai duau",
+          "referenceAnswer": "apo",
+          "targetRhyme": "po",
+          "options": [
+            "mengantuk",
+            "lebar",
+            "sendiri",
+            "duau",
+            "beseri",
+            "itu",
+            "kato",
+            "apo",
+            "bermimpi",
+            "terduduk"
+          ]
+        },
+        {
+          "id": "q_006_02",
+          "lineIndex": 3,
+          "template": "Pegi berayak ke Pasar Manna\nMeli kecepik warna hijau\nPak uncu bingung bukan karna apo\nKecepik kanan dipakai ____",
+          "referenceAnswer": "duau",
+          "targetRhyme": "au",
+          "options": [
+            "lupau",
+            "dilupau",
+            "adau",
+            "gayau",
+            "duau",
+            "kitau",
+            "kelau",
+            "ukurannau",
+            "damau",
+            "jemau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_007",
+      "categoryId": "category_04",
+      "orderInCategory": 1,
+      "judul": "Pantun Jenaka 03",
+      "kategori": "Pantun Jenaka",
+      "level": "pemula",
+      "baris": [
+        "Nyugh jatuh dekat perigi",
+        "Kaput lari masuk kebun",
+        "Nginak tinau bujang beseri",
+        "Lupa jalan jatuh terduduk"
+      ],
+      "terjemahan": [
+        "Kelapa jatuh dekat sumur",
+        "Burung kaput lari masuk kebun",
+        "Melihat gadis, si bujang berseri-seri",
+        "Lupa jalan hingga jatuh terduduk"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J03",
+      "temaKunci": "Bujang gugup",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_007_01",
+          "lineIndex": 2,
+          "template": "Nyugh jatuh dekat perigi\nKaput lari masuk kebun\nNginak tinau bujang ____\nLupa jalan jatuh terduduk",
+          "referenceAnswer": "beseri",
+          "targetRhyme": "ri",
+          "options": [
+            "ramai",
+            "dighi",
+            "dicari",
+            "beseri",
+            "bermimpi",
+            "sekali",
+            "hari",
+            "sehari",
+            "budi",
+            "sendiri"
+          ]
+        },
+        {
+          "id": "q_007_02",
+          "lineIndex": 3,
+          "template": "Nyugh jatuh dekat perigi\nKaput lari masuk kebun\nNginak tinau bujang beseri\nLupa jalan jatuh ____",
+          "referenceAnswer": "terduduk",
+          "targetRhyme": "uk",
+          "options": [
+            "beseri",
+            "menyerah",
+            "lebar",
+            "mengantuk",
+            "sendiri",
+            "terduduk",
+            "duau",
+            "bermimpi",
+            "apo",
+            "berjalan"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_008",
+      "categoryId": "category_04",
+      "orderInCategory": 2,
+      "judul": "Pantun Jenaka 04",
+      "kategori": "Pantun Jenaka",
+      "level": "pemula",
+      "baris": [
+        "Ayiak panas dalam belangau",
+        "Ikan kecik masuk peti",
+        "Jemau bilang nidau mengantuk",
+        "Kudai duduk udim bermimpi"
+      ],
+      "terjemahan": [
+        "Air panas di dalam belanga",
+        "Ikan kecil masuk ke peti",
+        "Seseorang berkata tidak mengantuk",
+        "Baru saja duduk sudah bermimpi"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J04",
+      "temaKunci": "Ketiduran",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_008_01",
+          "lineIndex": 2,
+          "template": "Ayiak panas dalam belangau\nIkan kecik masuk peti\nJemau bilang nidau ____\nKudai duduk udim bermimpi",
+          "referenceAnswer": "mengantuk",
+          "targetRhyme": "uk",
+          "options": [
+            "apo",
+            "berjalan",
+            "lebar",
+            "sendiri",
+            "mengantuk",
+            "menyerah",
+            "terduduk",
+            "bermimpi",
+            "beseri",
+            "duau"
+          ]
+        },
+        {
+          "id": "q_008_02",
+          "lineIndex": 3,
+          "template": "Ayiak panas dalam belangau\nIkan kecik masuk peti\nJemau bilang nidau mengantuk\nKudai duduk udim ____",
+          "referenceAnswer": "bermimpi",
+          "targetRhyme": "pi",
+          "options": [
+            "sekali",
+            "ramai",
+            "dighi",
+            "beseri",
+            "bermimpi",
+            "sehari",
+            "dicari",
+            "hari",
+            "sendiri",
+            "budi"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_009",
+      "categoryId": "category_05",
+      "orderInCategory": 1,
+      "judul": "Pantun Teka-Teki 01",
+      "kategori": "Pantun Teka-Teki",
+      "level": "pemula",
+      "baris": [
+        "Ayiak laut sampai ke pasir",
+        "Bulan malam nampak berseri",
+        "Ghumah keras dibatak dighi",
+        "Bejalan pelan, tapau ini?"
+      ],
+      "terjemahan": [
+        "Air laut sampai ke pasir",
+        "Bulan malam tampak berseri",
+        "Rumah keras dibawa sendiri",
+        "Berjalan pelan, apakah ini?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T01",
+      "temaKunci": "Penyu",
+      "basis": "R4, R5",
+      "questions": [
+        {
+          "id": "q_009_01",
+          "lineIndex": 2,
+          "template": "Ayiak laut sampai ke pasir\nBulan malam nampak berseri\nGhumah keras dibatak ____\nBejalan pelan, tapau ini?",
+          "referenceAnswer": "dighi",
+          "targetRhyme": "hi",
+          "options": [
+            "dicari",
+            "budi",
+            "hari",
+            "tadi",
+            "nilai",
+            "ramai",
+            "beseri",
+            "dighi",
+            "ini",
+            "mati"
+          ]
+        },
+        {
+          "id": "q_009_02",
+          "lineIndex": 3,
+          "template": "Ayiak laut sampai ke pasir\nBulan malam nampak berseri\nGhumah keras dibatak dighi\nBejalan pelan, tapau ____?",
+          "referenceAnswer": "ini",
+          "targetRhyme": "ni",
+          "options": [
+            "dighi",
+            "mati",
+            "dicari",
+            "ini",
+            "beseri",
+            "budi",
+            "ramai",
+            "nilai",
+            "hari",
+            "tadi"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_010",
+      "categoryId": "category_05",
+      "orderInCategory": 2,
+      "judul": "Pantun Teka-Teki 02",
+      "kategori": "Pantun Teka-Teki",
+      "level": "pemula",
+      "baris": [
+        "Buluah ditetak dekat batang",
+        "Daun hanyut menuju hilir",
+        "Diputus pedang tetap nyambung",
+        "Tapau titu yang terus ngalir?"
+      ],
+      "terjemahan": [
+        "Bambu ditebang dekat batang",
+        "Daun hanyut menuju hilir",
+        "Dipotong pedang tetap menyambung",
+        "Apakah yang terus mengalir?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T02",
+      "temaKunci": "Air",
+      "basis": "R4, R5",
+      "questions": [
+        {
+          "id": "q_010_01",
+          "lineIndex": 2,
+          "template": "Buluah ditetak dekat batang\nDaun hanyut menuju hilir\nDiputus pedang tetap ____\nTapau titu yang terus ngalir?",
+          "referenceAnswer": "nyambung",
+          "targetRhyme": "ng",
+          "options": [
+            "datang",
+            "nyambung",
+            "dipandang",
+            "senang",
+            "belakang",
+            "ngalir",
+            "gatal",
+            "dighi",
+            "kacang",
+            "penting"
+          ]
+        },
+        {
+          "id": "q_010_02",
+          "lineIndex": 3,
+          "template": "Buluah ditetak dekat batang\nDaun hanyut menuju hilir\nDiputus pedang tetap nyambung\nTapau titu yang terus ____?",
+          "referenceAnswer": "ngalir",
+          "targetRhyme": "ir",
+          "options": [
+            "diantar",
+            "belajar",
+            "kacang",
+            "dighi",
+            "ngalir",
+            "gatal",
+            "terukur",
+            "pikir",
+            "lebar",
+            "diumbar"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_011",
+      "categoryId": "category_06",
+      "orderInCategory": 1,
+      "judul": "Pantun Teka-Teki 03",
+      "kategori": "Pantun Teka-Teki",
+      "level": "pemula",
+      "baris": [
+        "Budaq kecik bajunau abang",
+        "Diam bersembunyi dekat kain",
+        "Kecik nian susah dipandang",
+        "Tapau titu membuat gatal?"
+      ],
+      "terjemahan": [
+        "Anak kecil berbaju merah",
+        "Diam bersembunyi dekat kain",
+        "Sangat kecil hingga sulit terlihat",
+        "Apakah yang membuat gatal?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T03",
+      "temaKunci": "Tungau",
+      "basis": "R4",
+      "questions": [
+        {
+          "id": "q_011_01",
+          "lineIndex": 2,
+          "template": "Budaq kecik bajunau abang\nDiam bersembunyi dekat kain\nKecik nian susah ____\nTapau titu membuat gatal?",
+          "referenceAnswer": "dipandang",
+          "targetRhyme": "ng",
+          "options": [
+            "penting",
+            "nyambung",
+            "dighi",
+            "gatal",
+            "kacang",
+            "senang",
+            "ngalir",
+            "dipandang",
+            "belakang",
+            "datang"
+          ]
+        },
+        {
+          "id": "q_011_02",
+          "lineIndex": 3,
+          "template": "Budaq kecik bajunau abang\nDiam bersembunyi dekat kain\nKecik nian susah dipandang\nTapau titu membuat ____?",
+          "referenceAnswer": "gatal",
+          "targetRhyme": "al",
+          "options": [
+            "nyambung",
+            "ngalir",
+            "berhasil",
+            "gatal",
+            "dighi",
+            "tetanjal",
+            "ini",
+            "dipandang",
+            "kacang",
+            "gelap"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_012",
+      "categoryId": "category_06",
+      "orderInCategory": 2,
+      "judul": "Pantun Teka-Teki 04",
+      "kategori": "Pantun Teka-Teki",
+      "level": "pemula",
+      "baris": [
+        "Padi masak dekat dangau",
+        "Burung pipit hinggap tinggi",
+        "Bulat kecik berisi kacang",
+        "Tapau makanan manis ini?"
+      ],
+      "terjemahan": [
+        "Padi matang dekat dangau",
+        "Burung pipit hinggap tinggi",
+        "Bulat kecil berisi kacang",
+        "Apakah makanan manis ini?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T04",
+      "temaKunci": "Onde-onde",
+      "basis": "R4",
+      "questions": [
+        {
+          "id": "q_012_01",
+          "lineIndex": 2,
+          "template": "Padi masak dekat dangau\nBurung pipit hinggap tinggi\nBulat kecik berisi ____\nTapau makanan manis ini?",
+          "referenceAnswer": "kacang",
+          "targetRhyme": "ng",
+          "options": [
+            "datang",
+            "ngalir",
+            "dipandang",
+            "gatal",
+            "senang",
+            "dighi",
+            "kacang",
+            "nyambung",
+            "penting",
+            "belakang"
+          ]
+        },
+        {
+          "id": "q_012_02",
+          "lineIndex": 3,
+          "template": "Padi masak dekat dangau\nBurung pipit hinggap tinggi\nBulat kecik berisi kacang\nTapau makanan manis ____?",
+          "referenceAnswer": "ini",
+          "targetRhyme": "ni",
+          "options": [
+            "beseri",
+            "dighi",
+            "tadi",
+            "hari",
+            "budi",
+            "mati",
+            "nilai",
+            "ramai",
+            "dicari",
+            "ini"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_013",
+      "categoryId": "category_07",
+      "orderInCategory": 1,
+      "judul": "Pantun Kiasan 01",
+      "kategori": "Pantun Kiasan",
+      "level": "pemula",
+      "baris": [
+        "Padi tinggi dibelit kangkung",
+        "Ayiak sawah tenang di hulu",
+        "Ati sepi lamo menunggu",
+        "Kasih jauh nidau betemu"
+      ],
+      "terjemahan": [
+        "Padi tinggi dililit kangkung",
+        "Air sawah tenang di hulu",
+        "Hati sepi lama menunggu",
+        "Kekasih jauh tak kunjung bertemu"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K01",
+      "temaKunci": "Kerinduan",
+      "basis": "R2, R6",
+      "questions": [
+        {
+          "id": "q_013_01",
+          "lineIndex": 2,
+          "template": "Padi tinggi dibelit kangkung\nAyiak sawah tenang di hulu\nAti sepi lamo ____\nKasih jauh nidau betemu",
+          "referenceAnswer": "menunggu",
+          "targetRhyme": "gu",
+          "options": [
+            "kelau",
+            "betemu",
+            "ukurannau",
+            "duau",
+            "dilupau",
+            "berlaku",
+            "menunggu",
+            "mengadu",
+            "lupau",
+            "kitau"
+          ]
+        },
+        {
+          "id": "q_013_02",
+          "lineIndex": 3,
+          "template": "Padi tinggi dibelit kangkung\nAyiak sawah tenang di hulu\nAti sepi lamo menunggu\nKasih jauh nidau ____",
+          "referenceAnswer": "betemu",
+          "targetRhyme": "mu",
+          "options": [
+            "berlaku",
+            "kitau",
+            "lupau",
+            "dilupau",
+            "kelau",
+            "duau",
+            "menunggu",
+            "ukurannau",
+            "selalu",
+            "betemu"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_014",
+      "categoryId": "category_07",
+      "orderInCategory": 2,
+      "judul": "Pantun Kiasan 02",
+      "kategori": "Pantun Kiasan",
+      "level": "pemula",
+      "baris": [
+        "Bungau kembang dekat laman",
+        "Embun jatuh sebelum pagi",
+        "Mulut manis belum jaminan",
+        "Nilai jemau dari budi"
+      ],
+      "terjemahan": [
+        "Bunga berkembang dekat halaman",
+        "Embun jatuh menjelang pagi",
+        "Ucapan manis belum menjadi jaminan",
+        "Nilailah seseorang dari budi pekertinya"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K02",
+      "temaKunci": "Jangan tertipu ucapan",
+      "basis": "R2, R6",
+      "questions": [
+        {
+          "id": "q_014_01",
+          "lineIndex": 2,
+          "template": "Bungau kembang dekat laman\nEmbun jatuh sebelum pagi\nMulut manis belum ____\nNilai jemau dari budi",
+          "referenceAnswer": "jaminan",
+          "targetRhyme": "an",
+          "options": [
+            "jaminan",
+            "beriman",
+            "ucapan",
+            "jalan",
+            "kawan",
+            "teladan",
+            "minuman",
+            "perjalanan",
+            "ingatan",
+            "berjalan"
+          ]
+        },
+        {
+          "id": "q_014_02",
+          "lineIndex": 3,
+          "template": "Bungau kembang dekat laman\nEmbun jatuh sebelum pagi\nMulut manis belum jaminan\nNilai jemau dari ____",
+          "referenceAnswer": "budi",
+          "targetRhyme": "di",
+          "options": [
+            "hati",
+            "mati",
+            "budi",
+            "hari",
+            "dijagai",
+            "dicari",
+            "dighi",
+            "ramai",
+            "ini",
+            "tadi"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_015",
+      "categoryId": "category_08",
+      "orderInCategory": 1,
+      "judul": "Pantun Kiasan 03",
+      "kategori": "Pantun Kiasan",
+      "level": "pemula",
+      "baris": [
+        "Ayiak jernih nampak dasarnau",
+        "Batu hitam diam di kali",
+        "Wajah alap bukan ukurannau",
+        "Ati bersih yang dicari"
+      ],
+      "terjemahan": [
+        "Air jernih terlihat dasarnya",
+        "Batu hitam diam di sungai",
+        "Wajah cantik bukanlah ukurannya",
+        "Hati yang bersihlah yang dicari"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K03",
+      "temaKunci": "Kecantikan batin",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_015_01",
+          "lineIndex": 2,
+          "template": "Ayiak jernih nampak dasarnau\nBatu hitam diam di kali\nWajah alap bukan ____\nAti bersih yang dicari",
+          "referenceAnswer": "ukurannau",
+          "targetRhyme": "au",
+          "options": [
+            "kelau",
+            "damau",
+            "duau",
+            "ukurannau",
+            "gayau",
+            "jemau",
+            "kitau",
+            "lupau",
+            "dilupau",
+            "sajau"
+          ]
+        },
+        {
+          "id": "q_015_02",
+          "lineIndex": 3,
+          "template": "Ayiak jernih nampak dasarnau\nBatu hitam diam di kali\nWajah alap bukan ukurannau\nAti bersih yang ____",
+          "referenceAnswer": "dicari",
+          "targetRhyme": "ri",
+          "options": [
+            "beseri",
+            "sendiri",
+            "sehari",
+            "hari",
+            "budi",
+            "ramai",
+            "hati",
+            "dijagai",
+            "dicari",
+            "dighi"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_016",
+      "categoryId": "category_08",
+      "orderInCategory": 2,
+      "judul": "Pantun Kiasan 04",
+      "kategori": "Pantun Kiasan",
+      "level": "pemula",
+      "baris": [
+        "Nyugh tinggi condong ke laut",
+        "Akar kuat menahan badai",
+        "Jemau teguh nidau mudah hanyut",
+        "Walau cobaan datang ramai"
+      ],
+      "terjemahan": [
+        "Kelapa tinggi condong ke laut",
+        "Akarnya kuat menahan badai",
+        "Orang yang teguh tidak mudah goyah",
+        "Walaupun banyak cobaan datang"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K04",
+      "temaKunci": "Keteguhan hati",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_016_01",
+          "lineIndex": 2,
+          "template": "Nyugh tinggi condong ke laut\nAkar kuat menahan badai\nJemau teguh nidau mudah ____\nWalau cobaan datang ramai",
+          "referenceAnswer": "hanyut",
+          "targetRhyme": "ut",
+          "options": [
+            "budi",
+            "dicari",
+            "ditakut",
+            "betemu",
+            "hanyut",
+            "penakut",
+            "sedikit",
+            "lengit",
+            "ramai",
+            "jaminan"
+          ]
+        },
+        {
+          "id": "q_016_02",
+          "lineIndex": 3,
+          "template": "Nyugh tinggi condong ke laut\nAkar kuat menahan badai\nJemau teguh nidau mudah hanyut\nWalau cobaan datang ____",
+          "referenceAnswer": "ramai",
+          "targetRhyme": "ai",
+          "options": [
+            "dighi",
+            "ramai",
+            "budi",
+            "nilai",
+            "sampai",
+            "beseri",
+            "hari",
+            "hati",
+            "dicari",
+            "dijagai"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_017",
+      "categoryId": "category_09",
+      "orderInCategory": 1,
+      "judul": "Pantun Agama 01",
+      "kategori": "Pantun Agama",
+      "level": "pemula",
+      "baris": [
+        "Pagi-pagi pegi ngaji",
+        "Kitab dibatak dalam kain",
+        "Jangan tinggal sembahyang sehari",
+        "Batan bekal akhirat kelau"
+      ],
+      "terjemahan": [
+        "Pagi-pagi pergi mengaji",
+        "Kitab dibawa di dalam kain",
+        "Jangan meninggalkan sembahyang",
+        "Sebagai bekal untuk akhirat kelak"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A01",
+      "temaKunci": "Salat",
+      "basis": "R1, R3",
+      "questions": [
+        {
+          "id": "q_017_01",
+          "lineIndex": 2,
+          "template": "Pagi-pagi pegi ngaji\nKitab dibatak dalam kain\nJangan tinggal sembahyang ____\nBatan bekal akhirat kelau",
+          "referenceAnswer": "sehari",
+          "targetRhyme": "ri",
+          "options": [
+            "bermimpi",
+            "beseri",
+            "ramai",
+            "sehari",
+            "sampai",
+            "hari",
+            "sendiri",
+            "budi",
+            "dicari",
+            "dighi"
+          ]
+        },
+        {
+          "id": "q_017_02",
+          "lineIndex": 3,
+          "template": "Pagi-pagi pegi ngaji\nKitab dibatak dalam kain\nJangan tinggal sembahyang sehari\nBatan bekal akhirat ____",
+          "referenceAnswer": "kelau",
+          "targetRhyme": "au",
+          "options": [
+            "gayau",
+            "kitau",
+            "sajau",
+            "dilupau",
+            "jemau",
+            "duau",
+            "lupau",
+            "kelau",
+            "ukurannau",
+            "damau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_018",
+      "categoryId": "category_09",
+      "orderInCategory": 2,
+      "judul": "Pantun Agama 02",
+      "kategori": "Pantun Agama",
+      "level": "pemula",
+      "baris": [
+        "Ayiak jernih turun ke kali",
+        "Burung balam pulang petang",
+        "Bersyukur nikmat tiap hari",
+        "Rezeki datang jangan dilupau"
+      ],
+      "terjemahan": [
+        "Air jernih mengalir ke sungai",
+        "Burung balam pulang sore hari",
+        "Bersyukurlah atas nikmat setiap hari",
+        "Jangan melupakan rezeki yang diberikan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A02",
+      "temaKunci": "Bersyukur",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_018_01",
+          "lineIndex": 2,
+          "template": "Ayiak jernih turun ke kali\nBurung balam pulang petang\nBersyukur nikmat tiap ____\nRezeki datang jangan dilupau",
+          "referenceAnswer": "hari",
+          "targetRhyme": "ri",
+          "options": [
+            "mati",
+            "ini",
+            "hari",
+            "dighi",
+            "beseri",
+            "dicari",
+            "sehari",
+            "sampai",
+            "sendiri",
+            "budi"
+          ]
+        },
+        {
+          "id": "q_018_02",
+          "lineIndex": 3,
+          "template": "Ayiak jernih turun ke kali\nBurung balam pulang petang\nBersyukur nikmat tiap hari\nRezeki datang jangan ____",
+          "referenceAnswer": "dilupau",
+          "targetRhyme": "au",
+          "options": [
+            "dilupau",
+            "kelau",
+            "gayau",
+            "ukurannau",
+            "kitau",
+            "damau",
+            "sajau",
+            "jemau",
+            "lupau",
+            "duau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_019",
+      "categoryId": "category_10",
+      "orderInCategory": 1,
+      "judul": "Pantun Agama 03",
+      "kategori": "Pantun Agama",
+      "level": "pemula",
+      "baris": [
+        "Bulan tughun di balik awan",
+        "Bintang banyak menghias malam",
+        "Jujur nian dalam ucapan",
+        "Itulah perangai jemau beriman"
+      ],
+      "terjemahan": [
+        "Bulan muncul di balik awan",
+        "Bintang menghiasi malam",
+        "Hendaklah jujur dalam ucapan",
+        "Itulah perilaku orang beriman"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A03",
+      "temaKunci": "Kejujuran",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_019_01",
+          "lineIndex": 2,
+          "template": "Bulan tughun di balik awan\nBintang banyak menghias malam\nJujur nian dalam ____\nItulah perangai jemau beriman",
+          "referenceAnswer": "ucapan",
+          "targetRhyme": "an",
+          "options": [
+            "beriman",
+            "ucapan",
+            "ingatan",
+            "jaminan",
+            "jalan",
+            "bersalahan",
+            "teladan",
+            "kehidupan",
+            "kawan",
+            "ujian"
+          ]
+        },
+        {
+          "id": "q_019_02",
+          "lineIndex": 3,
+          "template": "Bulan tughun di balik awan\nBintang banyak menghias malam\nJujur nian dalam ucapan\nItulah perangai jemau ____",
+          "referenceAnswer": "beriman",
+          "targetRhyme": "an",
+          "options": [
+            "ujian",
+            "jaminan",
+            "ingatan",
+            "kehidupan",
+            "ucapan",
+            "kawan",
+            "bersalahan",
+            "minuman",
+            "beriman",
+            "teladan"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_020",
+      "categoryId": "category_10",
+      "orderInCategory": 2,
+      "judul": "Pantun Agama 04",
+      "kategori": "Pantun Agama",
+      "level": "pemula",
+      "baris": [
+        "Buluah lurus dibuat pagar",
+        "Padi masak dituai pagi",
+        "Kalu mampu rajin bersedekah",
+        "Kebaikan pulang ke dighi"
+      ],
+      "terjemahan": [
+        "Bambu lurus dibuat pagar",
+        "Padi matang dituai pagi",
+        "Jika mampu rajinlah bersedekah",
+        "Kebaikan akan kembali kepada diri sendiri"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A04",
+      "temaKunci": "Sedekah",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_020_01",
+          "lineIndex": 2,
+          "template": "Buluah lurus dibuat pagar\nPadi masak dituai pagi\nKalu mampu rajin ____\nKebaikan pulang ke dighi",
+          "referenceAnswer": "bersedekah",
+          "targetRhyme": "ah",
+          "options": [
+            "gurih",
+            "bersedekah",
+            "berubah",
+            "susah",
+            "sepuluh",
+            "langkah",
+            "ghumah",
+            "beriman",
+            "salah",
+            "menyerah"
+          ]
+        },
+        {
+          "id": "q_020_02",
+          "lineIndex": 3,
+          "template": "Buluah lurus dibuat pagar\nPadi masak dituai pagi\nKalu mampu rajin bersedekah\nKebaikan pulang ke ____",
+          "referenceAnswer": "dighi",
+          "targetRhyme": "hi",
+          "options": [
+            "sampai",
+            "dighi",
+            "dicari",
+            "budi",
+            "hari",
+            "sehari",
+            "mati",
+            "ini",
+            "beseri",
+            "ramai"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_021",
+      "categoryId": "category_11",
+      "orderInCategory": 1,
+      "judul": "Pantun Nasihat 05",
+      "kategori": "Pantun Nasihat",
+      "level": "menengah",
+      "baris": [
+        "Buah nangkau jatuh ke tanah",
+        "Dibawa mak masuk ke ghumah",
+        "Kalu salah cepat mengaku salah",
+        "Jangan ego menambah susah"
+      ],
+      "terjemahan": [
+        "Buah nangka jatuh ke tanah",
+        "Dibawa ibu masuk ke rumah",
+        "Kalau salah cepatlah mengaku",
+        "Jangan egois hingga menambah masalah"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N05",
+      "temaKunci": "Mengakui kesalahan",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_021_01",
+          "lineIndex": 2,
+          "template": "Buah nangkau jatuh ke tanah\nDibawa mak masuk ke ghumah\nKalu salah cepat mengaku ____\nJangan ego menambah susah",
+          "referenceAnswer": "salah",
+          "targetRhyme": "ah",
+          "options": []
+        },
+        {
+          "id": "q_021_02",
+          "lineIndex": 3,
+          "template": "Buah nangkau jatuh ke tanah\nDibawa mak masuk ke ghumah\nKalu salah cepat mengaku salah\nJangan ego menambah ____",
+          "referenceAnswer": "susah",
+          "targetRhyme": "ah",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_022",
+      "categoryId": "category_11",
+      "orderInCategory": 2,
+      "judul": "Pantun Nasihat 06",
+      "kategori": "Pantun Nasihat",
+      "level": "menengah",
+      "baris": [
+        "Padi masak di tengah sawah",
+        "Angin petang datang perlahan",
+        "Tolong jemau sedang susah",
+        "Kebaikan tinggal dalam ingatan"
+      ],
+      "terjemahan": [
+        "Padi matang di tengah sawah",
+        "Angin sore datang perlahan",
+        "Tolonglah orang yang sedang susah",
+        "Kebaikan akan tinggal dalam ingatan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N06",
+      "temaKunci": "Tolong-menolong",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_022_01",
+          "lineIndex": 2,
+          "template": "Padi masak di tengah sawah\nAngin petang datang perlahan\nTolong jemau sedang ____\nKebaikan tinggal dalam ingatan",
+          "referenceAnswer": "susah",
+          "targetRhyme": "ah",
+          "options": []
+        },
+        {
+          "id": "q_022_02",
+          "lineIndex": 3,
+          "template": "Padi masak di tengah sawah\nAngin petang datang perlahan\nTolong jemau sedang susah\nKebaikan tinggal dalam ____",
+          "referenceAnswer": "ingatan",
+          "targetRhyme": "an",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_023",
+      "categoryId": "category_12",
+      "orderInCategory": 1,
+      "judul": "Pantun Nasihat 07",
+      "kategori": "Pantun Nasihat",
+      "level": "menengah",
+      "baris": [
+        "Ibung-ibung pegi ke pekan",
+        "Meli kain batan pakaian",
+        "Jagau lidah dalam pergaulan",
+        "Kato tajam melukai kawan"
+      ],
+      "terjemahan": [
+        "Para perempuan pergi ke pasar",
+        "Membeli kain untuk pakaian",
+        "Jagalah ucapan dalam pergaulan",
+        "Kata yang tajam dapat melukai teman"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N07",
+      "temaKunci": "Menjaga ucapan",
+      "basis": "R2, R3, R7",
+      "questions": [
+        {
+          "id": "q_023_01",
+          "lineIndex": 2,
+          "template": "Ibung-ibung pegi ke pekan\nMeli kain batan pakaian\nJagau lidah dalam ____\nKato tajam melukai kawan",
+          "referenceAnswer": "pergaulan",
+          "targetRhyme": "an",
+          "options": []
+        },
+        {
+          "id": "q_023_02",
+          "lineIndex": 3,
+          "template": "Ibung-ibung pegi ke pekan\nMeli kain batan pakaian\nJagau lidah dalam pergaulan\nKato tajam melukai ____",
+          "referenceAnswer": "kawan",
+          "targetRhyme": "an",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_024",
+      "categoryId": "category_12",
+      "orderInCategory": 2,
+      "judul": "Pantun Nasihat 08",
+      "kategori": "Pantun Nasihat",
+      "level": "menengah",
+      "baris": [
+        "Ayiak deras melalui batu",
+        "Ikan kecik menuju karang",
+        "Pikir kudai sebelum berlaku",
+        "Mangku nidau nyesal belakang"
+      ],
+      "terjemahan": [
+        "Air deras melewati batu",
+        "Ikan kecil menuju karang",
+        "Berpikirlah dahulu sebelum bertindak",
+        "Agar tidak menyesal kemudian"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N08",
+      "temaKunci": "Berpikir sebelum bertindak",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_024_01",
+          "lineIndex": 2,
+          "template": "Ayiak deras melalui batu\nIkan kecik menuju karang\nPikir kudai sebelum ____\nMangku nidau nyesal belakang",
+          "referenceAnswer": "berlaku",
+          "targetRhyme": "ku",
+          "options": []
+        },
+        {
+          "id": "q_024_02",
+          "lineIndex": 3,
+          "template": "Ayiak deras melalui batu\nIkan kecik menuju karang\nPikir kudai sebelum berlaku\nMangku nidau nyesal ____",
+          "referenceAnswer": "belakang",
+          "targetRhyme": "ng",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_025",
+      "categoryId": "category_13",
+      "orderInCategory": 1,
+      "judul": "Pantun Jenaka 05",
+      "kategori": "Pantun Jenaka",
+      "level": "menengah",
+      "baris": [
+        "Padi masak dipatuk pipit",
+        "Serindak hanyut dekat sawah",
+        "Kaba bilang makan sedikit",
+        "Nginak lemang langsung menyerah"
+      ],
+      "terjemahan": [
+        "Padi matang dipatuk burung pipit",
+        "Tudung hanyut dekat sawah",
+        "Kamu berkata hanya makan sedikit",
+        "Melihat lemang langsung menyerah"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J05",
+      "temaKunci": "Gagal makan sedikit",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_025_01",
+          "lineIndex": 2,
+          "template": "Padi masak dipatuk pipit\nSerindak hanyut dekat sawah\nKaba bilang makan ____\nNginak lemang langsung menyerah",
+          "referenceAnswer": "sedikit",
+          "targetRhyme": "it",
+          "options": []
+        },
+        {
+          "id": "q_025_02",
+          "lineIndex": 3,
+          "template": "Padi masak dipatuk pipit\nSerindak hanyut dekat sawah\nKaba bilang makan sedikit\nNginak lemang langsung ____",
+          "referenceAnswer": "menyerah",
+          "targetRhyme": "ah",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_026",
+      "categoryId": "category_13",
+      "orderInCategory": 2,
+      "judul": "Pantun Jenaka 06",
+      "kategori": "Pantun Jenaka",
+      "level": "menengah",
+      "baris": [
+        "Kucing hitam dekat dapugh",
+        "Ayam jantan atas batu",
+        "Bak marah ikan lah lengit",
+        "Ternyata tersimpan dalam bag itu"
+      ],
+      "terjemahan": [
+        "Kucing hitam dekat dapur",
+        "Ayam jantan berada di atas batu",
+        "Ayah marah karena ikan hilang",
+        "Ternyata tersimpan di dalam tas itu"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J06",
+      "temaKunci": "Salah sangka",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_026_01",
+          "lineIndex": 2,
+          "template": "Kucing hitam dekat dapugh\nAyam jantan atas batu\nBak marah ikan lah ____\nTernyata tersimpan dalam bag itu",
+          "referenceAnswer": "lengit",
+          "targetRhyme": "it",
+          "options": []
+        },
+        {
+          "id": "q_026_02",
+          "lineIndex": 3,
+          "template": "Kucing hitam dekat dapugh\nAyam jantan atas batu\nBak marah ikan lah lengit\nTernyata tersimpan dalam bag ____",
+          "referenceAnswer": "itu",
+          "targetRhyme": "tu",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_027",
+      "categoryId": "category_14",
+      "orderInCategory": 1,
+      "judul": "Pantun Jenaka 07",
+      "kategori": "Pantun Jenaka",
+      "level": "menengah",
+      "baris": [
+        "Majuah pagi nasi gulai",
+        "Sendok jatuh bawah bangku",
+        "Bujang datang bergayau sekali",
+        "Duduk di kursi yang nidau adau"
+      ],
+      "terjemahan": [
+        "Makan pagi dengan nasi dan gulai",
+        "Sendok jatuh di bawah bangku",
+        "Si bujang datang dengan penuh gaya",
+        "Hendak duduk di kursi yang ternyata tidak ada"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J07",
+      "temaKunci": "Salah duduk",
+      "basis": "R1, R3",
+      "questions": [
+        {
+          "id": "q_027_01",
+          "lineIndex": 2,
+          "template": "Majuah pagi nasi gulai\nSendok jatuh bawah bangku\nBujang datang bergayau ____\nDuduk di kursi yang nidau adau",
+          "referenceAnswer": "sekali",
+          "targetRhyme": "li",
+          "options": []
+        },
+        {
+          "id": "q_027_02",
+          "lineIndex": 3,
+          "template": "Majuah pagi nasi gulai\nSendok jatuh bawah bangku\nBujang datang bergayau sekali\nDuduk di kursi yang nidau ____",
+          "referenceAnswer": "adau",
+          "targetRhyme": "au",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_028",
+      "categoryId": "category_14",
+      "orderInCategory": 2,
+      "judul": "Pantun Jenaka 08",
+      "kategori": "Pantun Jenaka",
+      "level": "menengah",
+      "baris": [
+        "Ke pekan mbatak rambutan",
+        "Pulang petang melewati pagar",
+        "Pak uncu bilang masih kuat berjalan",
+        "Naik tanggau mintak diantar"
+      ],
+      "terjemahan": [
+        "Ke pasar membawa rambutan",
+        "Pulang sore melewati pagar",
+        "Paman berkata masih kuat berjalan",
+        "Namun naik tangga saja minta diantar"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J08",
+      "temaKunci": "Mengaku masih kuat",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_028_01",
+          "lineIndex": 2,
+          "template": "Ke pekan mbatak rambutan\nPulang petang melewati pagar\nPak uncu bilang masih kuat ____\nNaik tanggau mintak diantar",
+          "referenceAnswer": "berjalan",
+          "targetRhyme": "an",
+          "options": []
+        },
+        {
+          "id": "q_028_02",
+          "lineIndex": 3,
+          "template": "Ke pekan mbatak rambutan\nPulang petang melewati pagar\nPak uncu bilang masih kuat berjalan\nNaik tanggau mintak ____",
+          "referenceAnswer": "diantar",
+          "targetRhyme": "ar",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_029",
+      "categoryId": "category_15",
+      "orderInCategory": 1,
+      "judul": "Pantun Teka-Teki 05",
+      "kategori": "Pantun Teka-Teki",
+      "level": "menengah",
+      "baris": [
+        "Tumbuah rendah dekat semak",
+        "Bungau nampak waktu pagi",
+        "Buanau kecik warna gelap",
+        "Tapau tumbuhan titu tadi?"
+      ],
+      "terjemahan": [
+        "Tumbuh rendah dekat semak",
+        "Bunganya tampak pada pagi hari",
+        "Buahnya kecil berwarna gelap",
+        "Apakah tumbuhan itu?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T05",
+      "temaKunci": "Seduduk",
+      "basis": "R4",
+      "questions": [
+        {
+          "id": "q_029_01",
+          "lineIndex": 2,
+          "template": "Tumbuah rendah dekat semak\nBungau nampak waktu pagi\nBuanau kecik warna ____\nTapau tumbuhan titu tadi?",
+          "referenceAnswer": "gelap",
+          "targetRhyme": "ap",
+          "options": []
+        },
+        {
+          "id": "q_029_02",
+          "lineIndex": 3,
+          "template": "Tumbuah rendah dekat semak\nBungau nampak waktu pagi\nBuanau kecik warna gelap\nTapau tumbuhan titu ____?",
+          "referenceAnswer": "tadi",
+          "targetRhyme": "di",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_030",
+      "categoryId": "category_15",
+      "orderInCategory": 2,
+      "judul": "Pantun Teka-Teki 06",
+      "kategori": "Pantun Teka-Teki",
+      "level": "menengah",
+      "baris": [
+        "Petang tughun ayam pulang",
+        "Budaq masuk dalam ghumah",
+        "Duau jendela ditutup malam",
+        "Tapau ditutup waktu lelap?"
+      ],
+      "terjemahan": [
+        "Sore datang ayam pulang",
+        "Anak masuk ke dalam rumah",
+        "Dua jendela ditutup malam",
+        "Apakah yang ditutup ketika tidur?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T06",
+      "temaKunci": "Mata",
+      "basis": "R4, R5",
+      "questions": [
+        {
+          "id": "q_030_01",
+          "lineIndex": 2,
+          "template": "Petang tughun ayam pulang\nBudaq masuk dalam ghumah\nDuau jendela ditutup ____\nTapau ditutup waktu lelap?",
+          "referenceAnswer": "malam",
+          "targetRhyme": "am",
+          "options": []
+        },
+        {
+          "id": "q_030_02",
+          "lineIndex": 3,
+          "template": "Petang tughun ayam pulang\nBudaq masuk dalam ghumah\nDuau jendela ditutup malam\nTapau ditutup waktu ____?",
+          "referenceAnswer": "lelap",
+          "targetRhyme": "ap",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_031",
+      "categoryId": "category_16",
+      "orderInCategory": 1,
+      "judul": "Pantun Teka-Teki 07",
+      "kategori": "Pantun Teka-Teki",
+      "level": "menengah",
+      "baris": [
+        "Batang tinggi dekat laman",
+        "Daunnau panjang ditiup angin",
+        "Kepalau bulat penuh minuman",
+        "Tapau batang yang dimaksud ini?"
+      ],
+      "terjemahan": [
+        "Batangnya tinggi dekat halaman",
+        "Daunnya panjang ditiup angin",
+        "Kepalanya bulat berisi minuman",
+        "Apakah pohon yang dimaksud?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T07",
+      "temaKunci": "Kelapa",
+      "basis": "R4, R7",
+      "questions": [
+        {
+          "id": "q_031_01",
+          "lineIndex": 2,
+          "template": "Batang tinggi dekat laman\nDaunnau panjang ditiup angin\nKepalau bulat penuh ____\nTapau batang yang dimaksud ini?",
+          "referenceAnswer": "minuman",
+          "targetRhyme": "an",
+          "options": []
+        },
+        {
+          "id": "q_031_02",
+          "lineIndex": 3,
+          "template": "Batang tinggi dekat laman\nDaunnau panjang ditiup angin\nKepalau bulat penuh minuman\nTapau batang yang dimaksud ____?",
+          "referenceAnswer": "ini",
+          "targetRhyme": "ni",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_032",
+      "categoryId": "category_16",
+      "orderInCategory": 2,
+      "judul": "Pantun Teka-Teki 08",
+      "kategori": "Pantun Teka-Teki",
+      "level": "menengah",
+      "baris": [
+        "Hijau mudau tengah sawah",
+        "Kuning pulau waktu dituai",
+        "Jadi nasi di dalam ghumah",
+        "Tapau titu cubau nilai?"
+      ],
+      "terjemahan": [
+        "Hijau muda di tengah sawah",
+        "Menjadi kuning ketika dituai",
+        "Menjadi nasi di dalam rumah",
+        "Apakah itu, coba tebak?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T08",
+      "temaKunci": "Padi",
+      "basis": "R4, R5",
+      "questions": [
+        {
+          "id": "q_032_01",
+          "lineIndex": 2,
+          "template": "Hijau mudau tengah sawah\nKuning pulau waktu dituai\nJadi nasi di dalam ____\nTapau titu cubau nilai?",
+          "referenceAnswer": "ghumah",
+          "targetRhyme": "ah",
+          "options": []
+        },
+        {
+          "id": "q_032_02",
+          "lineIndex": 3,
+          "template": "Hijau mudau tengah sawah\nKuning pulau waktu dituai\nJadi nasi di dalam ghumah\nTapau titu cubau ____?",
+          "referenceAnswer": "nilai",
+          "targetRhyme": "ai",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_033",
+      "categoryId": "category_17",
+      "orderInCategory": 1,
+      "judul": "Pantun Kiasan 05",
+      "kategori": "Pantun Kiasan",
+      "level": "menengah",
+      "baris": [
+        "Buluah kosong bunyinau nyaring",
+        "Padi berisi tunduk ke bumi",
+        "Jemau banyak cakap belum penting",
+        "Jemau berilmu rendah hati"
+      ],
+      "terjemahan": [
+        "Bambu kosong berbunyi nyaring",
+        "Padi berisi tunduk ke bumi",
+        "Orang yang banyak bicara belum tentu berarti",
+        "Orang berilmu selalu rendah hati"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K05",
+      "temaKunci": "Ilmu dan kerendahan hati",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_033_01",
+          "lineIndex": 2,
+          "template": "Buluah kosong bunyinau nyaring\nPadi berisi tunduk ke bumi\nJemau banyak cakap belum ____\nJemau berilmu rendah hati",
+          "referenceAnswer": "penting",
+          "targetRhyme": "ng",
+          "options": []
+        },
+        {
+          "id": "q_033_02",
+          "lineIndex": 3,
+          "template": "Buluah kosong bunyinau nyaring\nPadi berisi tunduk ke bumi\nJemau banyak cakap belum penting\nJemau berilmu rendah ____",
+          "referenceAnswer": "hati",
+          "targetRhyme": "ti",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_034",
+      "categoryId": "category_17",
+      "orderInCategory": 2,
+      "judul": "Pantun Kiasan 06",
+      "kategori": "Pantun Kiasan",
+      "level": "menengah",
+      "baris": [
+        "Bungau melati jatuh sekuntum",
+        "Dibawa angin ke tengah sawah",
+        "Janji manis mudah diumbar",
+        "Sekali pecah susah berubah"
+      ],
+      "terjemahan": [
+        "Bunga melati jatuh sekuntum",
+        "Dibawa angin ke tengah sawah",
+        "Janji manis mudah diucapkan",
+        "Sekali kepercayaan rusak sulit dipulihkan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K06",
+      "temaKunci": "Menjaga kepercayaan",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_034_01",
+          "lineIndex": 2,
+          "template": "Bungau melati jatuh sekuntum\nDibawa angin ke tengah sawah\nJanji manis mudah ____\nSekali pecah susah berubah",
+          "referenceAnswer": "diumbar",
+          "targetRhyme": "ar",
+          "options": []
+        },
+        {
+          "id": "q_034_02",
+          "lineIndex": 3,
+          "template": "Bungau melati jatuh sekuntum\nDibawa angin ke tengah sawah\nJanji manis mudah diumbar\nSekali pecah susah ____",
+          "referenceAnswer": "berubah",
+          "targetRhyme": "ah",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_035",
+      "categoryId": "category_18",
+      "orderInCategory": 1,
+      "judul": "Pantun Kiasan 07",
+      "kategori": "Pantun Kiasan",
+      "level": "menengah",
+      "baris": [
+        "Ayiak tenang dalam lubuk",
+        "Di bawahnyau arus berputar",
+        "Jemau diam bukan penakut",
+        "Dalam atinau banyak pikir"
+      ],
+      "terjemahan": [
+        "Air tenang di dalam lubuk",
+        "Di bawahnya arus berputar",
+        "Orang yang diam bukan berarti penakut",
+        "Di dalam hatinya banyak yang dipikirkan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K07",
+      "temaKunci": "Jangan menilai dari luar",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_035_01",
+          "lineIndex": 2,
+          "template": "Ayiak tenang dalam lubuk\nDi bawahnyau arus berputar\nJemau diam bukan ____\nDalam atinau banyak pikir",
+          "referenceAnswer": "penakut",
+          "targetRhyme": "ut",
+          "options": []
+        },
+        {
+          "id": "q_035_02",
+          "lineIndex": 3,
+          "template": "Ayiak tenang dalam lubuk\nDi bawahnyau arus berputar\nJemau diam bukan penakut\nDalam atinau banyak ____",
+          "referenceAnswer": "pikir",
+          "targetRhyme": "ir",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_036",
+      "categoryId": "category_18",
+      "orderInCategory": 2,
+      "judul": "Pantun Kiasan 08",
+      "kategori": "Pantun Kiasan",
+      "level": "menengah",
+      "baris": [
+        "Gunung besak disaput kabut",
+        "Matahari lambat kelihatan",
+        "Masalah besak jangan ditakut",
+        "Sabar membuka jalan"
+      ],
+      "terjemahan": [
+        "Gunung besar diselimuti kabut",
+        "Matahari perlahan terlihat",
+        "Masalah besar jangan ditakuti",
+        "Kesabaran akan membuka jalan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K08",
+      "temaKunci": "Kesabaran",
+      "basis": "R2, R6",
+      "questions": [
+        {
+          "id": "q_036_01",
+          "lineIndex": 2,
+          "template": "Gunung besak disaput kabut\nMatahari lambat kelihatan\nMasalah besak jangan ____\nSabar membuka jalan",
+          "referenceAnswer": "ditakut",
+          "targetRhyme": "ut",
+          "options": []
+        },
+        {
+          "id": "q_036_02",
+          "lineIndex": 3,
+          "template": "Gunung besak disaput kabut\nMatahari lambat kelihatan\nMasalah besak jangan ditakut\nSabar membuka ____",
+          "referenceAnswer": "jalan",
+          "targetRhyme": "an",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_037",
+      "categoryId": "category_19",
+      "orderInCategory": 1,
+      "judul": "Pantun Agama 05",
+      "kategori": "Pantun Agama",
+      "level": "menengah",
+      "baris": [
+        "Ke pekan meli kurmau",
+        "Pulang singgah dekat surau",
+        "Jangan dengki ngan jemau",
+        "Ati bersih hidup damau"
+      ],
+      "terjemahan": [
+        "Ke pasar membeli kurma",
+        "Pulang singgah dekat surau",
+        "Jangan iri kepada orang lain",
+        "Hati yang bersih membuat hidup damai"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A05",
+      "temaKunci": "Menjauhi dengki",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_037_01",
+          "lineIndex": 2,
+          "template": "Ke pekan meli kurmau\nPulang singgah dekat surau\nJangan dengki ngan ____\nAti bersih hidup damau",
+          "referenceAnswer": "jemau",
+          "targetRhyme": "au",
+          "options": []
+        },
+        {
+          "id": "q_037_02",
+          "lineIndex": 3,
+          "template": "Ke pekan meli kurmau\nPulang singgah dekat surau\nJangan dengki ngan jemau\nAti bersih hidup ____",
+          "referenceAnswer": "damau",
+          "targetRhyme": "au",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_038",
+      "categoryId": "category_19",
+      "orderInCategory": 2,
+      "judul": "Pantun Agama 06",
+      "kategori": "Pantun Agama",
+      "level": "menengah",
+      "baris": [
+        "Ayiak wudhu dingin nian",
+        "Sajadah terbentang dalam ghumah",
+        "Ingat Allah dalam ujian",
+        "Sabar nidau pernah sia-sia"
+      ],
+      "terjemahan": [
+        "Air wudu terasa sangat dingin",
+        "Sajadah terbentang di dalam rumah",
+        "Ingatlah Allah ketika menghadapi ujian",
+        "Kesabaran tidak pernah sia-sia"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A06",
+      "temaKunci": "Sabar",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_038_01",
+          "lineIndex": 2,
+          "template": "Ayiak wudhu dingin nian\nSajadah terbentang dalam ghumah\nIngat Allah dalam ____\nSabar nidau pernah sia-sia",
+          "referenceAnswer": "ujian",
+          "targetRhyme": "an",
+          "options": []
+        },
+        {
+          "id": "q_038_02",
+          "lineIndex": 3,
+          "template": "Ayiak wudhu dingin nian\nSajadah terbentang dalam ghumah\nIngat Allah dalam ujian\nSabar nidau pernah sia-____",
+          "referenceAnswer": "sia",
+          "targetRhyme": "ia",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_039",
+      "categoryId": "category_20",
+      "orderInCategory": 1,
+      "judul": "Pantun Agama 07",
+      "kategori": "Pantun Agama",
+      "level": "menengah",
+      "baris": [
+        "Fajar tughun di Kota Manna",
+        "Embun melekat di daun padi",
+        "Jagau amanah di mano berada",
+        "Tuhan tahu isi hati"
+      ],
+      "terjemahan": [
+        "Fajar datang di Kota Manna",
+        "Embun melekat pada daun padi",
+        "Jagalah amanah di mana pun berada",
+        "Tuhan mengetahui isi hati"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A07",
+      "temaKunci": "Amanah",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_039_01",
+          "lineIndex": 2,
+          "template": "Fajar tughun di Kota Manna\nEmbun melekat di daun padi\nJagau amanah di mano ____\nTuhan tahu isi hati",
+          "referenceAnswer": "berada",
+          "targetRhyme": "da",
+          "options": []
+        },
+        {
+          "id": "q_039_02",
+          "lineIndex": 3,
+          "template": "Fajar tughun di Kota Manna\nEmbun melekat di daun padi\nJagau amanah di mano berada\nTuhan tahu isi ____",
+          "referenceAnswer": "hati",
+          "targetRhyme": "ti",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_040",
+      "categoryId": "category_20",
+      "orderInCategory": 2,
+      "judul": "Pantun Agama 08",
+      "kategori": "Pantun Agama",
+      "level": "menengah",
+      "baris": [
+        "Bungau harum dekat halaman",
+        "Lebah datang mengambil sari",
+        "Maafkan jemau yang bersalahan",
+        "Mangku damai ati sendiri"
+      ],
+      "terjemahan": [
+        "Bunga harum dekat halaman",
+        "Lebah datang mengambil sari",
+        "Maafkanlah orang yang bersalah",
+        "Agar hati sendiri menjadi damai"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A08",
+      "temaKunci": "Memaafkan",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_040_01",
+          "lineIndex": 2,
+          "template": "Bungau harum dekat halaman\nLebah datang mengambil sari\nMaafkan jemau yang ____\nMangku damai ati sendiri",
+          "referenceAnswer": "bersalahan",
+          "targetRhyme": "an",
+          "options": []
+        },
+        {
+          "id": "q_040_02",
+          "lineIndex": 3,
+          "template": "Bungau harum dekat halaman\nLebah datang mengambil sari\nMaafkan jemau yang bersalahan\nMangku damai ati ____",
+          "referenceAnswer": "sendiri",
+          "targetRhyme": "ri",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_041",
+      "categoryId": "category_21",
+      "orderInCategory": 1,
+      "judul": "Pantun Nasihat 09",
+      "kategori": "Pantun Nasihat",
+      "level": "mahir",
+      "baris": [
+        "Nyugh mudau jatuh ke pasir",
+        "Buluah panjang dibuat pagar",
+        "Jangan sombong karna berhasil",
+        "Makin tinggi makin belajar"
+      ],
+      "terjemahan": [
+        "Kelapa muda jatuh ke pasir",
+        "Bambu panjang dibuat pagar",
+        "Jangan sombong karena berhasil",
+        "Semakin tinggi, semakinlah belajar"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N09",
+      "temaKunci": "Rendah hati",
+      "basis": "R1, R2, R6",
+      "questions": [
+        {
+          "id": "q_041_01",
+          "lineIndex": 2,
+          "template": "Nyugh mudau jatuh ke pasir\nBuluah panjang dibuat pagar\nJangan sombong karna ____\nMakin tinggi makin belajar",
+          "referenceAnswer": "berhasil",
+          "targetRhyme": "il",
+          "options": [
+            "sajau",
+            "berhasil",
+            "belakang",
+            "ikhlas",
+            "cakap",
+            "tetanjal",
+            "gatal",
+            "mengadu",
+            "menghakimi",
+            "belajar"
+          ]
+        },
+        {
+          "id": "q_041_02",
+          "lineIndex": 3,
+          "template": "Nyugh mudau jatuh ke pasir\nBuluah panjang dibuat pagar\nJangan sombong karna berhasil\nMakin tinggi makin ____",
+          "referenceAnswer": "belajar",
+          "targetRhyme": "ar",
+          "options": [
+            "mengadu",
+            "pikir",
+            "ngalir",
+            "belajar",
+            "diantar",
+            "ikhlas",
+            "berhasil",
+            "terukur",
+            "diumbar",
+            "lebar"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_042",
+      "categoryId": "category_21",
+      "orderInCategory": 2,
+      "judul": "Pantun Nasihat 10",
+      "kategori": "Pantun Nasihat",
+      "level": "mahir",
+      "baris": [
+        "Burung balam terbang berduau",
+        "Hinggap kudai di batang padi",
+        "Kalu kawan datang mengadu",
+        "Dengar baik sebelum menghakimi"
+      ],
+      "terjemahan": [
+        "Burung balam terbang berdua",
+        "Hinggap dahulu di batang padi",
+        "Kalau teman datang mengadu",
+        "Dengarkan baik-baik sebelum menghakimi"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N10",
+      "temaKunci": "Empati",
+      "basis": "R2, R6",
+      "questions": [
+        {
+          "id": "q_042_01",
+          "lineIndex": 2,
+          "template": "Burung balam terbang berduau\nHinggap kudai di batang padi\nKalu kawan datang ____\nDengar baik sebelum menghakimi",
+          "referenceAnswer": "mengadu",
+          "targetRhyme": "du",
+          "options": [
+            "selalu",
+            "kitau",
+            "tahu",
+            "gayau",
+            "kelau",
+            "lupau",
+            "sajau",
+            "berlaku",
+            "dilupau",
+            "mengadu"
+          ]
+        },
+        {
+          "id": "q_042_02",
+          "lineIndex": 3,
+          "template": "Burung balam terbang berduau\nHinggap kudai di batang padi\nKalu kawan datang mengadu\nDengar baik sebelum ____",
+          "referenceAnswer": "menghakimi",
+          "targetRhyme": "mi",
+          "options": [
+            "sendiri",
+            "hari",
+            "sampai",
+            "menghakimi",
+            "dijagai",
+            "sehari",
+            "dicari",
+            "bermimpi",
+            "mati",
+            "beseri"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_043",
+      "categoryId": "category_22",
+      "orderInCategory": 1,
+      "judul": "Pantun Nasihat 11",
+      "kategori": "Pantun Nasihat",
+      "level": "mahir",
+      "baris": [
+        "Padi ditanam dekat pematang",
+        "Ngetam pagi sebelum panas",
+        "Rajin kerjau jangan banyak cakap",
+        "Hasil alap datang dari ikhlas"
+      ],
+      "terjemahan": [
+        "Padi ditanam dekat pematang",
+        "Menuai pagi sebelum panas",
+        "Rajinlah bekerja, jangan banyak bicara",
+        "Hasil yang baik datang dari keikhlasan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N11",
+      "temaKunci": "Kerja keras",
+      "basis": "R1, R2, R7",
+      "questions": [
+        {
+          "id": "q_043_01",
+          "lineIndex": 2,
+          "template": "Padi ditanam dekat pematang\nNgetam pagi sebelum panas\nRajin kerjau jangan banyak ____\nHasil alap datang dari ikhlas",
+          "referenceAnswer": "cakap",
+          "targetRhyme": "ap",
+          "options": [
+            "ikhlas",
+            "berhasil",
+            "mengadu",
+            "gelap",
+            "sajau",
+            "menghakimi",
+            "cakap",
+            "alap",
+            "lelap",
+            "belajar"
+          ]
+        },
+        {
+          "id": "q_043_02",
+          "lineIndex": 3,
+          "template": "Padi ditanam dekat pematang\nNgetam pagi sebelum panas\nRajin kerjau jangan banyak cakap\nHasil alap datang dari ____",
+          "referenceAnswer": "ikhlas",
+          "targetRhyme": "as",
+          "options": [
+            "belajar",
+            "menghakimi",
+            "mengadu",
+            "keras",
+            "lurus",
+            "luas",
+            "ikhlas",
+            "berhasil",
+            "sajau",
+            "cakap"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_044",
+      "categoryId": "category_22",
+      "orderInCategory": 2,
+      "judul": "Pantun Nasihat 12",
+      "kategori": "Pantun Nasihat",
+      "level": "mahir",
+      "baris": [
+        "Ayiak pasang menuju muarau",
+        "Jala ditebar waktu senjau",
+        "Jangan hidup batan dighi sajau",
+        "Ingat jemau di sekitar kitau"
+      ],
+      "terjemahan": [
+        "Air pasang menuju muara",
+        "Jala ditebar ketika senja",
+        "Jangan hidup hanya untuk diri sendiri",
+        "Ingatlah orang-orang di sekitar kita"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "N12",
+      "temaKunci": "Kepedulian sosial",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_044_01",
+          "lineIndex": 2,
+          "template": "Ayiak pasang menuju muarau\nJala ditebar waktu senjau\nJangan hidup batan dighi ____\nIngat jemau di sekitar kitau",
+          "referenceAnswer": "sajau",
+          "targetRhyme": "au",
+          "options": [
+            "dilupau",
+            "adau",
+            "gayau",
+            "duau",
+            "sajau",
+            "lupau",
+            "damau",
+            "kelau",
+            "jemau",
+            "kitau"
+          ]
+        },
+        {
+          "id": "q_044_02",
+          "lineIndex": 3,
+          "template": "Ayiak pasang menuju muarau\nJala ditebar waktu senjau\nJangan hidup batan dighi sajau\nIngat jemau di sekitar ____",
+          "referenceAnswer": "kitau",
+          "targetRhyme": "au",
+          "options": [
+            "adau",
+            "jemau",
+            "kelau",
+            "dilupau",
+            "gayau",
+            "damau",
+            "kitau",
+            "lupau",
+            "duau",
+            "sajau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_045",
+      "categoryId": "category_23",
+      "orderInCategory": 1,
+      "judul": "Pantun Jenaka 09",
+      "kategori": "Pantun Jenaka",
+      "level": "mahir",
+      "baris": [
+        "Ayiak sungai ngalir deras",
+        "Ikan besak di bawah batu",
+        "Jemau ketawau paling keras",
+        "Padahal ceritau nidau tahu"
+      ],
+      "terjemahan": [
+        "Air sungai mengalir deras",
+        "Ikan besar berada di bawah batu",
+        "Orang itu tertawa paling keras",
+        "Padahal ceritanya pun tidak tahu"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J09",
+      "temaKunci": "Ikut tertawa",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_045_01",
+          "lineIndex": 2,
+          "template": "Ayiak sungai ngalir deras\nIkan besak di bawah batu\nJemau ketawau paling ____\nPadahal ceritau nidau tahu",
+          "referenceAnswer": "keras",
+          "targetRhyme": "as",
+          "options": [
+            "tetanjal",
+            "sepuluh",
+            "gurih",
+            "luas",
+            "ikhlas",
+            "keras",
+            "tahu",
+            "gayau",
+            "undangan",
+            "lurus"
+          ]
+        },
+        {
+          "id": "q_045_02",
+          "lineIndex": 3,
+          "template": "Ayiak sungai ngalir deras\nIkan besak di bawah batu\nJemau ketawau paling keras\nPadahal ceritau nidau ____",
+          "referenceAnswer": "tahu",
+          "targetRhyme": "hu",
+          "options": [
+            "duau",
+            "jemau",
+            "itu",
+            "selalu",
+            "tahu",
+            "gayau",
+            "sajau",
+            "damau",
+            "mengadu",
+            "adau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_046",
+      "categoryId": "category_23",
+      "orderInCategory": 2,
+      "judul": "Pantun Jenaka 10",
+      "kategori": "Pantun Jenaka",
+      "level": "mahir",
+      "baris": [
+        "Kucing hitam di atas peti",
+        "Ayam berjalan keliling laman",
+        "Bujang malu setengah mati",
+        "Salah masuk ghumah undangan"
+      ],
+      "terjemahan": [
+        "Kucing hitam berada di atas peti",
+        "Ayam berjalan mengelilingi halaman",
+        "Si bujang malu bukan kepalang",
+        "Karena salah masuk rumah pesta"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J10",
+      "temaKunci": "Salah rumah",
+      "basis": "R1, R3",
+      "questions": [
+        {
+          "id": "q_046_01",
+          "lineIndex": 2,
+          "template": "Kucing hitam di atas peti\nAyam berjalan keliling laman\nBujang malu setengah ____\nSalah masuk ghumah undangan",
+          "referenceAnswer": "mati",
+          "targetRhyme": "ti",
+          "options": [
+            "bermimpi",
+            "beseri",
+            "dijagai",
+            "sendiri",
+            "sekali",
+            "menghakimi",
+            "budi",
+            "sampai",
+            "hati",
+            "mati"
+          ]
+        },
+        {
+          "id": "q_046_02",
+          "lineIndex": 3,
+          "template": "Kucing hitam di atas peti\nAyam berjalan keliling laman\nBujang malu setengah mati\nSalah masuk ghumah ____",
+          "referenceAnswer": "undangan",
+          "targetRhyme": "an",
+          "options": [
+            "beriman",
+            "perjalanan",
+            "jaminan",
+            "minuman",
+            "ingatan",
+            "undangan",
+            "berjalan",
+            "kehidupan",
+            "pergaulan",
+            "teladan"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_047",
+      "categoryId": "category_24",
+      "orderInCategory": 1,
+      "judul": "Pantun Jenaka 11",
+      "kategori": "Pantun Jenaka",
+      "level": "mahir",
+      "baris": [
+        "Buluah basah dekat dapugh",
+        "Belangau baru di atas batu",
+        "Tinau bilang gulainau gurih",
+        "Garam masuk sendok sepuluh"
+      ],
+      "terjemahan": [
+        "Bambu basah dekat dapur",
+        "Belanga baru berada di atas batu",
+        "Si gadis berkata gulainya gurih",
+        "Ternyata garamnya masuk sepuluh sendok"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J11",
+      "temaKunci": "Masakan terlalu asin",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_047_01",
+          "lineIndex": 2,
+          "template": "Buluah basah dekat dapugh\nBelangau baru di atas batu\nTinau bilang gulainau ____\nGaram masuk sendok sepuluh",
+          "referenceAnswer": "gurih",
+          "targetRhyme": "ih",
+          "options": [
+            "menyerah",
+            "susah",
+            "berubah",
+            "gayau",
+            "salah",
+            "langkah",
+            "gurih",
+            "sepuluh",
+            "ghumah",
+            "bersedekah"
+          ]
+        },
+        {
+          "id": "q_047_02",
+          "lineIndex": 3,
+          "template": "Buluah basah dekat dapugh\nBelangau baru di atas batu\nTinau bilang gulainau gurih\nGaram masuk sendok ____",
+          "referenceAnswer": "sepuluh",
+          "targetRhyme": "uh",
+          "options": [
+            "susah",
+            "ghumah",
+            "berubah",
+            "gurih",
+            "sepuluh",
+            "menyerah",
+            "langkah",
+            "tetanjal",
+            "bersedekah",
+            "salah"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_048",
+      "categoryId": "category_24",
+      "orderInCategory": 2,
+      "judul": "Pantun Jenaka 12",
+      "kategori": "Pantun Jenaka",
+      "level": "mahir",
+      "baris": [
+        "Kecepik lamau putus talinau",
+        "Dipakai kudai pegi berayak",
+        "Kawan bilang jalannau gayau",
+        "Baru selangkah langsung tetanjal"
+      ],
+      "terjemahan": [
+        "Sandal lama putus talinya",
+        "Masih dipakai pergi berjalan-jalan",
+        "Teman berkata jalannya penuh gaya",
+        "Baru selangkah langsung tersandung"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "J12",
+      "temaKunci": "Sandal putus",
+      "basis": "R1, R7",
+      "questions": [
+        {
+          "id": "q_048_01",
+          "lineIndex": 2,
+          "template": "Kecepik lamau putus talinau\nDipakai kudai pegi berayak\nKawan bilang jalannau ____\nBaru selangkah langsung tetanjal",
+          "referenceAnswer": "gayau",
+          "targetRhyme": "au",
+          "options": [
+            "sajau",
+            "duau",
+            "adau",
+            "lupau",
+            "dilupau",
+            "gayau",
+            "damau",
+            "kitau",
+            "jemau",
+            "kelau"
+          ]
+        },
+        {
+          "id": "q_048_02",
+          "lineIndex": 3,
+          "template": "Kecepik lamau putus talinau\nDipakai kudai pegi berayak\nKawan bilang jalannau gayau\nBaru selangkah langsung ____",
+          "referenceAnswer": "tetanjal",
+          "targetRhyme": "al",
+          "options": [
+            "tahu",
+            "sepuluh",
+            "berjalan",
+            "keras",
+            "tetanjal",
+            "berhasil",
+            "gurih",
+            "undangan",
+            "gatal",
+            "gayau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_049",
+      "categoryId": "category_25",
+      "orderInCategory": 1,
+      "judul": "Pantun Teka-Teki 09",
+      "kategori": "Pantun Teka-Teki",
+      "level": "mahir",
+      "baris": [
+        "Nidau berkaki pandai belaghi",
+        "Nidau bermulut makan kayu",
+        "Kecik jadi kawan jemau",
+        "Besak pulau ditakuti selalu"
+      ],
+      "terjemahan": [
+        "Tidak berkaki tetapi pandai berlari",
+        "Tidak bermulut tetapi memakan kayu",
+        "Jika kecil menjadi kawan manusia",
+        "Jika besar sangat ditakuti"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T09",
+      "temaKunci": "Api",
+      "basis": "R4",
+      "questions": [
+        {
+          "id": "q_049_01",
+          "lineIndex": 2,
+          "template": "Nidau berkaki pandai belaghi\nNidau bermulut makan kayu\nKecik jadi kawan ____\nBesak pulau ditakuti selalu",
+          "referenceAnswer": "jemau",
+          "targetRhyme": "au",
+          "options": [
+            "duau",
+            "jemau",
+            "sajau",
+            "adau",
+            "gayau",
+            "kelau",
+            "dilupau",
+            "damau",
+            "kitau",
+            "lupau"
+          ]
+        },
+        {
+          "id": "q_049_02",
+          "lineIndex": 3,
+          "template": "Nidau berkaki pandai belaghi\nNidau bermulut makan kayu\nKecik jadi kawan jemau\nBesak pulau ditakuti ____",
+          "referenceAnswer": "selalu",
+          "targetRhyme": "lu",
+          "options": [
+            "betemu",
+            "berlaku",
+            "selalu",
+            "mengadu",
+            "jemau",
+            "tahu",
+            "gayau",
+            "damau",
+            "sajau",
+            "dilupau"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_050",
+      "categoryId": "category_25",
+      "orderInCategory": 2,
+      "judul": "Pantun Teka-Teki 10",
+      "kategori": "Pantun Teka-Teki",
+      "level": "mahir",
+      "baris": [
+        "Pagi panjang petang memanjang",
+        "Tengah aghi jadi kecik",
+        "Nidau dipegang selalu datang",
+        "Mengikuti jemau dari belakang"
+      ],
+      "terjemahan": [
+        "Pagi panjang dan sore memanjang",
+        "Tengah hari menjadi kecil",
+        "Tidak dapat dipegang tetapi selalu ada",
+        "Mengikuti manusia dari belakang"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T10",
+      "temaKunci": "Bayang-bayang",
+      "basis": "R4",
+      "questions": [
+        {
+          "id": "q_050_01",
+          "lineIndex": 2,
+          "template": "Pagi panjang petang memanjang\nTengah aghi jadi kecik\nNidau dipegang selalu ____\nMengikuti jemau dari belakang",
+          "referenceAnswer": "datang",
+          "targetRhyme": "ng",
+          "options": [
+            "kacang",
+            "perjalanan",
+            "senang",
+            "belakang",
+            "luas",
+            "dipandang",
+            "selalu",
+            "penting",
+            "datang",
+            "nyambung"
+          ]
+        },
+        {
+          "id": "q_050_02",
+          "lineIndex": 3,
+          "template": "Pagi panjang petang memanjang\nTengah aghi jadi kecik\nNidau dipegang selalu datang\nMengikuti jemau dari ____",
+          "referenceAnswer": "belakang",
+          "targetRhyme": "ng",
+          "options": [
+            "datang",
+            "perjalanan",
+            "belakang",
+            "nyambung",
+            "senang",
+            "kacang",
+            "selalu",
+            "dipandang",
+            "luas",
+            "penting"
+          ]
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_051",
+      "categoryId": "category_26",
+      "orderInCategory": 1,
+      "judul": "Pantun Teka-Teki 11",
+      "kategori": "Pantun Teka-Teki",
+      "level": "mahir",
+      "baris": [
+        "Tidur panjang waktu panas",
+        "Dibukau lebar waktu hujan",
+        "Batang satu daunau luas",
+        "Tapau pelindung dalam perjalanan?"
+      ],
+      "terjemahan": [
+        "Tidur panjang ketika panas",
+        "Dibuka lebar ketika hujan",
+        "Batangnya satu, daunnya luas",
+        "Apakah pelindung dalam perjalanan?"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T11",
+      "temaKunci": "Payung",
+      "basis": "R4, R5",
+      "questions": [
+        {
+          "id": "q_051_01",
+          "lineIndex": 2,
+          "template": "Tidur panjang waktu panas\nDibukau lebar waktu hujan\nBatang satu daunau ____\nTapau pelindung dalam perjalanan?",
+          "referenceAnswer": "luas",
+          "targetRhyme": "as",
+          "options": []
+        },
+        {
+          "id": "q_051_02",
+          "lineIndex": 3,
+          "template": "Tidur panjang waktu panas\nDibukau lebar waktu hujan\nBatang satu daunau luas\nTapau pelindung dalam ____?",
+          "referenceAnswer": "perjalanan",
+          "targetRhyme": "an",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_052",
+      "categoryId": "category_26",
+      "orderInCategory": 2,
+      "judul": "Pantun Teka-Teki 12",
+      "kategori": "Pantun Teka-Teki",
+      "level": "mahir",
+      "baris": [
+        "Badannau kecik palaknau tajam",
+        "Buntut panjang dimasuki tali",
+        "Kerjau diam siang malam",
+        "Menutup kain yang terkoyak tadi"
+      ],
+      "terjemahan": [
+        "Badannya kecil, kepalanya tajam",
+        "Ekornya panjang dimasuki benang",
+        "Bekerja diam siang dan malam",
+        "Menutup kain yang terkoyak"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "T12",
+      "temaKunci": "Jarum",
+      "basis": "R4",
+      "questions": [
+        {
+          "id": "q_052_01",
+          "lineIndex": 2,
+          "template": "Badannau kecik palaknau tajam\nBuntut panjang dimasuki tali\nKerjau diam siang ____\nMenutup kain yang terkoyak tadi",
+          "referenceAnswer": "malam",
+          "targetRhyme": "am",
+          "options": []
+        },
+        {
+          "id": "q_052_02",
+          "lineIndex": 3,
+          "template": "Badannau kecik palaknau tajam\nBuntut panjang dimasuki tali\nKerjau diam siang malam\nMenutup kain yang terkoyak ____",
+          "referenceAnswer": "tadi",
+          "targetRhyme": "di",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_053",
+      "categoryId": "category_27",
+      "orderInCategory": 1,
+      "judul": "Pantun Kiasan 09",
+      "kategori": "Pantun Kiasan",
+      "level": "mahir",
+      "baris": [
+        "Burung balam terbang sendiri",
+        "Petang tughun mencari sarang",
+        "Ati luka disimpan dighi",
+        "Senyum luar belum tentu senang"
+      ],
+      "terjemahan": [
+        "Burung balam terbang sendiri",
+        "Sore datang mencari sarang",
+        "Hati yang terluka disimpan sendiri",
+        "Senyuman di luar belum tentu berarti bahagia"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K09",
+      "temaKunci": "Kesedihan tersembunyi",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_053_01",
+          "lineIndex": 2,
+          "template": "Burung balam terbang sendiri\nPetang tughun mencari sarang\nAti luka disimpan ____\nSenyum luar belum tentu senang",
+          "referenceAnswer": "dighi",
+          "targetRhyme": "hi",
+          "options": []
+        },
+        {
+          "id": "q_053_02",
+          "lineIndex": 3,
+          "template": "Burung balam terbang sendiri\nPetang tughun mencari sarang\nAti luka disimpan dighi\nSenyum luar belum tentu ____",
+          "referenceAnswer": "senang",
+          "targetRhyme": "ng",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_054",
+      "categoryId": "category_27",
+      "orderInCategory": 2,
+      "judul": "Pantun Kiasan 10",
+      "kategori": "Pantun Kiasan",
+      "level": "mahir",
+      "baris": [
+        "Padi rebah dipukul angin",
+        "Sawah luas tetap menghijau",
+        "Sekali jatuh bukanlah miskin",
+        "Bangkit pulau meneruskan langkah"
+      ],
+      "terjemahan": [
+        "Padi rebah diterpa angin",
+        "Sawah luas tetap menghijau",
+        "Sekali jatuh bukan berarti kalah",
+        "Bangkitlah kembali meneruskan langkah"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K10",
+      "temaKunci": "Bangkit dari kegagalan",
+      "basis": "R6",
+      "questions": [
+        {
+          "id": "q_054_01",
+          "lineIndex": 2,
+          "template": "Padi rebah dipukul angin\nSawah luas tetap menghijau\nSekali jatuh bukanlah ____\nBangkit pulau meneruskan langkah",
+          "referenceAnswer": "miskin",
+          "targetRhyme": "in",
+          "options": []
+        },
+        {
+          "id": "q_054_02",
+          "lineIndex": 3,
+          "template": "Padi rebah dipukul angin\nSawah luas tetap menghijau\nSekali jatuh bukanlah miskin\nBangkit pulau meneruskan ____",
+          "referenceAnswer": "langkah",
+          "targetRhyme": "ah",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_055",
+      "categoryId": "category_28",
+      "orderInCategory": 1,
+      "judul": "Pantun Kiasan 11",
+      "kategori": "Pantun Kiasan",
+      "level": "mahir",
+      "baris": [
+        "Batu licin di tengah ayiak",
+        "Lumutan hijau dekat muarau",
+        "Kawan sejati nidau banyak kato",
+        "Waktu susah dia dekat kitau"
+      ],
+      "terjemahan": [
+        "Batu licin di tengah air",
+        "Lumut hijau dekat muara",
+        "Sahabat sejati tidak banyak berkata",
+        "Ketika susah ia berada dekat kita"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K11",
+      "temaKunci": "Persahabatan sejati",
+      "basis": "R2, R6",
+      "questions": [
+        {
+          "id": "q_055_01",
+          "lineIndex": 2,
+          "template": "Batu licin di tengah ayiak\nLumutan hijau dekat muarau\nKawan sejati nidau banyak ____\nWaktu susah dia dekat kitau",
+          "referenceAnswer": "kato",
+          "targetRhyme": "to",
+          "options": []
+        },
+        {
+          "id": "q_055_02",
+          "lineIndex": 3,
+          "template": "Batu licin di tengah ayiak\nLumutan hijau dekat muarau\nKawan sejati nidau banyak kato\nWaktu susah dia dekat ____",
+          "referenceAnswer": "kitau",
+          "targetRhyme": "au",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_056",
+      "categoryId": "category_28",
+      "orderInCategory": 2,
+      "judul": "Pantun Kiasan 12",
+      "kategori": "Pantun Kiasan",
+      "level": "mahir",
+      "baris": [
+        "Bungau merah tumbuah berduri",
+        "Dipetik tangan jadi terluka",
+        "Kasih indah perlu dijagai",
+        "Nidau semuau indah tanpa duka"
+      ],
+      "terjemahan": [
+        "Bunga merah tumbuh berduri",
+        "Dipetik tangan menjadi terluka",
+        "Kasih yang indah perlu dijaga",
+        "Tidak semua keindahan bebas dari duka"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "K12",
+      "temaKunci": "Kehidupan dan kasih",
+      "basis": "R2, R6",
+      "questions": [
+        {
+          "id": "q_056_01",
+          "lineIndex": 2,
+          "template": "Bungau merah tumbuah berduri\nDipetik tangan jadi terluka\nKasih indah perlu ____\nNidau semuau indah tanpa duka",
+          "referenceAnswer": "dijagai",
+          "targetRhyme": "ai",
+          "options": []
+        },
+        {
+          "id": "q_056_02",
+          "lineIndex": 3,
+          "template": "Bungau merah tumbuah berduri\nDipetik tangan jadi terluka\nKasih indah perlu dijagai\nNidau semuau indah tanpa ____",
+          "referenceAnswer": "duka",
+          "targetRhyme": "ka",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_057",
+      "categoryId": "category_29",
+      "orderInCategory": 1,
+      "judul": "Pantun Agama 09",
+      "kategori": "Pantun Agama",
+      "level": "mahir",
+      "baris": [
+        "Matahari naik dari timur",
+        "Burung terbang mencari makan",
+        "Umur jemau nidau terukur",
+        "Perbanyak amal dalam kehidupan"
+      ],
+      "terjemahan": [
+        "Matahari terbit dari timur",
+        "Burung terbang mencari makan",
+        "Umur manusia tidak dapat dipastikan",
+        "Perbanyaklah amal dalam kehidupan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A09",
+      "temaKunci": "Amal kebaikan",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_057_01",
+          "lineIndex": 2,
+          "template": "Matahari naik dari timur\nBurung terbang mencari makan\nUmur jemau nidau ____\nPerbanyak amal dalam kehidupan",
+          "referenceAnswer": "terukur",
+          "targetRhyme": "ur",
+          "options": []
+        },
+        {
+          "id": "q_057_02",
+          "lineIndex": 3,
+          "template": "Matahari naik dari timur\nBurung terbang mencari makan\nUmur jemau nidau terukur\nPerbanyak amal dalam ____",
+          "referenceAnswer": "kehidupan",
+          "targetRhyme": "an",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_058",
+      "categoryId": "category_29",
+      "orderInCategory": 2,
+      "judul": "Pantun Agama 10",
+      "kategori": "Pantun Agama",
+      "level": "mahir",
+      "baris": [
+        "Ayiak sungai menuju muarau",
+        "Perahu kecik melawan arus",
+        "Ilmu agama menuntun kitau",
+        "Mangku langkah tetap lurus"
+      ],
+      "terjemahan": [
+        "Air sungai menuju muara",
+        "Perahu kecil melawan arus",
+        "Ilmu agama menuntun kita",
+        "Agar langkah tetap berada di jalan yang lurus"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A10",
+      "temaKunci": "Pedoman agama",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_058_01",
+          "lineIndex": 2,
+          "template": "Ayiak sungai menuju muarau\nPerahu kecik melawan arus\nIlmu agama menuntun ____\nMangku langkah tetap lurus",
+          "referenceAnswer": "kitau",
+          "targetRhyme": "au",
+          "options": []
+        },
+        {
+          "id": "q_058_02",
+          "lineIndex": 3,
+          "template": "Ayiak sungai menuju muarau\nPerahu kecik melawan arus\nIlmu agama menuntun kitau\nMangku langkah tetap ____",
+          "referenceAnswer": "lurus",
+          "targetRhyme": "us",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_059",
+      "categoryId": "category_30",
+      "orderInCategory": 1,
+      "judul": "Pantun Agama 11",
+      "kategori": "Pantun Agama",
+      "level": "mahir",
+      "baris": [
+        "Bulan sabit di atas dusun",
+        "Lampu surau terang malam",
+        "Hiduplah rukun sesamau jemau",
+        "Jagau lidah jagau salam"
+      ],
+      "terjemahan": [
+        "Bulan sabit berada di atas dusun",
+        "Lampu surau menerangi malam",
+        "Hiduplah rukun dengan sesama",
+        "Jagalah ucapan dan tebarkan salam"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A11",
+      "temaKunci": "Kerukunan",
+      "basis": "R1, R2",
+      "questions": [
+        {
+          "id": "q_059_01",
+          "lineIndex": 2,
+          "template": "Bulan sabit di atas dusun\nLampu surau terang malam\nHiduplah rukun sesamau ____\nJagau lidah jagau salam",
+          "referenceAnswer": "jemau",
+          "targetRhyme": "au",
+          "options": []
+        },
+        {
+          "id": "q_059_02",
+          "lineIndex": 3,
+          "template": "Bulan sabit di atas dusun\nLampu surau terang malam\nHiduplah rukun sesamau jemau\nJagau lidah jagau ____",
+          "referenceAnswer": "salam",
+          "targetRhyme": "am",
+          "options": []
+        }
+      ],
+      "vocabulary": []
+    },
+    {
+      "id": "pantun_060",
+      "categoryId": "category_30",
+      "orderInCategory": 2,
+      "judul": "Pantun Agama 12",
+      "kategori": "Pantun Agama",
+      "level": "mahir",
+      "baris": [
+        "Padi kuning siap dituai",
+        "Petang tughun angin perlahan",
+        "Dunia ini nidau kekal sampai",
+        "Kebaikan jadi bekal perjalanan"
+      ],
+      "terjemahan": [
+        "Padi menguning siap dituai",
+        "Sore datang bersama angin perlahan",
+        "Dunia ini tidaklah kekal",
+        "Kebaikan menjadi bekal perjalanan"
+      ],
+      "polaRima": "ABAB",
+      "isActive": true,
+      "sourceNo": "A12",
+      "temaKunci": "Bekal akhirat",
+      "basis": "R1",
+      "questions": [
+        {
+          "id": "q_060_01",
+          "lineIndex": 2,
+          "template": "Padi kuning siap dituai\nPetang tughun angin perlahan\nDunia ini nidau kekal ____\nKebaikan jadi bekal perjalanan",
+          "referenceAnswer": "sampai",
+          "targetRhyme": "ai",
+          "options": []
+        },
+        {
+          "id": "q_060_02",
+          "lineIndex": 3,
+          "template": "Padi kuning siap dituai\nPetang tughun angin perlahan\nDunia ini nidau kekal sampai\nKebaikan jadi bekal ____",
+          "referenceAnswer": "perjalanan",
+          "targetRhyme": "an",
+          "options": []
+        }
+      ],
+      "vocabulary": []
     }
   ]
 }

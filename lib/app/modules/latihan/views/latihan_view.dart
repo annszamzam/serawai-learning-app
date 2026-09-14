@@ -3,206 +3,106 @@ import 'package:get/get.dart';
 
 import '../controllers/latihan_controller.dart';
 
-class LatihanView
-    extends GetView<LatihanController> {
-  const LatihanView({
-    super.key,
-  });
+class LatihanView extends GetView<LatihanController> {
+  const LatihanView({super.key});
 
   @override
-  Widget build(
-    BuildContext context,
-  ) {
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
+      backgroundColor: colors.surface,
+
+      // =====================================
+      // APP BAR
+      // =====================================
       appBar: AppBar(
-        title:
-            const Text(
+        elevation: 0,
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
           'Latihan Pantun',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        centerTitle: true,
       ),
 
-      body: Obx(
-        () {
-          // =================================
-          // LOADING
-          // =================================
-
-          if (controller
-              .isLoading.value) {
-            return const Center(
-              child:
-                  CircularProgressIndicator(),
-            );
+      // =====================================
+      // BODY
+      // =====================================
+      body: SafeArea(
+        top: false,
+        child: Obx(() {
+          if (controller.isLoading.value) {
+            return _buildLoading(context);
           }
 
-          // =================================
-          // ERROR
-          // =================================
-
-          if (controller
-              .errorMessage
-              .value
-              .isNotEmpty) {
-            return _buildError();
+          if (controller.errorMessage.value.isNotEmpty) {
+            return _buildError(context);
           }
 
-          // =================================
-          // SOAL KOSONG
-          // =================================
-
-          if (controller
-              .questions
-              .isEmpty) {
-            return _buildEmpty();
-          }
-
-          final question =
-              controller.currentQuestion;
-
-          if (question == null) {
-            return _buildEmpty();
+          if (controller.questions.isEmpty ||
+              controller.currentQuestion == null) {
+            return _buildEmpty(context);
           }
 
           return SingleChildScrollView(
-            padding:
-                const EdgeInsets.all(
-              20,
-            ),
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // =================================
+                    // PROGRESS
+                    // =================================
+                    _buildProgress(context),
 
-            child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment
-                      .stretch,
+                    const SizedBox(height: 22),
 
-              children: [
-                // =========================
-                // PROGRESS
-                // =========================
+                    // =================================
+                    // INFO LEVEL
+                    // =================================
+                    _buildLevelInfo(context),
 
-                _buildProgress(),
+                    const SizedBox(height: 18),
 
-                const SizedBox(
-                  height: 24,
+                    // =================================
+                    // PANTUN
+                    // =================================
+                    _buildPantunCard(context),
+
+                    const SizedBox(height: 24),
+
+                    // =================================
+                    // JAWABAN
+                    // =================================
+                    if (controller.isMultipleChoice)
+                      _buildMultipleChoiceAnswer(context)
+                    else
+                      _buildTextInputAnswer(context),
+
+                    // =================================
+                    // FEEDBACK
+                    // =================================
+                    if (controller.isAnswered.value) ...[
+                      const SizedBox(height: 22),
+                      _buildFeedback(context),
+                    ],
+
+                    const SizedBox(height: 24),
+
+                    // =================================
+                    // BUTTON
+                    // =================================
+                    _buildButton(context),
+                  ],
                 ),
-
-                // =========================
-                // JUDUL PANTUN
-                // =========================
-
-                Text(
-                  controller
-                      .pantun
-                      .judul,
-
-                  style:
-                      const TextStyle(
-                    fontSize: 21,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 5,
-                ),
-
-                Text(
-                  'Kategori: '
-                  '${controller.pantun.kategori}',
-                ),
-
-                const SizedBox(
-                  height: 24,
-                ),
-
-                // =========================
-                // PETUNJUK
-                // =========================
-
-                const Text(
-                  'Lengkapi pantun berikut '
-                  'dengan kata yang paling tepat.',
-
-                  style:
-                      TextStyle(
-                    fontSize: 16,
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 16,
-                ),
-
-                // =========================
-                // PANTUN RUMPANG
-                // =========================
-
-                _buildPantunCard(),
-
-                const SizedBox(
-                  height: 24,
-                ),
-
-                const Text(
-                  'Pilih Jawaban',
-
-                  style:
-                      TextStyle(
-                    fontSize: 18,
-                    fontWeight:
-                        FontWeight.bold,
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 12,
-                ),
-
-                // =========================
-                // PILIHAN
-                // =========================
-
-                ...controller
-                    .displayedOptions
-                    .map(
-                  (option) =>
-                      _buildOption(
-                    option,
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 20,
-                ),
-
-                // =========================
-                // FEEDBACK NLP
-                // =========================
-
-                if (controller
-                    .isAnswered.value)
-                  _buildFeedback(),
-
-                if (controller
-                    .isAnswered.value)
-                  const SizedBox(
-                    height: 20,
-                  ),
-
-                // =========================
-                // BUTTON
-                // =========================
-
-                _buildButton(),
-
-                const SizedBox(
-                  height: 30,
-                ),
-              ],
+              ),
             ),
           );
-        },
+        }),
       ),
     );
   }
@@ -211,424 +111,689 @@ class LatihanView
   // PROGRESS
   // =====================================
 
-  Widget _buildProgress() {
-    final progress =
-        controller.totalQuestions == 0
-            ? 0.0
-            : controller.currentNumber /
-                controller.totalQuestions;
+  Widget _buildProgress(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final progress = controller.totalQuestions == 0
+        ? 0.0
+        : controller.currentNumber / controller.totalQuestions;
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.stretch,
-
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment
-                  .spaceBetween,
           children: [
-            Text(
-              'Soal '
-              '${controller.currentNumber} '
-              'dari '
-              '${controller.totalQuestions}',
-
-              style:
-                  const TextStyle(
-                fontWeight:
-                    FontWeight.bold,
+            Expanded(
+              child: Text(
+                'Soal ${controller.currentNumber} '
+                'dari ${controller.totalQuestions}',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
 
             Text(
               '${(progress * 100).round()}%',
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),
 
-        const SizedBox(
-          height: 8,
-        ),
+        const SizedBox(height: 9),
 
         LinearProgressIndicator(
           value: progress,
+          minHeight: 6,
+          borderRadius: BorderRadius.circular(10),
+          backgroundColor: colors.surfaceContainerHighest,
         ),
       ],
     );
   }
 
   // =====================================
-  // PANTUN RUMPANG
+  // LEVEL INFO
   // =====================================
 
-  Widget _buildPantunCard() {
-    final question =
-        controller.currentQuestion;
+  Widget _buildLevelInfo(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Row(
+      children: [
+        // =================================
+        // LEVEL NUMBER
+        // =================================
+        Container(
+          width: 46,
+          height: 46,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: colors.primaryContainer,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text(
+            '${controller.category.order}',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w900,
+              color: colors.onPrimaryContainer,
+            ),
+          ),
+        ),
+
+        const SizedBox(width: 12),
+
+        // =================================
+        // INFO
+        // =================================
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Level ${controller.category.order} '
+                '• ${controller.category.levelLabel}',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+
+              const SizedBox(height: 3),
+
+              Row(
+                children: [
+                  Icon(
+                    Icons.auto_stories_outlined,
+                    size: 15,
+                    color: colors.onSurfaceVariant,
+                  ),
+
+                  const SizedBox(width: 5),
+
+                  Flexible(
+                    child: Text(
+                      '${controller.category.pantunTypeLabel} '
+                      '• '
+                      '${controller.isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban'}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // PANTUN
+  // =====================================
+
+  Widget _buildPantunCard(BuildContext context) {
+    final question = controller.currentQuestion;
 
     if (question == null) {
       return const SizedBox.shrink();
     }
 
-    return Card(
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          20,
-        ),
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-        child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment
-                  .stretch,
-
-          children: [
-            const Icon(
-              Icons.auto_stories,
-              size: 45,
-            ),
-
-            const SizedBox(
-              height: 16,
-            ),
-
-            Text(
-              question.template,
-
-              textAlign:
-                  TextAlign.center,
-
-              style:
-                  const TextStyle(
-                fontSize: 18,
-                height: 1.7,
-                fontWeight:
-                    FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(26),
       ),
-    );
-  }
-
-  // =====================================
-  // PILIHAN JAWABAN
-  // =====================================
-
-  Widget _buildOption(
-    String option,
-  ) {
-    final selected =
-        controller
-            .selectedAnswer
-            .value ==
-        option;
-
-    final answered =
-        controller
-            .isAnswered
-            .value;
-
-    final question =
-        controller.currentQuestion;
-
-    final referenceOption =
-        question != null &&
-        option
-                .trim()
-                .toLowerCase() ==
-            question
-                .referenceAnswer
-                .trim()
-                .toLowerCase();
-
-    IconData icon =
-        Icons.radio_button_unchecked;
-
-    if (!answered && selected) {
-      icon =
-          Icons.radio_button_checked;
-    }
-
-    // Jawaban pilihan user diterima NLP
-    if (answered &&
-        selected &&
-        controller
-            .isCorrect.value) {
-      icon = Icons.check_circle;
-    }
-
-    // Jawaban pilihan user ditolak NLP
-    if (answered &&
-        selected &&
-        !controller
-            .isCorrect.value) {
-      icon = Icons.cancel;
-    }
-
-    // Jika salah, tampilkan juga
-    // jawaban referensi
-    if (answered &&
-        !controller
-            .isCorrect.value &&
-        referenceOption &&
-        !selected) {
-      icon =
-          Icons.check_circle_outline;
-    }
-
-    return Card(
-      margin:
-          const EdgeInsets.only(
-        bottom: 10,
-      ),
-
-      child: InkWell(
-        borderRadius:
-            BorderRadius.circular(
-          12,
-        ),
-
-        onTap:
-            answered ||
-                    controller
-                        .isChecking
-                        .value
-                ? null
-                : () {
-                    controller
-                        .selectAnswer(
-                      option,
-                    );
-                  },
-
-        child: Padding(
-          padding:
-              const EdgeInsets.all(
-            16,
-          ),
-
-          child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Icon(
-                icon,
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  Icons.auto_stories_rounded,
+                  size: 22,
+                  color: colors.primary,
+                ),
               ),
 
-              const SizedBox(
-                width: 12,
-              ),
+              const SizedBox(width: 11),
 
               Expanded(
                 child: Text(
-                  option,
-
-                  style:
-                      const TextStyle(
-                    fontSize: 16,
+                  controller.pantun.judul,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: colors.onPrimaryContainer,
                   ),
                 ),
               ),
             ],
           ),
-        ),
+
+          const SizedBox(height: 22),
+
+          Text(
+            question.template,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontSize: 18,
+              height: 1.75,
+              fontWeight: FontWeight.w600,
+              color: colors.onPrimaryContainer,
+            ),
+          ),
+        ],
       ),
     );
   }
 
   // =====================================
-  // FEEDBACK NLP
+  // PILIH JAWABAN
   // =====================================
 
-  Widget _buildFeedback() {
-    final question =
-        controller.currentQuestion;
+  Widget _buildMultipleChoiceAnswer(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final options = controller.displayedOptions;
 
-    final result =
-        controller.nlpResult.value;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.touch_app_outlined, size: 21, color: colors.primary),
 
-    if (question == null ||
-        result == null) {
-      return const SizedBox.shrink();
-    }
+            const SizedBox(width: 8),
 
-    return Card(
-      child: Padding(
-        padding:
-            const EdgeInsets.all(
-          18,
+            Text(
+              'Pilih Jawaban',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
         ),
 
-        child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
+        const SizedBox(height: 6),
 
-          children: [
-            // ===========================
-            // BENAR / SALAH
-            // ===========================
+        Text(
+          'Pilih satu kata yang paling pas '
+          'batan melengkapi pantun.',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: colors.onSurfaceVariant,
+            height: 1.45,
+          ),
+        ),
 
-            Row(
+        const SizedBox(height: 16),
+
+        if (options.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: colors.errorContainer,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
-                  result.isCorrect
-                      ? Icons.check_circle
-                      : Icons.cancel,
+                  Icons.warning_amber_rounded,
+                  color: colors.onErrorContainer,
                 ),
 
-                const SizedBox(
-                  width: 10,
-                ),
+                const SizedBox(width: 10),
 
                 Expanded(
                   child: Text(
-                    result.isCorrect
-                        ? 'Jawaban Benar'
-                        : 'Jawaban Belum Tepat',
-
-                    style:
-                        const TextStyle(
-                      fontSize: 18,
-                      fontWeight:
-                          FontWeight.bold,
-                    ),
+                    'Pilihan jawaban lum adau. '
+                    'Data soal perlu dicek.',
+                    style: TextStyle(color: colors.onErrorContainer),
                   ),
                 ),
               ],
             ),
+          )
+        else
+          LayoutBuilder(
+            builder: (context, constraints) {
+              int columns = 1;
 
-            const SizedBox(
-              height: 20,
-            ),
+              if (constraints.maxWidth >= 720) {
+                columns = 3;
+              } else if (constraints.maxWidth >= 380) {
+                columns = 2;
+              }
 
-            // ===========================
-            // MAKNA
-            // ===========================
+              const spacing = 10.0;
 
-            _buildScoreItem(
-              title:
-                  'Kesesuaian Makna',
-              score:
-                  result.semanticScore,
-            ),
+              final itemWidth =
+                  (constraints.maxWidth - spacing * (columns - 1)) / columns;
 
-            const SizedBox(
-              height: 16,
-            ),
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: options
+                    .map(
+                      (option) => SizedBox(
+                        width: itemWidth,
+                        child: _buildOption(context, option),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
+          ),
+      ],
+    );
+  }
 
-            // ===========================
-            // KONTEKS
-            // ===========================
+  // =====================================
+  // OPTION
+  // =====================================
 
-            _buildScoreItem(
-              title:
-                  'Kesesuaian Konteks',
-              score:
-                  result.contextScore,
-            ),
+  Widget _buildOption(BuildContext context, String option) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-            const SizedBox(
-              height: 16,
-            ),
+    final selected = controller.selectedAnswer.value == option;
 
-            // ===========================
-            // RIMA
-            // ===========================
+    final answered = controller.isAnswered.value;
 
-            _buildScoreItem(
-              title:
-                  'Kesesuaian Rima',
-              score:
-                  result.rhymeScore,
-            ),
+    final question = controller.currentQuestion;
 
-            const Divider(
-              height: 32,
-            ),
+    final referenceOption =
+        question != null &&
+        option.trim().toLowerCase() ==
+            question.referenceAnswer.trim().toLowerCase();
 
-            // ===========================
-            // NILAI NLP
-            // ===========================
+    IconData icon = Icons.radio_button_unchecked_rounded;
 
-            Text(
-              'Nilai NLP: '
-              '${(result.finalScore * 100).toStringAsFixed(0)}%',
+    Color? backgroundColor;
+    Color borderColor = colors.outlineVariant;
+    Color iconColor = colors.onSurfaceVariant;
 
-              style:
-                  const TextStyle(
-                fontSize: 20,
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
+    if (!answered && selected) {
+      icon = Icons.radio_button_checked_rounded;
 
-            const SizedBox(
-              height: 18,
-            ),
+      backgroundColor = colors.primaryContainer;
 
-            // ===========================
-            // PENJELASAN
-            // ===========================
+      borderColor = colors.primary;
 
-            const Text(
-              'Penjelasan',
+      iconColor = colors.primary;
+    }
 
-              style:
-                  TextStyle(
-                fontSize: 16,
-                fontWeight:
-                    FontWeight.bold,
-              ),
-            ),
+    if (answered && selected && controller.isCorrect.value) {
+      icon = Icons.check_circle_rounded;
 
-            const SizedBox(
-              height: 6,
-            ),
+      backgroundColor = colors.primaryContainer;
 
-            Text(
-              result.explanation,
+      borderColor = colors.primary;
 
-              style:
-                  const TextStyle(
-                height: 1.5,
-              ),
-            ),
+      iconColor = colors.primary;
+    }
 
-            // ===========================
-            // REFERENSI JIKA SALAH
-            // ===========================
+    if (answered && selected && !controller.isCorrect.value) {
+      icon = Icons.cancel_rounded;
 
-            if (!result.isCorrect) ...[
-              const SizedBox(
-                height: 18,
-              ),
+      backgroundColor = colors.errorContainer;
 
-              const Text(
-                'Jawaban referensi:',
+      borderColor = colors.error;
 
-                style:
-                    TextStyle(
-                  fontWeight:
-                      FontWeight.bold,
-                ),
-              ),
+      iconColor = colors.error;
+    }
 
-              const SizedBox(
-                height: 5,
-              ),
+    if (answered &&
+        !controller.isCorrect.value &&
+        referenceOption &&
+        !selected) {
+      icon = Icons.check_circle_outline_rounded;
 
-              Text(
-                question
-                    .referenceAnswer,
+      backgroundColor = colors.primaryContainer;
 
-                style:
-                    const TextStyle(
-                  fontSize: 16,
+      borderColor = colors.primary;
+
+      iconColor = colors.primary;
+    }
+
+    return Material(
+      color: backgroundColor ?? colors.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: answered || controller.isChecking.value
+            ? null
+            : () {
+                controller.selectAnswer(option);
+              },
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: borderColor, width: selected ? 1.5 : 1),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 21, color: iconColor),
+
+              const SizedBox(width: 9),
+
+              Expanded(
+                child: Text(
+                  option,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // =====================================
+  // TULIS JAWABAN
+  // =====================================
+
+  Widget _buildTextInputAnswer(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.keyboard_alt_outlined, size: 21, color: colors.primary),
+
+            const SizedBox(width: 8),
+
+            Text(
+              'Tulis Jawaban',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ],
         ),
+
+        const SizedBox(height: 6),
+
+        Text(
+          'Tulis kata Serawai yang paling pas '
+          'batan melengkapi pantun.',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            height: 1.45,
+            color: colors.onSurfaceVariant,
+          ),
+        ),
+
+        const SizedBox(height: 16),
+
+        TextField(
+          controller: controller.typedAnswerController,
+
+          enabled: !controller.isAnswered.value && !controller.isChecking.value,
+
+          textInputAction: TextInputAction.done,
+
+          autocorrect: false,
+
+          enableSuggestions: false,
+
+          onChanged: controller.setTypedAnswer,
+
+          onSubmitted: (_) {
+            if (controller.hasAnswer &&
+                !controller.isAnswered.value &&
+                !controller.isChecking.value) {
+              controller.checkAnswer();
+            }
+          },
+
+          decoration: InputDecoration(
+            hintText: 'Tulis jawaban di sini...',
+
+            prefixIcon: const Icon(Icons.edit_outlined),
+
+            suffixIcon: controller.isAnswered.value
+                ? Icon(
+                    controller.isCorrect.value
+                        ? Icons.check_circle_rounded
+                        : Icons.cancel_rounded,
+                    color: controller.isCorrect.value
+                        ? colors.primary
+                        : colors.error,
+                  )
+                : null,
+
+            filled: true,
+
+            fillColor: colors.surfaceContainerLow,
+
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 18,
+            ),
+
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide(color: colors.outlineVariant),
+            ),
+
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide(color: colors.primary, width: 1.6),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =====================================
+  // FEEDBACK
+  // =====================================
+
+  Widget _buildFeedback(BuildContext context) {
+    final question = controller.currentQuestion;
+
+    final result = controller.nlpResult.value;
+
+    if (question == null || result == null) {
+      return const SizedBox.shrink();
+    }
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: result.isCorrect
+            ? colors.primaryContainer
+            : colors.errorContainer,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // =================================
+          // RESULT HEADER
+          // =================================
+          Row(
+            children: [
+              Icon(
+                result.isCorrect
+                    ? Icons.check_circle_rounded
+                    : Icons.cancel_rounded,
+                size: 28,
+                color: result.isCorrect
+                    ? colors.onPrimaryContainer
+                    : colors.onErrorContainer,
+              ),
+
+              const SizedBox(width: 10),
+
+              Expanded(
+                child: Text(
+                  result.isCorrect ? 'Jawaban Benagh' : 'Jawaban Lum Tepat',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: result.isCorrect
+                        ? colors.onPrimaryContainer
+                        : colors.onErrorContainer,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 18),
+
+          // =================================
+          // SCORES
+          // =================================
+          _buildScoreItem(
+            context: context,
+            title: 'Makna',
+            score: result.semanticScore,
+          ),
+
+          const SizedBox(height: 13),
+
+          _buildScoreItem(
+            context: context,
+            title: 'Konteks',
+            score: result.contextScore,
+          ),
+
+          const SizedBox(height: 13),
+
+          _buildScoreItem(
+            context: context,
+            title: 'Rima',
+            score: result.rhymeScore,
+          ),
+
+          const SizedBox(height: 18),
+
+          Divider(
+            color: result.isCorrect
+                ? colors.onPrimaryContainer.withValues(alpha: 0.20)
+                : colors.onErrorContainer.withValues(alpha: 0.20),
+          ),
+
+          const SizedBox(height: 12),
+
+          // =================================
+          // FINAL SCORE
+          // =================================
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Nilai Akhir',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: result.isCorrect
+                        ? colors.onPrimaryContainer
+                        : colors.onErrorContainer,
+                  ),
+                ),
+              ),
+
+              Text(
+                '${(result.finalScore * 100).toStringAsFixed(0)}%',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w900,
+                  color: result.isCorrect
+                      ? colors.onPrimaryContainer
+                      : colors.onErrorContainer,
+                ),
+              ),
+            ],
+          ),
+
+          // =================================
+          // EXPLANATION
+          // =================================
+          if (result.explanation.trim().isNotEmpty) ...[
+            const SizedBox(height: 18),
+
+            Text(
+              result.explanation,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                height: 1.5,
+                color: result.isCorrect
+                    ? colors.onPrimaryContainer
+                    : colors.onErrorContainer,
+              ),
+            ),
+          ],
+
+          // =================================
+          // REFERENCE ANSWER
+          // =================================
+          if (!result.isCorrect) ...[
+            const SizedBox(height: 18),
+
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: colors.surface.withValues(alpha: 0.68),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.lightbulb_outline_rounded,
+                    size: 20,
+                    color: colors.primary,
+                  ),
+
+                  const SizedBox(width: 9),
+
+                  Expanded(
+                    child: Text(
+                      'Jawaban yang tepat: '
+                      '${question.referenceAnswer}',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -638,52 +803,47 @@ class LatihanView
   // =====================================
 
   Widget _buildScoreItem({
+    required BuildContext context,
     required String title,
     required double score,
   }) {
-    final safeScore =
-        score.clamp(
-          0.0,
-          1.0,
-        ).toDouble();
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
-    final percentage =
-        safeScore * 100;
+    final safeScore = score.clamp(0.0, 1.0).toDouble();
+
+    final percentage = safeScore * 100;
 
     return Column(
-      crossAxisAlignment:
-          CrossAxisAlignment.stretch,
-
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          mainAxisAlignment:
-              MainAxisAlignment
-                  .spaceBetween,
           children: [
             Expanded(
               child: Text(
                 title,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
 
             Text(
               '${percentage.toStringAsFixed(0)}%',
-
-              style:
-                  const TextStyle(
-                fontWeight:
-                    FontWeight.bold,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w800,
               ),
             ),
           ],
         ),
 
-        const SizedBox(
-          height: 7,
-        ),
+        const SizedBox(height: 7),
 
         LinearProgressIndicator(
           value: safeScore,
+          minHeight: 5,
+          borderRadius: BorderRadius.circular(8),
+          backgroundColor: colors.surface.withValues(alpha: 0.55),
         ),
       ],
     );
@@ -693,102 +853,101 @@ class LatihanView
   // BUTTON
   // =====================================
 
-  Widget _buildButton() {
-    // -----------------------------------
-    // BELUM DIJAWAB
-    // -----------------------------------
+  Widget _buildButton(BuildContext context) {
+    if (!controller.isAnswered.value) {
+      final canCheck =
+          controller.hasAnswer &&
+          !controller.isChecking.value &&
+          (!controller.isMultipleChoice ||
+              controller.displayedOptions.isNotEmpty);
 
-    if (!controller
-        .isAnswered.value) {
       return SizedBox(
-        height: 52,
+        height: 56,
+        child: FilledButton.icon(
+          onPressed: canCheck ? controller.checkAnswer : null,
 
-        child:
-            ElevatedButton.icon(
-          onPressed:
-              controller
-                      .isChecking
-                      .value
-                  ? null
-                  : controller
-                      .checkAnswer,
+          icon: controller.isChecking.value
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.check_circle_outline_rounded),
 
-          icon:
-              controller
-                      .isChecking
-                      .value
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child:
-                          CircularProgressIndicator(
-                        strokeWidth: 2,
-                      ),
-                    )
-                  : const Icon(
-                      Icons.check,
-                    ),
+          label: Text(
+            controller.isChecking.value ? 'Meriksau...' : 'Periksau Jawaban',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
 
-          label:
-              Text(
-            controller
-                    .isChecking
-                    .value
-                ? 'Menganalisis...'
-                : 'Periksa Jawaban',
+          style: FilledButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
           ),
         ),
       );
     }
 
-    // -----------------------------------
-    // SUDAH DIJAWAB
-    // -----------------------------------
-
     return SizedBox(
-      height: 52,
+      height: 56,
+      child: FilledButton.icon(
+        onPressed: controller.isSavingResult.value
+            ? null
+            : controller.nextQuestion,
 
-      child:
-          ElevatedButton.icon(
-        onPressed:
-            controller
-                    .isSavingResult
-                    .value
-                ? null
-                : controller
-                    .nextQuestion,
+        icon: controller.isSavingResult.value
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(
+                controller.isLastQuestion
+                    ? Icons.flag_outlined
+                    : Icons.arrow_forward_rounded,
+              ),
 
-        icon:
-            controller
-                    .isSavingResult
-                    .value
-                ? const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child:
-                        CircularProgressIndicator(
-                      strokeWidth: 2,
-                    ),
-                  )
-                : Icon(
-                    controller
-                            .isLastQuestion
-                        ? Icons.flag
-                        : Icons
-                            .arrow_forward,
-                  ),
-
-        label:
-            Text(
-          controller
-                  .isSavingResult
-                  .value
-              ? 'Menyimpan...'
-              : controller
-                      .isLastQuestion
-                  ? 'Lihat Hasil'
-                  : 'Soal Berikutnya',
+        label: Text(
+          controller.isSavingResult.value
+              ? 'Nyimpan...'
+              : controller.isLastQuestion
+              ? 'Liat Hasil'
+              : 'Lanjut Soal',
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
+
+        style: FilledButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // =====================================
+  // LOADING
+  // =====================================
+
+  Widget _buildLoading(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircularProgressIndicator(),
+
+          const SizedBox(height: 16),
+
+          Text(
+            'Ngambik soal...',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -797,55 +956,55 @@ class LatihanView
   // ERROR
   // =====================================
 
-  Widget _buildError() {
+  Widget _buildError(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Center(
       child: Padding(
-        padding:
-            const EdgeInsets.all(
-          24,
-        ),
-
+        padding: const EdgeInsets.all(28),
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
-
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.error_outline,
-              size: 70,
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                color: colors.errorContainer,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                Icons.error_outline_rounded,
+                color: colors.onErrorContainer,
+              ),
             ),
 
-            const SizedBox(
-              height: 16,
-            ),
+            const SizedBox(height: 18),
 
             Text(
-              controller
-                  .errorMessage
-                  .value,
-
-              textAlign:
-                  TextAlign.center,
+              'Soal lum pacak dibukau',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
 
-            const SizedBox(
-              height: 20,
+            const SizedBox(height: 8),
+
+            Text(
+              controller.errorMessage.value,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
 
-            ElevatedButton.icon(
-              onPressed:
-                  controller
-                      .loadQuestions,
+            const SizedBox(height: 22),
 
-              icon:
-                  const Icon(
-                Icons.refresh,
-              ),
-
-              label:
-                  const Text(
-                'Coba Lagi',
-              ),
+            FilledButton.icon(
+              onPressed: controller.loadQuestions,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Cubau Lagi'),
             ),
           ],
         ),
@@ -857,34 +1016,26 @@ class LatihanView
   // EMPTY
   // =====================================
 
-  Widget _buildEmpty() {
-    return const Center(
+  Widget _buildEmpty(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Center(
       child: Padding(
-        padding:
-            EdgeInsets.all(
-          24,
-        ),
-
+        padding: const EdgeInsets.all(28),
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
-
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.quiz_outlined,
-              size: 70,
-            ),
+            Icon(Icons.quiz_outlined, size: 54, color: colors.onSurfaceVariant),
 
-            SizedBox(
-              height: 16,
-            ),
+            const SizedBox(height: 16),
 
             Text(
-              'Belum ada soal untuk '
-              'pantun ini.',
-
-              textAlign:
-                  TextAlign.center,
+              'Lum adau soal pantun.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),

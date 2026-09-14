@@ -12,12 +12,7 @@ class UserModel {
   });
 
   Map<String, dynamic> toMap() {
-    return {
-      'uid': uid,
-      'nama': nama,
-      'email': email,
-      'role': role,
-    };
+    return {'uid': uid, 'nama': nama, 'email': email, 'role': role};
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
