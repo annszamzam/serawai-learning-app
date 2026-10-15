@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -11,9 +12,9 @@ class NlpService {
   // =====================================
 
   String get baseUrl {
-    // Jika diberikan lewat --dart-define,
-    // gunakan URL tersebut.
-    const customUrl = String.fromEnvironment('NLP_BASE_URL');
+    const customUrl = String.fromEnvironment(
+      'NLP_BASE_URL',
+    );
 
     if (customUrl.isNotEmpty) {
       return customUrl;
@@ -25,7 +26,10 @@ class NlpService {
     }
 
     // Android Emulator
-    if (defaultTargetPlatform == TargetPlatform.android) {
+    if (
+        defaultTargetPlatform ==
+        TargetPlatform.android
+    ) {
       return 'http://10.0.2.2:8000';
     }
 
@@ -38,28 +42,76 @@ class NlpService {
   // =====================================
 
   Future<NlpResultModel> analyzeAnswer({
-    required String template,
+    required String pantunId,
+    required String questionId,
     required String userAnswer,
-    required String referenceAnswer,
-    required String targetRhyme,
   }) async {
     try {
-      final uri = Uri.parse('$baseUrl/analyze');
+      // =================================
+      // FIREBASE USER
+      // =================================
 
-      debugPrint('Menghubungi NLP API: $uri');
+      final user =
+          FirebaseAuth.instance.currentUser;
+
+      if (user == null) {
+        throw Exception(
+          'Pengguna belum login.',
+        );
+      }
+
+      // =================================
+      // FIREBASE ID TOKEN
+      // =================================
+
+      final idToken =
+          await user.getIdToken();
+
+      if (
+          idToken == null ||
+          idToken.isEmpty
+      ) {
+        throw Exception(
+          'Firebase ID token tidak tersedia.',
+        );
+      }
+
+      // =================================
+      // ENDPOINT
+      // =================================
+
+      final uri = Uri.parse(
+        '$baseUrl/analyze',
+      );
+
+      debugPrint(
+        'Menghubungi NLP API: $uri',
+      );
+
+      // =================================
+      // REQUEST
+      // =================================
 
       final response = await http
           .post(
             uri,
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type':
+                  'application/json',
+              'Authorization':
+                  'Bearer $idToken',
+            },
             body: jsonEncode({
-              'template': template,
+              'pantunId': pantunId,
+              'questionId': questionId,
               'userAnswer': userAnswer,
-              'referenceAnswer': referenceAnswer,
-              'targetRhyme': targetRhyme,
             }),
           )
-          .timeout(const Duration(seconds: 30));
+          .timeout(
+            const Duration(
+              seconds: 30,
+            ),
+          );
 
       debugPrint(
         'NLP Status Code: '
@@ -71,6 +123,10 @@ class NlpService {
         '${response.body}',
       );
 
+      // =================================
+      // VALIDASI RESPONSE
+      // =================================
+
       if (response.statusCode != 200) {
         throw Exception(
           'NLP API error '
@@ -79,15 +135,28 @@ class NlpService {
         );
       }
 
-      final decoded = jsonDecode(response.body);
+      final decoded =
+          jsonDecode(
+            response.body,
+          );
 
-      if (decoded is! Map<String, dynamic>) {
-        throw Exception('Format response NLP tidak valid.');
+      if (
+          decoded
+          is! Map<String, dynamic>
+      ) {
+        throw Exception(
+          'Format response NLP '
+          'tidak valid.',
+        );
       }
 
-      return NlpResultModel.fromMap(decoded);
+      return NlpResultModel.fromMap(
+        decoded,
+      );
     } catch (e) {
-      debugPrint('ERROR NLP SERVICE: $e');
+      debugPrint(
+        'ERROR NLP SERVICE: $e',
+      );
 
       rethrow;
     }

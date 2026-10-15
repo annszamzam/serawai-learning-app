@@ -405,13 +405,9 @@ class LatihanController extends GetxController {
       // =================================
 
       final result = await _nlpService.analyzeAnswer(
-        template: question.template,
-
+        pantunId: pantun.id,
+        questionId: question.id,
         userAnswer: answer,
-
-        referenceAnswer: question.referenceAnswer,
-
-        targetRhyme: question.targetRhyme,
       );
 
       // =================================
