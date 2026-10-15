@@ -1395,17 +1395,23 @@ async function resetLearningData() {
       `Menghapus subcollection: ${pantunDoc.id}`
     );
 
-    await deleteDocumentsInCollection(
-      pantunDoc.ref.collection(
-        'questions'
-      )
-    );
+ await deleteDocumentsInCollection(
+  pantunDoc.ref.collection(
+    'questions'
+  )
+);
 
-    await deleteDocumentsInCollection(
-      pantunDoc.ref.collection(
-        'vocabulary'
-      )
-    );
+await deleteDocumentsInCollection(
+  pantunDoc.ref.collection(
+    'answer_keys'
+  )
+);
+
+await deleteDocumentsInCollection(
+  pantunDoc.ref.collection(
+    'vocabulary'
+  )
+);
   }
 
   // ========================================
@@ -1633,6 +1639,9 @@ async function seedFirestore() {
       0;
 
     let questionCount =
+      0;
+
+    let answerKeyCount =
       0;
 
     let vocabularyCount =
@@ -1919,6 +1928,44 @@ async function seedFirestore() {
         );
 
         questionCount++;
+        // ====================================
+// PRIVATE ANSWER KEY
+// ====================================
+
+const answerKeyRef =
+  pantunRef
+    .collection(
+      'answer_keys'
+    )
+    .doc(
+      question.id
+    );
+
+writer.set(
+  answerKeyRef,
+  {
+    questionId:
+      question.id,
+
+    pantunId:
+      pantun.id,
+
+    referenceAnswer:
+      question.referenceAnswer,
+
+    targetRhyme:
+      question.targetRhyme,
+
+    updatedAt:
+      FieldValue
+        .serverTimestamp(),
+  },
+  {
+    merge: true,
+  }
+);
+
+answerKeyCount++;
       }
 
       // ====================================
@@ -2009,11 +2056,15 @@ async function seedFirestore() {
     );
 
     console.log(
-      `Questions  : ${questionCount}`
+      `Questions   : ${questionCount}`
     );
 
     console.log(
-      `Vocabulary : ${vocabularyCount}`
+      `Answer Keys : ${answerKeyCount}`
+    );
+
+    console.log(
+      `Vocabulary  : ${vocabularyCount}`
     );
 
     console.log(
@@ -2056,6 +2107,10 @@ async function seedFirestore() {
 
     console.log(
       '    questions/'
+    );
+
+    console.log(
+      '    answer_keys/'
     );
 
     console.log(
