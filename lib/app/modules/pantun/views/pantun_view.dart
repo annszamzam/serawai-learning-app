@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../data/models/pantun_model.dart';
 import '../controllers/pantun_controller.dart';
 
 class PantunView extends GetView<PantunController> {
@@ -8,7 +9,8 @@ class PantunView extends GetView<PantunController> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colors =
+        Theme.of(context).colorScheme;
 
     return Scaffold(
       backgroundColor: colors.surface,
@@ -16,25 +18,31 @@ class PantunView extends GetView<PantunController> {
       // =====================================
       // APP BAR
       // =====================================
+
       appBar: AppBar(
         elevation: 0,
         backgroundColor: colors.surface,
-        surfaceTintColor: Colors.transparent,
+        surfaceTintColor:
+            Colors.transparent,
         title: const Text(
           'Pantun Serawai',
-          style: TextStyle(fontWeight: FontWeight.w800),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
 
       // =====================================
       // BODY
       // =====================================
+
       body: SafeArea(
         top: false,
         child: Obx(() {
           // =================================
           // LOADING
           // =================================
+
           if (controller.isLoading.value) {
             return _buildLoading(context);
           }
@@ -42,13 +50,16 @@ class PantunView extends GetView<PantunController> {
           // =================================
           // ERROR
           // =================================
-          if (controller.errorMessage.value.isNotEmpty) {
+
+          if (controller
+              .errorMessage.value.isNotEmpty) {
             return _buildError(context);
           }
 
           // =================================
           // EMPTY
           // =================================
+
           if (controller.pantunList.isEmpty) {
             return _buildEmpty(context);
           }
@@ -56,40 +67,62 @@ class PantunView extends GetView<PantunController> {
           // =================================
           // CONTENT
           // =================================
+
           return RefreshIndicator(
-            onRefresh: controller.refreshPantun,
+            onRefresh:
+                controller.refreshPantun,
             child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+              physics:
+                  const AlwaysScrollableScrollPhysics(),
+              padding:
+                  const EdgeInsets.fromLTRB(
+                20,
+                12,
+                20,
+                32,
+              ),
               children: [
-                // =================================
-                // INTRO
-                // =================================
                 _buildIntro(context),
 
                 const SizedBox(height: 24),
 
-                // =================================
-                // LIST PANTUN
-                // =================================
-                ...List.generate(controller.pantunList.length, (index) {
-                  final pantun = controller.pantunList[index];
+                ...List.generate(
+                  controller.pantunList.length,
+                  (index) {
+                    final pantun =
+                        controller.pantunList[
+                            index];
 
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: _buildPantunItem(
-                      context: context,
-                      index: index,
-                      pantun: pantun,
-                    ),
-                  );
-                }),
+                    final unlocked =
+                        controller
+                            .isPantunUnlocked(
+                      index,
+                    );
+
+                    final completed =
+                        controller
+                            .isPantunCompleted(
+                      pantun,
+                    );
+
+                    return Padding(
+                      padding:
+                          const EdgeInsets.only(
+                        bottom: 10,
+                      ),
+                      child: _buildPantunItem(
+                        context: context,
+                        index: index,
+                        pantun: pantun,
+                        unlocked: unlocked,
+                        completed: completed,
+                      ),
+                    );
+                  },
+                ),
 
                 const SizedBox(height: 22),
 
-                // =================================
-                // FOOTER
-                // =================================
                 _buildFooter(context),
               ],
             ),
@@ -103,16 +136,30 @@ class PantunView extends GetView<PantunController> {
   // INTRO
   // =====================================
 
-  Widget _buildIntro(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+  Widget _buildIntro(
+    BuildContext context,
+  ) {
+    final theme =
+        Theme.of(context);
+
+    final colors =
+        theme.colorScheme;
+
+    final completed =
+        controller.completedPantunIds.length;
+
+    final total =
+        controller.pantunList.length;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+          CrossAxisAlignment.start,
       children: [
         Text(
           'Pilih Pantun',
-          style: theme.textTheme.headlineSmall?.copyWith(
+          style:
+              theme.textTheme.headlineSmall
+                  ?.copyWith(
             fontWeight: FontWeight.w900,
           ),
         ),
@@ -120,10 +167,14 @@ class PantunView extends GetView<PantunController> {
         const SizedBox(height: 6),
 
         Text(
-          'Pilih salah satu pantun batan mulai latihan.',
-          style: theme.textTheme.bodyMedium?.copyWith(
+          'Udimkah pantun satu-satu '
+          'batan membuka pantun berikutnyau.',
+          style:
+              theme.textTheme.bodyMedium
+                  ?.copyWith(
             height: 1.45,
-            color: colors.onSurfaceVariant,
+            color:
+                colors.onSurfaceVariant,
           ),
         ),
 
@@ -131,15 +182,24 @@ class PantunView extends GetView<PantunController> {
 
         Row(
           children: [
-            Icon(Icons.auto_stories_outlined, size: 17, color: colors.primary),
+            Icon(
+              Icons.auto_stories_outlined,
+              size: 17,
+              color: colors.primary,
+            ),
 
             const SizedBox(width: 7),
 
             Text(
-              '${controller.pantunList.length} pantun tersedia',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
+              '$completed dari $total '
+              'pantun udim',
+              style:
+                  theme.textTheme.bodySmall
+                      ?.copyWith(
+                color:
+                    colors.onSurfaceVariant,
+                fontWeight:
+                    FontWeight.w600,
               ),
             ),
           ],
@@ -155,115 +215,172 @@ class PantunView extends GetView<PantunController> {
   Widget _buildPantunItem({
     required BuildContext context,
     required int index,
-    required dynamic pantun,
+    required PantunModel pantun,
+    required bool unlocked,
+    required bool completed,
   }) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final theme =
+        Theme.of(context);
+
+    final colors =
+        theme.colorScheme;
+
+    final backgroundColor = !unlocked
+        ? colors.surfaceContainerLow
+            .withValues(alpha: 0.55)
+        : colors.surfaceContainerLow;
 
     return Material(
-      color: colors.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(18),
+      color: backgroundColor,
+      borderRadius:
+          BorderRadius.circular(18),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius:
+            BorderRadius.circular(18),
+
         onTap: () {
-          controller.openPantun(pantun);
+          controller.openPantun(
+            pantun: pantun,
+            index: index,
+          );
         },
+
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding:
+              const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: colors.outlineVariant),
+            borderRadius:
+                BorderRadius.circular(18),
+            border: Border.all(
+              color:
+                  colors.outlineVariant,
+            ),
           ),
           child: Row(
             children: [
               // =================================
-              // NUMBER
+              // NUMBER / STATUS
               // =================================
+
               Container(
                 width: 48,
                 height: 48,
-                alignment: Alignment.center,
+                alignment:
+                    Alignment.center,
                 decoration: BoxDecoration(
-                  color: colors.primaryContainer,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Text(
-                  '${index + 1}',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w900,
-                    color: colors.onPrimaryContainer,
+                  color: completed
+                      ? colors.primaryContainer
+                      : unlocked
+                      ? colors.primaryContainer
+                      : colors
+                          .surfaceContainerHighest,
+                  borderRadius:
+                      BorderRadius.circular(
+                    15,
                   ),
                 ),
+                child: completed
+                    ? Icon(
+                        Icons
+                            .check_rounded,
+                        color: colors
+                            .onPrimaryContainer,
+                      )
+                    : !unlocked
+                    ? Icon(
+                        Icons
+                            .lock_outline_rounded,
+                        size: 21,
+                        color: colors
+                            .onSurfaceVariant,
+                      )
+                    : Text(
+                        '${index + 1}',
+                        style: theme
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(
+                          fontWeight:
+                              FontWeight
+                                  .w900,
+                          color: colors
+                              .onPrimaryContainer,
+                        ),
+                      ),
               ),
 
               const SizedBox(width: 14),
 
               // =================================
-              // TEXT
+              // CONTENT
               // =================================
+
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                      CrossAxisAlignment
+                          .start,
                   children: [
                     Text(
                       pantun.judul,
                       maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
+                      overflow:
+                          TextOverflow
+                              .ellipsis,
+                      style: theme
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(
+                        fontWeight:
+                            FontWeight.w800,
+                        color: !unlocked
+                            ? colors
+                                .onSurfaceVariant
+                            : colors
+                                .onSurface,
                       ),
                     ),
 
-                    const SizedBox(height: 7),
-
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.school_outlined,
-                          size: 15,
-                          color: colors.onSurfaceVariant,
-                        ),
-
-                        const SizedBox(width: 5),
-
-                        Flexible(
-                          child: Text(
-                            pantun.level.isEmpty
-                                ? 'Pantun Serawai'
-                                : pantun.level,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(width: 9),
-
-                        Text(
-                          '•',
-                          style: TextStyle(color: colors.onSurfaceVariant),
-                        ),
-
-                        const SizedBox(width: 9),
-
-                        Icon(
-                          Icons.music_note_rounded,
-                          size: 15,
-                          color: colors.onSurfaceVariant,
-                        ),
-
-                        const SizedBox(width: 4),
-
-                        Text(
-                          pantun.polaRima.isEmpty ? '-' : pantun.polaRima,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
+                    const SizedBox(
+                      height: 6,
                     ),
+
+                    if (completed)
+                      Text(
+                        'Udim',
+                        style: theme
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(
+                          color:
+                              colors.primary,
+                          fontWeight:
+                              FontWeight.w700,
+                        ),
+                      )
+                    else if (!unlocked)
+                      Text(
+                        'Udimkah pantun '
+                        'sebelumnyau',
+                        style: theme
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(
+                          color: colors
+                              .onSurfaceVariant,
+                        ),
+                      )
+                    else
+                      Text(
+                        'Siap dikerjau',
+                        style: theme
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(
+                          color: colors
+                              .onSurfaceVariant,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -271,13 +388,32 @@ class PantunView extends GetView<PantunController> {
               const SizedBox(width: 10),
 
               // =================================
-              // OPEN
+              // TRAILING
               // =================================
-              Icon(
-                Icons.chevron_right_rounded,
-                size: 24,
-                color: colors.onSurfaceVariant,
-              ),
+
+              if (completed)
+                Icon(
+                  Icons
+                      .check_circle_rounded,
+                  color: colors.primary,
+                  size: 22,
+                )
+              else if (!unlocked)
+                Icon(
+                  Icons
+                      .lock_outline_rounded,
+                  color: colors
+                      .onSurfaceVariant,
+                  size: 21,
+                )
+              else
+                Icon(
+                  Icons
+                      .chevron_right_rounded,
+                  size: 24,
+                  color: colors
+                      .onSurfaceVariant,
+                ),
             ],
           ),
         ),
@@ -289,13 +425,19 @@ class PantunView extends GetView<PantunController> {
   // LOADING
   // =====================================
 
-  Widget _buildLoading(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+  Widget _buildLoading(
+    BuildContext context,
+  ) {
+    final theme =
+        Theme.of(context);
+
+    final colors =
+        theme.colorScheme;
 
     return Center(
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize:
+            MainAxisSize.min,
         children: [
           const CircularProgressIndicator(),
 
@@ -303,8 +445,11 @@ class PantunView extends GetView<PantunController> {
 
           Text(
             'Ngambik pantun...',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.onSurfaceVariant,
+            style: theme
+                .textTheme.bodyMedium
+                ?.copyWith(
+              color:
+                  colors.onSurfaceVariant,
             ),
           ),
         ],
@@ -316,41 +461,59 @@ class PantunView extends GetView<PantunController> {
   // EMPTY
   // =====================================
 
-  Widget _buildEmpty(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+  Widget _buildEmpty(
+    BuildContext context,
+  ) {
+    final theme =
+        Theme.of(context);
+
+    final colors =
+        theme.colorScheme;
 
     return RefreshIndicator(
-      onRefresh: controller.refreshPantun,
+      onRefresh:
+          controller.refreshPantun,
       child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(28),
+        physics:
+            const AlwaysScrollableScrollPhysics(),
+        padding:
+            const EdgeInsets.all(28),
         children: [
           const SizedBox(height: 150),
 
           Icon(
             Icons.auto_stories_outlined,
             size: 54,
-            color: colors.onSurfaceVariant,
+            color:
+                colors.onSurfaceVariant,
           ),
 
           const SizedBox(height: 16),
 
           Text(
             'Lum adau pantun',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+            textAlign:
+                TextAlign.center,
+            style: theme
+                .textTheme.titleMedium
+                ?.copyWith(
+              fontWeight:
+                  FontWeight.w800,
             ),
           ),
 
           const SizedBox(height: 6),
 
           Text(
-            'Data pantun batan tingkat ni lum tersedia.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.onSurfaceVariant,
+            'Data pantun batan tingkat '
+            'ni lum tersedia.',
+            textAlign:
+                TextAlign.center,
+            style: theme
+                .textTheme.bodyMedium
+                ?.copyWith(
+              color:
+                  colors.onSurfaceVariant,
               height: 1.4,
             ),
           ),
@@ -363,27 +526,41 @@ class PantunView extends GetView<PantunController> {
   // ERROR
   // =====================================
 
-  Widget _buildError(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+  Widget _buildError(
+    BuildContext context,
+  ) {
+    final theme =
+        Theme.of(context);
+
+    final colors =
+        theme.colorScheme;
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(28),
+        padding:
+            const EdgeInsets.all(28),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize:
+              MainAxisSize.min,
           children: [
             Container(
               width: 58,
               height: 58,
-              decoration: BoxDecoration(
-                color: colors.errorContainer,
-                borderRadius: BorderRadius.circular(18),
+              decoration:
+                  BoxDecoration(
+                color:
+                    colors.errorContainer,
+                borderRadius:
+                    BorderRadius.circular(
+                  18,
+                ),
               ),
               child: Icon(
-                Icons.error_outline_rounded,
+                Icons
+                    .error_outline_rounded,
                 size: 28,
-                color: colors.onErrorContainer,
+                color: colors
+                    .onErrorContainer,
               ),
             ),
 
@@ -391,28 +568,42 @@ class PantunView extends GetView<PantunController> {
 
             Text(
               'Pantun lum pacak dibukau',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
+              textAlign:
+                  TextAlign.center,
+              style: theme
+                  .textTheme.titleLarge
+                  ?.copyWith(
+                fontWeight:
+                    FontWeight.w800,
               ),
             ),
 
             const SizedBox(height: 8),
 
             Text(
-              controller.errorMessage.value,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
+              controller
+                  .errorMessage.value,
+              textAlign:
+                  TextAlign.center,
+              style: theme
+                  .textTheme.bodyMedium
+                  ?.copyWith(
+                color: colors
+                    .onSurfaceVariant,
               ),
             ),
 
             const SizedBox(height: 22),
 
             FilledButton.icon(
-              onPressed: controller.loadPantun,
-              icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Cubau Lagi'),
+              onPressed:
+                  controller.loadData,
+              icon: const Icon(
+                Icons.refresh_rounded,
+              ),
+              label: const Text(
+                'Cubau Lagi',
+              ),
             ),
           ],
         ),
@@ -424,22 +615,37 @@ class PantunView extends GetView<PantunController> {
   // FOOTER
   // =====================================
 
-  Widget _buildFooter(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+  Widget _buildFooter(
+    BuildContext context,
+  ) {
+    final theme =
+        Theme.of(context);
+
+    final colors =
+        theme.colorScheme;
 
     return Column(
       children: [
-        Icon(Icons.auto_stories_outlined, size: 20, color: colors.primary),
+        Icon(
+          Icons.auto_stories_outlined,
+          size: 20,
+          color: colors.primary,
+        ),
 
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: colors.onSurfaceVariant,
-            fontWeight: FontWeight.w500,
+          'Pantun Serawai • '
+          'Bengkulu Selatan',
+          textAlign:
+              TextAlign.center,
+          style: theme
+              .textTheme.bodySmall
+              ?.copyWith(
+            color:
+                colors.onSurfaceVariant,
+            fontWeight:
+                FontWeight.w500,
           ),
         ),
       ],
