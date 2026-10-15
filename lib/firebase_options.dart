@@ -41,48 +41,46 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDqAWyzGcCrvUkhsVO0KMrnUxIcxWRlYgQ',
-    appId: '1:1039119672171:web:08a32640c431c14623222e',
-    messagingSenderId: '1039119672171',
-    projectId: 'daftartugas-e46e9',
-    authDomain: 'daftartugas-e46e9.firebaseapp.com',
-    storageBucket: 'daftartugas-e46e9.firebasestorage.app',
-    measurementId: 'G-SNZYHX003R',
+    apiKey: 'AIzaSyDxsqX2dOVvQNbwGcgmUOuwasoNJKh4AAs',
+    appId: '1:56025054352:web:145791953e5ac2b7306c15',
+    messagingSenderId: '56025054352',
+    projectId: 'serawailearningapp',
+    authDomain: 'serawailearningapp.firebaseapp.com',
+    storageBucket: 'serawailearningapp.firebasestorage.app',
+    measurementId: 'G-LMXRG2788H',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA22aaEQsxCixemEmTLtGaBFOYkTRNA8qU',
-    appId: '1:1039119672171:android:154b76f4a9158b8b23222e',
-    messagingSenderId: '1039119672171',
-    projectId: 'daftartugas-e46e9',
-    storageBucket: 'daftartugas-e46e9.firebasestorage.app',
+    apiKey: 'AIzaSyDikHx7FgE0t6DUQdXRjanDk0BIC-dzZP0',
+    appId: '1:56025054352:android:c15cf5dc4173dd54306c15',
+    messagingSenderId: '56025054352',
+    projectId: 'serawailearningapp',
+    storageBucket: 'serawailearningapp.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBtU91j5LN5qZ6cDbELJVNnF9rP-oG6Sz8',
-    appId: '1:1039119672171:ios:35f6a4a47aa2fe8923222e',
-    messagingSenderId: '1039119672171',
-    projectId: 'daftartugas-e46e9',
-    storageBucket: 'daftartugas-e46e9.firebasestorage.app',
+    apiKey: 'AIzaSyCzrJr9uRFTv1CvuuHat5HhrLrt9OakXXo',
+    appId: '1:56025054352:ios:f52d69344f339b79306c15',
+    messagingSenderId: '56025054352',
+    projectId: 'serawailearningapp',
+    storageBucket: 'serawailearningapp.firebasestorage.app',
     iosBundleId: 'com.example.serawaiLearningApp',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBtU91j5LN5qZ6cDbELJVNnF9rP-oG6Sz8',
-    appId: '1:1039119672171:ios:35f6a4a47aa2fe8923222e',
-    messagingSenderId: '1039119672171',
-    projectId: 'daftartugas-e46e9',
-    storageBucket: 'daftartugas-e46e9.firebasestorage.app',
+    apiKey: 'AIzaSyCzrJr9uRFTv1CvuuHat5HhrLrt9OakXXo',
+    appId: '1:56025054352:ios:f52d69344f339b79306c15',
+    messagingSenderId: '56025054352',
+    projectId: 'serawailearningapp',
+    storageBucket: 'serawailearningapp.firebasestorage.app',
     iosBundleId: 'com.example.serawaiLearningApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyD29gtADMag1RGglUcoMwl8Uxqx11FA20I',
-    appId: '1:1039119672171:web:cbe4caa25a73b3bc23222e',
-    messagingSenderId: '1039119672171',
-    projectId: 'daftartugas-e46e9',
-    authDomain: 'daftartugas-e46e9.firebaseapp.com',
-    storageBucket: 'daftartugas-e46e9.firebasestorage.app',
-    measurementId: 'G-9YGZ0JP8H4',
+    apiKey: 'AIzaSyDxsqX2dOVvQNbwGcgmUOuwasoNJKh4AAs',
+    appId: '1:56025054352:web:993e7855b8f52c6b306c15',
+    messagingSenderId: '56025054352',
+    projectId: 'serawailearningapp',
+    authDomain: 'serawailearningapp.firebaseapp.com',
+    storageBucket: 'serawailearningapp.firebasestorage.app',
+    measurementId: 'G-P2CBVZE5W7',
   );
 }

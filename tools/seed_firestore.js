@@ -15,7 +15,9 @@ const {
 // KONFIGURASI FIREBASE
 // ==========================================
 
-const PROJECT_ID = 'daftartugas-e46e9';
+const PROJECT_ID =
+  process.env.FIREBASE_PROJECT_ID ||
+  'serawailearningapp';
 
 initializeApp({
   credential: applicationDefault(),
