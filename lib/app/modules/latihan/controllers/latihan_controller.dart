@@ -91,6 +91,12 @@ class LatihanController extends GetxController {
 
   final xpError = ''.obs;
 
+  // Tujuan tombol Lanjutkan pada dialog hasil latihan.
+  PantunModel? nextPantun;
+  CategoryModel? nextPantunCategory;
+  bool canContinueToNextPantun = false;
+  String? continueDisabledReason;
+
   late String attemptId;
 
   // =====================================
@@ -738,7 +744,13 @@ class LatihanController extends GetxController {
       }
 
       // =================================
-      // 5. TAMPILKAN HASIL
+      // 5. SIAPKAN PANTUN BERIKUTNYA
+      // =================================
+
+      await _prepareNextPantun();
+
+      // =================================
+      // 6. TAMPILKAN HASIL
       // =================================
 
       showResult();
@@ -754,6 +766,7 @@ class LatihanController extends GetxController {
         snackPosition: SnackPosition.BOTTOM,
       );
 
+      await _prepareNextPantun();
       showResult();
     } finally {
       isSavingResult.value = false;
@@ -834,6 +847,165 @@ class LatihanController extends GetxController {
         '$e',
       );
     }
+  }
+
+  // =====================================
+  // SIAPKAN PANTUN BERIKUTNYA
+  // =====================================
+
+  Future<void> _prepareNextPantun() async {
+    nextPantun = null;
+    nextPantunCategory = null;
+    canContinueToNextPantun = false;
+    continueDisabledReason = null;
+
+    try {
+      // Pastikan pantun ini memang sudah tercatat selesai.
+      // Nilai minimal kelulusan tetap mengikuti ProgressService.
+      final progress = await _progressService.getCategoryProgress(
+        category.id,
+      );
+
+      final currentPantunCompleted =
+          progress?.completedPantunIds.contains(pantun.id) ?? false;
+
+      // Cari pantun berikutnya pada level yang sama terlebih dahulu.
+      final currentCategoryPantuns =
+          await _pantunService.getPantunByCategory(category.id);
+
+      currentCategoryPantuns.sort(
+        (a, b) => a.orderInCategory.compareTo(b.orderInCategory),
+      );
+
+      final currentIndex = currentCategoryPantuns.indexWhere(
+        (item) => item.id == pantun.id,
+      );
+
+      if (currentIndex < 0) {
+        debugPrint(
+          'Pantun saat ini tidak ditemukan pada kategori ${category.id}.',
+        );
+        return;
+      }
+
+      if (currentIndex + 1 < currentCategoryPantuns.length) {
+        nextPantun = currentCategoryPantuns[currentIndex + 1];
+        nextPantunCategory = category;
+        canContinueToNextPantun = currentPantunCompleted;
+
+        if (!canContinueToNextPantun) {
+          continueDisabledReason =
+              'Nilai minimal @score diperlukan untuk membuka pantun berikutnya.';
+        }
+
+        return;
+      }
+
+      // Jika ini pantun terakhir pada level sekarang, cari level berikutnya.
+      if (!Get.isRegistered<KategoriController>()) {
+        return;
+      }
+
+      final kategoriController = Get.find<KategoriController>();
+      final highestUnlockedLevel =
+          await _progressService.getHighestUnlockedCategory();
+      final nextCategories = kategoriController.categories
+          .where((item) => item.order > category.order)
+          .toList()
+        ..sort((a, b) => a.order.compareTo(b.order));
+
+      for (final candidateCategory in nextCategories) {
+        final candidatePantun = await _pantunService.getPantunByCategory(
+          candidateCategory.id,
+        );
+
+        if (candidatePantun.isEmpty) {
+          continue;
+        }
+
+        candidatePantun.sort(
+          (a, b) => a.orderInCategory.compareTo(b.orderInCategory),
+        );
+
+        nextPantun = candidatePantun.first;
+        nextPantunCategory = candidateCategory;
+
+        final nextLevelUnlocked =
+            candidateCategory.order <= highestUnlockedLevel;
+
+        canContinueToNextPantun =
+            currentPantunCompleted && nextLevelUnlocked;
+
+        if (!currentPantunCompleted) {
+          continueDisabledReason =
+              'Nilai minimal @score diperlukan untuk membuka pantun berikutnya.';
+        } else if (!nextLevelUnlocked) {
+          continueDisabledReason =
+              'Selesaikan seluruh pantun pada tingkat ini untuk membuka tingkat berikutnya.';
+        }
+
+        return;
+      }
+
+      // Tidak ada pantun lagi: pengguna sudah berada di akhir materi.
+      debugPrint('Tidak ada pantun berikutnya.');
+    } catch (error) {
+      // Gagal mencari tujuan berikutnya tidak boleh menggagalkan hasil latihan.
+      debugPrint('ERROR MENYIAPKAN PANTUN BERIKUTNYA: $error');
+    }
+  }
+
+  // =====================================
+  // LANJUT KE PANTUN BERIKUTNYA
+  // =====================================
+
+  void continueToNextPantun() {
+    final targetPantun = nextPantun;
+    final targetCategory = nextPantunCategory;
+
+    if (!canContinueToNextPantun ||
+        targetPantun == null ||
+        targetCategory == null) {
+      return;
+    }
+
+    // Tutup dialog hasil terlebih dahulu.
+    Get.back();
+
+    // Jika masih dalam level yang sama, pertahankan daftar pantun level itu.
+    // Jika pindah level, kembali ke daftar level agar tidak menyisakan daftar
+    // pantun dari level sebelumnya di navigation stack.
+    final detailArguments = {
+      'pantun': targetPantun,
+      'category': targetCategory,
+    };
+
+    if (targetCategory.id == category.id) {
+      // Level sama: pertahankan halaman daftar pantun yang sedang dibuka.
+      Get.until((route) => route.settings.name == Routes.pantun);
+
+      Get.toNamed(
+        Routes.pantunDetail,
+        arguments: detailArguments,
+      );
+      return;
+    }
+
+    // Pindah level: buang daftar pantun level lama, lalu buka daftar level baru.
+    // PantunDetail didorong setelah frame berikutnya agar PantunController untuk
+    // level baru sudah dibuat dan tetap berada di navigation stack.
+    Get.until((route) => route.settings.name == Routes.kategori);
+    Get.toNamed(
+      Routes.pantun,
+      arguments: targetCategory,
+    );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Get.toNamed(
+        Routes.pantunDetail,
+        arguments: detailArguments,
+      );
+    });
   }
 
   // =====================================
@@ -1039,6 +1211,29 @@ class LatihanController extends GetxController {
               ],
 
               // ===========================
+              // ALASAN TOMBOL LANJUTKAN NONAKTIF
+              // ===========================
+              if (nextPantun != null &&
+                  !canContinueToNextPantun &&
+                  continueDisabledReason != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  continueDisabledReason ==
+                          'Nilai minimal @score diperlukan untuk membuka pantun berikutnya.'
+                      ? continueDisabledReason!.trParams({
+                          'score': ProgressService.passingScore
+                              .toStringAsFixed(0),
+                        })
+                      : continueDisabledReason!.tr,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Get.theme.colorScheme.onSurfaceVariant,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+
+              // ===========================
               // STATUS SAVE
               // ===========================
               if (resultSaved.value) ...[
@@ -1098,6 +1293,18 @@ class LatihanController extends GetxController {
           ),
 
           // =============================
+          // LANJUTKAN KE PANTUN BERIKUTNYA
+          // =============================
+          if (nextPantun != null)
+            TextButton.icon(
+              onPressed: canContinueToNextPantun
+                  ? continueToNextPantun
+                  : null,
+              icon: const Icon(Icons.arrow_forward_rounded),
+              label: Text('Lanjutkan'.tr),
+            ),
+
+          // =============================
           // KEMBALI KE LEVEL
           // =============================
           ElevatedButton(onPressed: backToCategory, child: Text('Level'.tr)),
@@ -1153,6 +1360,12 @@ class LatihanController extends GetxController {
     xpSaved.value = false;
     xpAward.value = null;
     xpError.value = '';
+
+    nextPantun = null;
+    nextPantunCategory = null;
+    canContinueToNextPantun = false;
+    continueDisabledReason = null;
+
     attemptId = _createAttemptId();
 
     selectedAnswer.value = '';
