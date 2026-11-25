@@ -25,11 +25,11 @@ class AuthController extends GetxController {
 
   String? validateNama(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Nama wajib diisi';
+      return 'Nama wajib diisi'.tr;
     }
 
     if (value.trim().length < 3) {
-      return 'Nama minimal 3 karakter';
+      return 'Nama minimal 3 karakter'.tr;
     }
 
     return null;
@@ -37,11 +37,11 @@ class AuthController extends GetxController {
 
   String? validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Email wajib diisi';
+      return 'Email wajib diisi'.tr;
     }
 
     if (!GetUtils.isEmail(value.trim())) {
-      return 'Format email tidak valid';
+      return 'Format email tidak valid'.tr;
     }
 
     return null;
@@ -49,11 +49,11 @@ class AuthController extends GetxController {
 
   String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Password wajib diisi';
+      return 'Password wajib diisi'.tr;
     }
 
     if (value.length < 6) {
-      return 'Password minimal 6 karakter';
+      return 'Password minimal 6 karakter'.tr;
     }
 
     return null;
@@ -61,11 +61,11 @@ class AuthController extends GetxController {
 
   String? validateConfirmPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Konfirmasi password wajib diisi';
+      return 'Konfirmasi password wajib diisi'.tr;
     }
 
     if (value != registerPasswordController.text) {
-      return 'Password tidak sama';
+      return 'Password tidak sama'.tr;
     }
 
     return null;
@@ -88,20 +88,20 @@ class AuthController extends GetxController {
       Get.offAllNamed(Routes.home);
 
       Get.snackbar(
-        'Berhasil',
-        'Akun berhasil dibuat',
+        'Berhasil'.tr,
+        'Akun berhasil dibuat'.tr,
         snackPosition: SnackPosition.BOTTOM,
       );
     } on FirebaseAuthException catch (e) {
       Get.snackbar(
-        'Registrasi gagal',
+        'Registrasi gagal'.tr,
         _firebaseError(e.code),
         snackPosition: SnackPosition.BOTTOM,
       );
     } catch (e) {
       Get.snackbar(
-        'Terjadi kesalahan',
-        e.toString(),
+        'Terjadi kesalahan'.tr,
+        'Terjadi kesalahan. Silakan coba lagi.'.tr,
         snackPosition: SnackPosition.BOTTOM,
       );
     } finally {
@@ -125,20 +125,20 @@ class AuthController extends GetxController {
       Get.offAllNamed(Routes.home);
 
       Get.snackbar(
-        'Berhasil',
-        'Login berhasil',
+        'Berhasil'.tr,
+        'Login berhasil'.tr,
         snackPosition: SnackPosition.BOTTOM,
       );
     } on FirebaseAuthException catch (e) {
       Get.snackbar(
-        'Login gagal',
+        'Login gagal'.tr,
         _firebaseError(e.code),
         snackPosition: SnackPosition.BOTTOM,
       );
     } catch (e) {
       Get.snackbar(
-        'Terjadi kesalahan',
-        e.toString(),
+        'Terjadi kesalahan'.tr,
+        'Terjadi kesalahan. Silakan coba lagi.'.tr,
         snackPosition: SnackPosition.BOTTOM,
       );
     } finally {
@@ -149,25 +149,25 @@ class AuthController extends GetxController {
   String _firebaseError(String code) {
     switch (code) {
       case 'email-already-in-use':
-        return 'Email sudah digunakan.';
+        return 'Email sudah digunakan.'.tr;
       case 'invalid-email':
-        return 'Format email tidak valid.';
+        return 'Format email tidak valid.'.tr;
       case 'weak-password':
-        return 'Password terlalu lemah.';
+        return 'Password terlalu lemah.'.tr;
       case 'user-not-found':
-        return 'Akun tidak ditemukan.';
+        return 'Akun tidak ditemukan.'.tr;
       case 'wrong-password':
-        return 'Password salah.';
+        return 'Password salah.'.tr;
       case 'invalid-credential':
-        return 'Email atau password salah.';
+        return 'Email atau password salah.'.tr;
       case 'user-disabled':
-        return 'Akun ini telah dinonaktifkan.';
+        return 'Akun ini telah dinonaktifkan.'.tr;
       case 'too-many-requests':
-        return 'Terlalu banyak percobaan. Coba kembali nanti.';
+        return 'Terlalu banyak percobaan. Coba kembali nanti.'.tr;
       case 'network-request-failed':
-        return 'Periksa koneksi internet Anda.';
+        return 'Periksa koneksi internet Anda.'.tr;
       default:
-        return 'Terjadi kesalahan autentikasi.';
+        return 'Terjadi kesalahan autentikasi.'.tr;
     }
   }
 

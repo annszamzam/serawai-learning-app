@@ -21,8 +21,8 @@ class HomeController extends GetxController {
       Get.offAllNamed(Routes.login);
     } catch (e) {
       Get.snackbar(
-        'Gagal',
-        'Tidak dapat logout',
+        'Gagal'.tr,
+        'Tidak dapat logout'.tr,
         snackPosition: SnackPosition.BOTTOM,
       );
     }

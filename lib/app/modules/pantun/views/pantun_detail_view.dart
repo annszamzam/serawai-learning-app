@@ -38,8 +38,8 @@ class PantunDetailView extends StatelessWidget {
         elevation: 0,
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Pantun',
+        title: Text(
+          'Pantun'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -96,8 +96,8 @@ class PantunDetailView extends StatelessWidget {
                         );
                       },
                       icon: const Icon(Icons.play_arrow_rounded, size: 25),
-                      label: const Text(
-                        'Mulai Latihan',
+                      label: Text(
+                        'Mulai Latihan'.tr,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -183,10 +183,10 @@ class PantunDetailView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  'Pantun '
-                  '${pantun.orderInCategory}'
-                  '/'
-                  '${category.totalPantun}',
+                  'Pantun @current/@total'.trParams({
+                    'current': '${pantun.orderInCategory}',
+                    'total': '${category.totalPantun}',
+                  }),
                   style: theme.textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     color: colors.primary,
@@ -228,13 +228,13 @@ class PantunDetailView extends StatelessWidget {
               _buildMetaItem(
                 context: context,
                 icon: Icons.auto_stories_outlined,
-                text: category.pantunTypeLabel,
+                text: category.pantunTypeLabel.tr,
               ),
 
               _buildMetaItem(
                 context: context,
                 icon: Icons.school_outlined,
-                text: category.levelLabel,
+                text: category.levelLabel.tr,
               ),
             ],
           ),
@@ -327,7 +327,7 @@ class PantunDetailView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban',
+                  isTextInput ? 'Tulis Jawaban'.tr : 'Pilih Jawaban'.tr,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -337,12 +337,8 @@ class PantunDetailView extends StatelessWidget {
 
                 Text(
                   isTextInput
-                      ? 'Tulis kata Serawai '
-                            'yang paling pas '
-                            'batan melengkapi pantun.'
-                      : 'Pilih kata yang paling '
-                            'pas batan melengkapi '
-                            'pantun.',
+                      ? ('Tulis kata Serawai ' 'yang paling pas ' 'batan melengkapi pantun.').tr
+                      : ('Pilih kata yang paling ' 'pas batan melengkapi ' 'pantun.').tr,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     height: 1.5,
                     color: colors.onSurfaceVariant,
@@ -378,9 +374,7 @@ class PantunDetailView extends StatelessWidget {
 
         Expanded(
           child: Text(
-            'Pantun lengkap, arti Baso '
-            'Indonesia, rima, ngan kosakatau '
-            'pacak diliat udim latihan.',
+            ('Pantun lengkap, arti Baso ' 'Indonesia, rima, ngan kosakatau ' 'pacak diliat udim latihan.').tr,
             style: theme.textTheme.bodySmall?.copyWith(
               height: 1.5,
               color: colors.onSurfaceVariant,
@@ -407,7 +401,7 @@ class PantunDetailView extends StatelessWidget {
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
+          'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
@@ -433,8 +427,8 @@ class PantunDetailView extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Pantun',
+        title: Text(
+          'Pantun'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -462,7 +456,7 @@ class PantunDetailView extends StatelessWidget {
               const SizedBox(height: 18),
 
               Text(
-                'Pantun lum pacak dibukau',
+                'Pantun lum pacak dibukau'.tr,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -472,8 +466,7 @@ class PantunDetailView extends StatelessWidget {
               const SizedBox(height: 7),
 
               Text(
-                'Data pantun atau tingkat '
-                'belajagh lum lengkap.',
+                ('Data pantun atau tingkat ' 'belajagh lum lengkap.').tr,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
@@ -487,7 +480,7 @@ class PantunDetailView extends StatelessWidget {
                   Get.back();
                 },
                 icon: const Icon(Icons.arrow_back_rounded),
-                label: const Text('Baliak'),
+                label: Text('Baliak'.tr),
               ),
             ],
           ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../widgets/language_switcher.dart';
+
 import '../controllers/splash_controller.dart';
 
 class SplashView extends GetView<SplashController> {
@@ -96,7 +98,7 @@ class SplashView extends GetView<SplashController> {
             const SizedBox(height: 7),
 
             Text(
-              'Belajagh Baso Serawai',
+              'Belajagh Baso Serawai'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
@@ -107,7 +109,7 @@ class SplashView extends GetView<SplashController> {
             const SizedBox(height: 5),
 
             Text(
-              'Bengkulu Selatan',
+              'Bengkulu Selatan'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -163,7 +165,7 @@ class SplashView extends GetView<SplashController> {
             // INTRO
             // =================================
             Text(
-              'Belajagh liwat pantun',
+              'Belajagh liwat pantun'.tr,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w900,
               ),
@@ -172,9 +174,7 @@ class SplashView extends GetView<SplashController> {
             const SizedBox(height: 8),
 
             Text(
-              'Kenali Baso Serawai Bengkulu Selatan '
-              'liwat pantun, latihan, ngan tingkat '
-              'belajagh yang disusun bertahap.',
+              ('Kenali Baso Serawai Bengkulu Selatan ' 'liwat pantun, latihan, ngan tingkat ' 'belajagh yang disusun bertahap.').tr,
               style: theme.textTheme.bodyLarge?.copyWith(
                 height: 1.55,
                 color: colors.onSurfaceVariant,
@@ -200,8 +200,8 @@ class SplashView extends GetView<SplashController> {
                     ? null
                     : controller.continueToTutorial,
                 icon: const Icon(Icons.arrow_forward_rounded),
-                label: const Text(
-                  'Terus',
+                label: Text(
+                  'Terus'.tr,
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
                 style: FilledButton.styleFrom(
@@ -230,8 +230,8 @@ class SplashView extends GetView<SplashController> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.login_rounded),
-                label: const Text(
-                  'Masuak Langsung',
+                label: Text(
+                  'Masuak Langsung'.tr,
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
                 style: OutlinedButton.styleFrom(
@@ -256,7 +256,7 @@ class SplashView extends GetView<SplashController> {
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    'Panduan ni cuma keluar sekali di awal.',
+                    'Panduan ni cuma keluar sekali di awal.'.tr,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colors.onSurfaceVariant,
@@ -310,7 +310,7 @@ class SplashView extends GetView<SplashController> {
               ),
               const SizedBox(height: 2),
               Text(
-                'Belajagh Baso Serawai',
+                'Belajagh Baso Serawai'.tr,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                   fontWeight: FontWeight.w500,
@@ -319,6 +319,9 @@ class SplashView extends GetView<SplashController> {
             ],
           ),
         ),
+
+        const SizedBox(width: 8),
+        const LanguageSwitcher(compact: true),
       ],
     );
   }
@@ -352,7 +355,7 @@ class SplashView extends GetView<SplashController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Belajagh Baso\nSerawai',
+                  'Belajagh Baso\nSerawai'.tr,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     height: 1.15,
@@ -363,10 +366,7 @@ class SplashView extends GetView<SplashController> {
                 const SizedBox(height: 10),
 
                 Text(
-                  'Melajaghi Baso Serawai '
-                  'Bengkulu Selatan liwat '
-                  'pantun carau mudah ngan '
-                  'bertahap.',
+                  ('Melajaghi Baso Serawai ' 'Bengkulu Selatan liwat ' 'pantun carau mudah ngan ' 'bertahap.').tr,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     height: 1.5,
                     color: colors.onPrimaryContainer.withValues(alpha: 0.85),
@@ -416,8 +416,8 @@ class SplashView extends GetView<SplashController> {
           _buildQuickFactRow(
             context: context,
             icon: Icons.stairs_outlined,
-            title: '30 Tingkat Belajagh',
-            subtitle: 'Pemula sampai Mahir',
+            title: '30 Tingkat Belajagh'.tr,
+            subtitle: 'Pemula sampai Mahir'.tr,
           ),
 
           Padding(
@@ -428,8 +428,8 @@ class SplashView extends GetView<SplashController> {
           _buildQuickFactRow(
             context: context,
             icon: Icons.auto_stories_outlined,
-            title: 'Pantun Serawai',
-            subtitle: 'Nasihat, Jenaka, Teka-Teki, Kiasan, ngan Agama',
+            title: 'Pantun Serawai'.tr,
+            subtitle: 'Nasihat, Jenaka, Teka-Teki, Kiasan, ngan Agama'.tr,
           ),
         ],
       ),
@@ -503,7 +503,7 @@ class SplashView extends GetView<SplashController> {
             children: [
               IconButton(
                 onPressed: controller.backToWelcome,
-                tooltip: 'Baliak',
+                tooltip: 'Baliak'.tr,
                 icon: const Icon(Icons.arrow_back_rounded),
               ),
 
@@ -511,12 +511,15 @@ class SplashView extends GetView<SplashController> {
 
               Expanded(
                 child: Text(
-                  'Carau Makai Aplikasi',
+                  'Carau Makai Aplikasi'.tr,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
+
+              const SizedBox(width: 8),
+              const LanguageSwitcher(compact: true),
             ],
           ),
         ),
@@ -551,7 +554,7 @@ class SplashView extends GetView<SplashController> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Carau Mudah',
+                                'Carau Mudah'.tr,
                                 style: theme.textTheme.headlineSmall?.copyWith(
                                   fontWeight: FontWeight.w900,
                                   color: colors.onPrimaryContainer,
@@ -561,8 +564,7 @@ class SplashView extends GetView<SplashController> {
                               const SizedBox(height: 7),
 
                               Text(
-                                'Ikuti langkah ni batan '
-                                'mulai belajagh Baso Serawai.',
+                                ('Ikuti langkah ni batan ' 'mulai belajagh Baso Serawai.').tr,
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   height: 1.5,
                                   color: colors.onPrimaryContainer.withValues(
@@ -594,11 +596,9 @@ class SplashView extends GetView<SplashController> {
                     context: context,
                     number: 1,
                     icon: Icons.login_rounded,
-                    title: 'Masuak / Daftar',
+                    title: 'Masuak / Daftar'.tr,
                     description:
-                        'Masuak pakai akun. '
-                        'Amun lum adau akun, '
-                        'daftar kudai.',
+                        ('Masuak pakai akun. ' 'Amun lum adau akun, ' 'daftar kudai.').tr,
                   ),
 
                   _buildStepConnector(context),
@@ -610,11 +610,9 @@ class SplashView extends GetView<SplashController> {
                     context: context,
                     number: 2,
                     icon: Icons.play_circle_outline_rounded,
-                    title: 'Mulai Belajagh',
+                    title: 'Mulai Belajagh'.tr,
                     description:
-                        'Pilih tingkat yang lah tebukau. '
-                        'Mulai jak tingkat pertamau lalu '
-                        'lanjut secara bertahap.',
+                        ('Pilih tingkat yang lah tebukau. ' 'Mulai jak tingkat pertamau lalu ' 'lanjut secara bertahap.').tr,
                   ),
 
                   _buildStepConnector(context),
@@ -626,11 +624,9 @@ class SplashView extends GetView<SplashController> {
                     context: context,
                     number: 3,
                     icon: Icons.edit_note_rounded,
-                    title: 'Lengkapi Pantun',
+                    title: 'Lengkapi Pantun'.tr,
                     description:
-                        'Lengkapi bagian pantun dengan '
-                        'memilih jawaban atau mengetik '
-                        'jawaban sesuai tingkat belajagh.',
+                        ('Lengkapi bagian pantun dengan ' 'memilih jawaban atau mengetik ' 'jawaban sesuai tingkat belajagh.').tr,
                   ),
 
                   _buildStepConnector(context),
@@ -642,11 +638,9 @@ class SplashView extends GetView<SplashController> {
                     context: context,
                     number: 4,
                     icon: Icons.history_rounded,
-                    title: 'Liat Riwayat ngan Progres',
+                    title: 'Liat Riwayat ngan Progres'.tr,
                     description:
-                        'Liat nilai, jawaban benar ngan '
-                        'salah, serta perkembangan '
-                        'belajagh yang udim dilakukan.',
+                        ('Liat nilai, jawaban benar ngan ' 'salah, serta perkembangan ' 'belajagh yang udim dilakukan.').tr,
                   ),
 
                   const SizedBox(height: 30),
@@ -674,8 +668,8 @@ class SplashView extends GetView<SplashController> {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Icon(Icons.check_circle_outline_rounded),
-                      label: const Text(
-                        'Lah Terti',
+                      label: Text(
+                        'Lah Terti'.tr,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -702,7 +696,7 @@ class SplashView extends GetView<SplashController> {
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
-                          'Udim ni, langsung ke halaman Login.',
+                          'Udim ni, langsung ke halaman Login.'.tr,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: colors.onSurfaceVariant,
@@ -853,7 +847,7 @@ class SplashView extends GetView<SplashController> {
 
               Expanded(
                 child: Text(
-                  'Ingat Ni',
+                  'Ingat Ni'.tr,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -866,26 +860,24 @@ class SplashView extends GetView<SplashController> {
 
           _buildReminder(
             context: context,
-            text: 'Setiap tingkat adau duau pantun.',
+            text: 'Setiap tingkat adau duau pantun.'.tr,
           ),
 
           _buildReminder(
             context: context,
             text:
-                'Udimkah keduau pantun batan '
-                'mbukau tingkat berikutau.',
+                ('Udimkah keduau pantun batan ' 'mbukau tingkat berikutau.').tr,
           ),
 
           _buildReminder(
             context: context,
-            text: 'Nilai paling kecik batan lulus ialah 70.',
+            text: 'Nilai paling kecik batan lulus ialah 70.'.tr,
           ),
 
           _buildReminder(
             context: context,
             text:
-                'Udim latihan, pantun lengkap ngan '
-                'terjemahan pacak dibacau.',
+                ('Udim latihan, pantun lengkap ngan ' 'terjemahan pacak dibacau.').tr,
             showBottomSpace: false,
           ),
         ],

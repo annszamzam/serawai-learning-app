@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../widgets/language_switcher.dart';
+
 import '../../../routes/app_routes.dart';
 import '../controllers/home_controller.dart';
 
@@ -111,7 +113,7 @@ class HomeView extends GetView<HomeController> {
               const SizedBox(height: 2),
 
               Text(
-                'Bengkulu Selatan',
+                'Bengkulu Selatan'.tr,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -120,12 +122,16 @@ class HomeView extends GetView<HomeController> {
           ),
         ),
 
+        const SizedBox(width: 8),
+        const LanguageSwitcher(compact: true),
+        const SizedBox(width: 8),
+
         // =================================
         // LOGOUT
         // =================================
         IconButton(
           onPressed: controller.logout,
-          tooltip: 'Keluar',
+          tooltip: 'Keluar'.tr,
           style: IconButton.styleFrom(
             backgroundColor: colors.surfaceContainerLow,
             foregroundColor: colors.onSurfaceVariant,
@@ -152,7 +158,7 @@ class HomeView extends GetView<HomeController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Hai, ${controller.nama}',
+          'Hai, @name'.trParams({'name': controller.nama}),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: theme.textTheme.headlineMedium?.copyWith(
@@ -164,7 +170,7 @@ class HomeView extends GetView<HomeController> {
         const SizedBox(height: 7),
 
         Text(
-          'Siap belajagh hari ni?',
+          'Siap belajagh hari ni?'.tr,
           style: theme.textTheme.bodyLarge?.copyWith(
             color: colors.onSurfaceVariant,
           ),
@@ -230,7 +236,7 @@ class HomeView extends GetView<HomeController> {
           // TITLE
           // =================================
           Text(
-            'Belajagh Pantun\nSerawai',
+            'Belajagh Pantun\nSerawai'.tr,
             style: theme.textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w900,
               height: 1.12,
@@ -244,9 +250,7 @@ class HomeView extends GetView<HomeController> {
           // DESCRIPTION
           // =================================
           Text(
-            'Melajaghi Baso Serawai '
-            'Bengkulu Selatan liwat pantun '
-            'carau mudah ngan bertahap.',
+            ('Melajaghi Baso Serawai ' 'Bengkulu Selatan liwat pantun ' 'carau mudah ngan bertahap.').tr,
             style: theme.textTheme.bodyMedium?.copyWith(
               height: 1.55,
               color: colors.onPrimaryContainer.withValues(alpha: 0.84),
@@ -265,8 +269,8 @@ class HomeView extends GetView<HomeController> {
                 Get.toNamed(Routes.kategori);
               },
               icon: const Icon(Icons.play_arrow_rounded, size: 25),
-              label: const Text(
-                'Mulai Belajagh',
+              label: Text(
+                'Mulai Belajagh'.tr,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               style: FilledButton.styleFrom(
@@ -335,7 +339,7 @@ class HomeView extends GetView<HomeController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Riwayat Belajagh',
+                      'Riwayat Belajagh'.tr,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -344,8 +348,7 @@ class HomeView extends GetView<HomeController> {
                     const SizedBox(height: 4),
 
                     Text(
-                      'Liat hasil ngan progres '
-                      'latihan yang udim dikerjau.',
+                      ('Liat hasil ngan progres ' 'latihan yang udim dikerjau.').tr,
                       style: theme.textTheme.bodySmall?.copyWith(
                         height: 1.4,
                         color: colors.onSurfaceVariant,
@@ -380,7 +383,7 @@ class HomeView extends GetView<HomeController> {
         const SizedBox(height: 8),
 
         Text(
-          'Baso daerah, warisan kitau.',
+          'Baso daerah, warisan kitau.'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(
             fontWeight: FontWeight.w600,
@@ -390,7 +393,7 @@ class HomeView extends GetView<HomeController> {
         const SizedBox(height: 4),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
+          'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,

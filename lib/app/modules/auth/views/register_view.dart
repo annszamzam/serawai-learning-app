@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../widgets/language_switcher.dart';
+
 import '../../../routes/app_routes.dart';
 import '../controllers/auth_controller.dart';
 
@@ -89,7 +91,7 @@ class RegisterView extends GetView<AuthController> {
           onPressed: () {
             Get.offNamed(Routes.login);
           },
-          tooltip: 'Baliak',
+          tooltip: 'Baliak'.tr,
           icon: const Icon(Icons.arrow_back_rounded),
         ),
 
@@ -126,7 +128,7 @@ class RegisterView extends GetView<AuthController> {
               const SizedBox(height: 1),
 
               Text(
-                'Belajagh Baso Serawai',
+                'Belajagh Baso Serawai'.tr,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                   fontWeight: FontWeight.w500,
@@ -135,6 +137,9 @@ class RegisterView extends GetView<AuthController> {
             ],
           ),
         ),
+
+        const SizedBox(width: 6),
+        const LanguageSwitcher(compact: true),
       ],
     );
   }
@@ -168,7 +173,7 @@ class RegisterView extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Mulai Belajagh\nBaso Serawai',
+                  'Mulai Belajagh\nBaso Serawai'.tr,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     height: 1.15,
@@ -179,9 +184,7 @@ class RegisterView extends GetView<AuthController> {
                 const SizedBox(height: 10),
 
                 Text(
-                  'Buat akun batan mulai '
-                  'melajaghi Pantun Serawai '
-                  'Bengkulu Selatan.',
+                  ('Buat akun batan mulai ' 'melajaghi Pantun Serawai ' 'Bengkulu Selatan.').tr,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     height: 1.5,
                     color: colors.onPrimaryContainer.withValues(alpha: 0.85),
@@ -262,7 +265,7 @@ class RegisterView extends GetView<AuthController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Daftar Akun',
+                      'Daftar Akun'.tr,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -271,7 +274,7 @@ class RegisterView extends GetView<AuthController> {
                     const SizedBox(height: 3),
 
                     Text(
-                      'Isi data di bawah ni.',
+                      'Isi data di bawah ni.'.tr,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -290,7 +293,7 @@ class RegisterView extends GetView<AuthController> {
           _buildFieldLabel(
             context: context,
             icon: Icons.person_outline_rounded,
-            label: 'Namau',
+            label: 'Namau'.tr,
           ),
 
           const SizedBox(height: 8),
@@ -303,7 +306,7 @@ class RegisterView extends GetView<AuthController> {
             autofillHints: const [AutofillHints.name],
             decoration: _inputDecoration(
               context: context,
-              hint: 'Masukkan namau',
+              hint: 'Masukkan namau'.tr,
               icon: Icons.person_outline_rounded,
             ),
           ),
@@ -316,7 +319,7 @@ class RegisterView extends GetView<AuthController> {
           _buildFieldLabel(
             context: context,
             icon: Icons.email_outlined,
-            label: 'Email',
+            label: 'Email'.tr,
           ),
 
           const SizedBox(height: 8),
@@ -343,7 +346,7 @@ class RegisterView extends GetView<AuthController> {
           _buildFieldLabel(
             context: context,
             icon: Icons.lock_outline_rounded,
-            label: 'Password',
+            label: 'Password'.tr,
           ),
 
           const SizedBox(height: 8),
@@ -358,7 +361,7 @@ class RegisterView extends GetView<AuthController> {
             autofillHints: const [AutofillHints.newPassword],
             decoration: _inputDecoration(
               context: context,
-              hint: 'Buat password',
+              hint: 'Buat password'.tr,
               icon: Icons.lock_outline_rounded,
             ),
           ),
@@ -371,7 +374,7 @@ class RegisterView extends GetView<AuthController> {
           _buildFieldLabel(
             context: context,
             icon: Icons.verified_user_outlined,
-            label: 'Ulangi Password',
+            label: 'Ulangi Password'.tr,
           ),
 
           const SizedBox(height: 8),
@@ -393,7 +396,7 @@ class RegisterView extends GetView<AuthController> {
             },
             decoration: _inputDecoration(
               context: context,
-              hint: 'Ketik ulang password',
+              hint: 'Ketik ulang password'.tr,
               icon: Icons.verified_user_outlined,
             ),
           ),
@@ -418,8 +421,7 @@ class RegisterView extends GetView<AuthController> {
 
                 Expanded(
                   child: Text(
-                    'Jaga password jangan '
-                    'dibagika ke jemau lain.',
+                    ('Jaga password jangan ' 'dibagika ke jemau lain.').tr,
                     style: theme.textTheme.bodySmall?.copyWith(
                       height: 1.4,
                       color: colors.onSurfaceVariant,
@@ -456,7 +458,7 @@ class RegisterView extends GetView<AuthController> {
                       )
                     : const Icon(Icons.person_add_alt_1_rounded),
                 label: Text(
-                  loading ? 'Nunggu sebentar...' : 'Daftar',
+                  loading ? 'Nunggu sebentar...'.tr : 'Daftar'.tr,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -586,7 +588,7 @@ class RegisterView extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Lah adau akun?',
+                  'Lah adau akun?'.tr,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -595,8 +597,7 @@ class RegisterView extends GetView<AuthController> {
                 const SizedBox(height: 4),
 
                 Text(
-                  'Masuak batan terus '
-                  'belajagh.',
+                  ('Masuak batan terus ' 'belajagh.').tr,
                   style: theme.textTheme.bodySmall?.copyWith(
                     height: 1.4,
                     color: colors.onSurfaceVariant,
@@ -613,7 +614,7 @@ class RegisterView extends GetView<AuthController> {
               Get.offNamed(Routes.login);
             },
             icon: const Icon(Icons.login_rounded, size: 18),
-            label: const Text('Masuak'),
+            label: Text('Masuak'.tr),
           ),
         ],
       ),
@@ -643,8 +644,7 @@ class RegisterView extends GetView<AuthController> {
 
             Flexible(
               child: Text(
-                'Belajagh Pantun Serawai '
-                'Bengkulu Selatan',
+                ('Belajagh Pantun Serawai ' 'Bengkulu Selatan').tr,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
@@ -658,7 +658,7 @@ class RegisterView extends GetView<AuthController> {
         const SizedBox(height: 7),
 
         Text(
-          'Baso daerah, warisan kitau.',
+          'Baso daerah, warisan kitau.'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,

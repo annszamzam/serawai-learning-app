@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../widgets/language_switcher.dart';
+
 import '../../../routes/app_routes.dart';
 import '../controllers/auth_controller.dart';
 
@@ -116,7 +118,7 @@ class LoginView extends GetView<AuthController> {
               const SizedBox(height: 2),
 
               Text(
-                'Belajagh Baso Serawai',
+                'Belajagh Baso Serawai'.tr,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                   fontWeight: FontWeight.w500,
@@ -125,6 +127,9 @@ class LoginView extends GetView<AuthController> {
             ],
           ),
         ),
+
+        const SizedBox(width: 8),
+        const LanguageSwitcher(compact: true),
       ],
     );
   }
@@ -158,7 +163,7 @@ class LoginView extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Belajagh Baso\nSerawai',
+                  'Belajagh Baso\nSerawai'.tr,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     height: 1.15,
@@ -169,10 +174,7 @@ class LoginView extends GetView<AuthController> {
                 const SizedBox(height: 10),
 
                 Text(
-                  'Melajaghi Baso Serawai '
-                  'Bengkulu Selatan liwat '
-                  'pantun carau mudah ngan '
-                  'bertahap.',
+                  ('Melajaghi Baso Serawai ' 'Bengkulu Selatan liwat ' 'pantun carau mudah ngan ' 'bertahap.').tr,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     height: 1.5,
                     color: colors.onPrimaryContainer.withValues(alpha: 0.85),
@@ -253,7 +255,7 @@ class LoginView extends GetView<AuthController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Masuak',
+                      'Masuak'.tr,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -262,8 +264,7 @@ class LoginView extends GetView<AuthController> {
                     const SizedBox(height: 3),
 
                     Text(
-                      'Masuak ke akun batan '
-                      'terus belajagh.',
+                      ('Masuak ke akun batan ' 'terus belajagh.').tr,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                         height: 1.4,
@@ -283,7 +284,7 @@ class LoginView extends GetView<AuthController> {
           _buildFieldLabel(
             context: context,
             icon: Icons.email_outlined,
-            label: 'Email',
+            label: 'Email'.tr,
           ),
 
           const SizedBox(height: 8),
@@ -313,7 +314,7 @@ class LoginView extends GetView<AuthController> {
           _buildFieldLabel(
             context: context,
             icon: Icons.lock_outline_rounded,
-            label: 'Password',
+            label: 'Password'.tr,
           ),
 
           const SizedBox(height: 8),
@@ -336,7 +337,7 @@ class LoginView extends GetView<AuthController> {
             },
             decoration: _inputDecoration(
               context: context,
-              hint: 'Masukkan password',
+              hint: 'Masukkan password'.tr,
               icon: Icons.lock_outline_rounded,
             ),
           ),
@@ -367,7 +368,7 @@ class LoginView extends GetView<AuthController> {
                       )
                     : const Icon(Icons.login_rounded),
                 label: Text(
-                  loading ? 'Nunggu sebentar...' : 'Masuak',
+                  loading ? 'Nunggu sebentar...'.tr : 'Masuak'.tr,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -497,7 +498,7 @@ class LoginView extends GetView<AuthController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Lum adau akun?',
+                  'Lum adau akun?'.tr,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -506,8 +507,7 @@ class LoginView extends GetView<AuthController> {
                 const SizedBox(height: 4),
 
                 Text(
-                  'Daftar kudai batan '
-                  'mulai belajagh.',
+                  ('Daftar kudai batan ' 'mulai belajagh.').tr,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                     height: 1.4,
@@ -523,7 +523,7 @@ class LoginView extends GetView<AuthController> {
             onPressed: () {
               Get.toNamed(Routes.register);
             },
-            child: const Text('Daftar'),
+            child: Text('Daftar'.tr),
           ),
         ],
       ),
@@ -553,8 +553,7 @@ class LoginView extends GetView<AuthController> {
 
             Flexible(
               child: Text(
-                'Belajagh Pantun Serawai '
-                'Bengkulu Selatan',
+                ('Belajagh Pantun Serawai ' 'Bengkulu Selatan').tr,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
@@ -568,7 +567,7 @@ class LoginView extends GetView<AuthController> {
         const SizedBox(height: 7),
 
         Text(
-          'Baso daerah, warisan kitau.',
+          'Baso daerah, warisan kitau.'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,

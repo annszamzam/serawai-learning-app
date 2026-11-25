@@ -6,6 +6,18 @@ import '../controllers/materi_controller.dart';
 class MateriView extends GetView<MateriController> {
   const MateriView({super.key});
 
+  bool get _isSerawaiLanguage => Get.locale?.languageCode == 'srw';
+
+  bool get _hasSerawaiTranslation =>
+      controller.pantun.terjemahanSerawai.isNotEmpty;
+
+  bool get _useSerawaiTranslation =>
+      _isSerawaiLanguage && _hasSerawaiTranslation;
+
+  List<String> get _activeTranslations => _useSerawaiTranslation
+      ? controller.pantun.terjemahanSerawai
+      : controller.pantun.terjemahan;
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -20,8 +32,8 @@ class MateriView extends GetView<MateriController> {
         elevation: 0,
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Pelajaghi Pantun',
+        title: Text(
+          'Pelajaghi Pantun'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -55,7 +67,7 @@ class MateriView extends GetView<MateriController> {
                 _buildSectionTitle(
                   context: context,
                   icon: Icons.auto_stories_outlined,
-                  title: 'Pantun Serawai',
+                  title: 'Pantun Serawai'.tr,
                 ),
 
                 const SizedBox(height: 12),
@@ -70,10 +82,23 @@ class MateriView extends GetView<MateriController> {
                 _buildSectionTitle(
                   context: context,
                   icon: Icons.translate_rounded,
-                  title: 'Arti Baso Indonesia',
+                  title: _useSerawaiTranslation
+                      ? 'Arti Baso Serawai'.tr
+                      : 'Arti Baso Indonesia'.tr,
                 ),
 
                 const SizedBox(height: 12),
+
+                if (_isSerawaiLanguage && !_hasSerawaiTranslation)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      'Terjemahan Serawai belum tersedia. Saat ini ditampilkan terjemahan Bahasa Indonesia.'.tr,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
 
                 _buildTranslationCard(context),
 
@@ -85,7 +110,7 @@ class MateriView extends GetView<MateriController> {
                 _buildSectionTitle(
                   context: context,
                   icon: Icons.menu_book_outlined,
-                  title: 'Kosakatau Serawai',
+                  title: 'Kosakatau Serawai'.tr,
                 ),
 
                 const SizedBox(height: 12),
@@ -104,8 +129,8 @@ class MateriView extends GetView<MateriController> {
                       Get.back();
                     },
                     icon: const Icon(Icons.check_circle_outline_rounded),
-                    label: const Text(
-                      'Udim Belajagh',
+                    label: Text(
+                      'Udim Belajagh'.tr,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -379,12 +404,12 @@ class MateriView extends GetView<MateriController> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: List.generate(controller.pantun.terjemahan.length, (index) {
-          final translation = controller.pantun.terjemahan[index];
+        children: List.generate(_activeTranslations.length, (index) {
+          final translation = _activeTranslations[index];
 
           return Padding(
             padding: EdgeInsets.only(
-              bottom: index == controller.pantun.terjemahan.length - 1 ? 0 : 12,
+              bottom: index == _activeTranslations.length - 1 ? 0 : 12,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,7 +469,7 @@ class MateriView extends GetView<MateriController> {
             const SizedBox(height: 13),
 
             Text(
-              'Ngambik kosakatau...',
+              'Ngambik kosakatau...'.tr,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
@@ -473,7 +498,7 @@ class MateriView extends GetView<MateriController> {
             const SizedBox(height: 10),
 
             Text(
-              'Lum adau kosakatau batan pantun ni.',
+              'Lum adau kosakatau batan pantun ni.'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -605,7 +630,7 @@ class MateriView extends GetView<MateriController> {
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
+          'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
@@ -646,7 +671,7 @@ class MateriView extends GetView<MateriController> {
             const SizedBox(height: 18),
 
             Text(
-              'Materi lum pacak dibukau',
+              'Materi lum pacak dibukau'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -656,7 +681,7 @@ class MateriView extends GetView<MateriController> {
             const SizedBox(height: 8),
 
             Text(
-              controller.errorMessage.value,
+              controller.errorMessage.value.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -668,7 +693,7 @@ class MateriView extends GetView<MateriController> {
             FilledButton.icon(
               onPressed: controller.loadVocabulary,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Cubau Lagi'),
+              label: Text('Cubau Lagi'.tr),
             ),
           ],
         ),

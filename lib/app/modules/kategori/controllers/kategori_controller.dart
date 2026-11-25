@@ -380,10 +380,12 @@ class KategoriController extends GetxController {
   Future<void> openCategory(CategoryModel category) async {
     if (!isUnlocked(category)) {
       Get.snackbar(
-        'Level ${category.order} terkunci',
-        'Selesaikan Level '
-            '${category.order - 1} '
-            'terlebih dahulu.',
+        'Level @number terkunci'.trParams({
+          'number': '${category.order}',
+        }),
+        'Selesaikan Level @number terlebih dahulu.'.trParams({
+          'number': '${category.order - 1}',
+        }),
         snackPosition: SnackPosition.BOTTOM,
       );
 

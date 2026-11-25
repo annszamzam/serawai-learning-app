@@ -102,12 +102,10 @@ class LatihanController extends GetxController {
 
   String get answerInstruction {
     if (isTextInput) {
-      return 'Ketik sendiri kata yang paling tepat '
-          'untuk melengkapi pantun.';
+      return ('Ketik sendiri kata yang paling tepat ' 'untuk melengkapi pantun.').tr;
     }
 
-    return 'Pilih kata yang paling tepat '
-        'untuk melengkapi pantun.';
+    return ('Pilih kata yang paling tepat ' 'untuk melengkapi pantun.').tr;
   }
 
   bool get hasAnswer => selectedAnswer.value.trim().isNotEmpty;
@@ -210,8 +208,7 @@ class LatihanController extends GetxController {
     }
 
     errorMessage.value =
-        'Data pantun atau kategori '
-        'tidak ditemukan.';
+        'Data pantun atau kategori ' 'tidak ditemukan.';
 
     debugPrint(
       'ERROR ARGUMENT LATIHAN: '
@@ -365,12 +362,10 @@ class LatihanController extends GetxController {
 
     if (answer.isEmpty) {
       Get.snackbar(
-        isTextInput ? 'Ketik jawaban' : 'Pilih jawaban',
+        isTextInput ? 'Ketik jawaban'.tr : 'Pilih jawaban'.tr,
         isTextInput
-            ? 'Silakan ketik jawaban '
-                  'terlebih dahulu.'
-            : 'Silakan pilih salah satu '
-                  'jawaban terlebih dahulu.',
+            ? ('Silakan ketik jawaban ' 'terlebih dahulu.').tr
+            : ('Silakan pilih salah satu ' 'jawaban terlebih dahulu.').tr,
         snackPosition: SnackPosition.BOTTOM,
       );
 
@@ -383,10 +378,8 @@ class LatihanController extends GetxController {
 
     if (isMultipleChoice && displayedOptions.isEmpty) {
       Get.snackbar(
-        'Pilihan jawaban belum tersedia',
-        'Soal ini belum mempunyai '
-            'pilihan jawaban. '
-            'Periksa dataset soal.',
+        'Pilihan jawaban belum tersedia'.tr,
+        ('Soal ini belum mempunyai ' 'pilihan jawaban. ' 'Periksa dataset soal.').tr,
         snackPosition: SnackPosition.BOTTOM,
       );
 
@@ -534,10 +527,8 @@ class LatihanController extends GetxController {
       );
 
       Get.snackbar(
-        'NLP tidak dapat diakses',
-        'Pastikan server NLP sedang '
-            'berjalan dan alamat API '
-            'sudah benar.',
+        'NLP tidak dapat diakses'.tr,
+        ('Pastikan server NLP sedang ' 'berjalan dan alamat API ' 'sudah benar.').tr,
         snackPosition: SnackPosition.BOTTOM,
       );
     } finally {
@@ -552,9 +543,8 @@ class LatihanController extends GetxController {
   Future<void> nextQuestion() async {
     if (!isAnswered.value) {
       Get.snackbar(
-        'Periksa jawaban',
-        'Periksa jawaban '
-            'terlebih dahulu.',
+        'Periksa jawaban'.tr,
+        ('Periksa jawaban ' 'terlebih dahulu.').tr,
         snackPosition: SnackPosition.BOTTOM,
       );
 
@@ -729,10 +719,8 @@ class LatihanController extends GetxController {
       );
 
       Get.snackbar(
-        'Penyimpanan bermasalah',
-        'Hasil latihan dapat dilihat, '
-            'tetapi sebagian data mungkin '
-            'belum tersimpan.',
+        'Penyimpanan bermasalah'.tr,
+        ('Hasil latihan dapat dilihat, ' 'tetapi sebagian data mungkin ' 'belum tersimpan.').tr,
         snackPosition: SnackPosition.BOTTOM,
       );
 
@@ -783,7 +771,7 @@ class LatihanController extends GetxController {
   void showResult() {
     Get.dialog(
       AlertDialog(
-        title: const Text('Latihan Selesai'),
+        title: Text('Latihan Selesai'.tr),
 
         content: SingleChildScrollView(
           child: Column(
@@ -807,9 +795,10 @@ class LatihanController extends GetxController {
               // INFORMASI LEVEL
               // ===========================
               Text(
-                'Level '
-                '${category.order} • '
-                '${category.levelLabel}',
+                'Level @number • @level'.trParams({
+                  'number': '${category.order}',
+                  'level': category.levelLabel.tr,
+                }),
 
                 textAlign: TextAlign.center,
               ),
@@ -817,8 +806,8 @@ class LatihanController extends GetxController {
               const SizedBox(height: 4),
 
               Text(
-                '${category.pantunTypeLabel} • '
-                '${category.answerModeLabel}',
+                '${category.pantunTypeLabel.tr} • '
+                '${category.answerModeLabel.tr}',
 
                 textAlign: TextAlign.center,
               ),
@@ -829,25 +818,29 @@ class LatihanController extends GetxController {
               // HASIL
               // ===========================
               Text(
-                'Total Soal: '
-                '${questions.length}',
+                'Total Soal: @total'.trParams({
+                  'total': '${questions.length}',
+                }),
               ),
 
               Text(
-                'Benar: '
-                '${correctCount.value}',
+                'Benar: @count'.trParams({
+                  'count': '${correctCount.value}',
+                }),
               ),
 
               Text(
-                'Salah: '
-                '${wrongCount.value}',
+                'Salah: @count'.trParams({
+                  'count': '${wrongCount.value}',
+                }),
               ),
 
               const SizedBox(height: 16),
 
               Text(
-                'Nilai: '
-                '${score.toStringAsFixed(0)}',
+                'Nilai: @score'.trParams({
+                  'score': score.toStringAsFixed(0),
+                }),
 
                 style: const TextStyle(
                   fontSize: 24,
@@ -861,7 +854,7 @@ class LatihanController extends GetxController {
               // STATUS LULUS
               // ===========================
               if (isPassed)
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
@@ -870,14 +863,14 @@ class LatihanController extends GetxController {
                     SizedBox(width: 7),
 
                     Text(
-                      'LULUS',
+                      'LULUS'.tr,
 
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
                 )
               else
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
@@ -886,7 +879,7 @@ class LatihanController extends GetxController {
                     SizedBox(width: 7),
 
                     Text(
-                      'BELUM LULUS',
+                      'LUM LULUS'.tr,
 
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
@@ -897,12 +890,10 @@ class LatihanController extends GetxController {
 
               Text(
                 isPassed
-                    ? 'Pantun ini telah '
-                          'diselesaikan.'
-                    : 'Nilai minimal '
-                          'kelulusan '
-                          '${ProgressService.passingScore.toStringAsFixed(0)}. '
-                          'Silakan coba lagi.',
+                    ? 'Pantun ini telah diselesaikan.'.tr
+                    : 'Nilai minimal kelulusan @score. Silakan coba lagi.'.trParams({
+                        'score': ProgressService.passingScore.toStringAsFixed(0),
+                      }),
 
                 textAlign: TextAlign.center,
               ),
@@ -915,18 +906,13 @@ class LatihanController extends GetxController {
 
                 Text(
                   category.totalPantun <= 1
-                      ? 'Jika seluruh pantun '
-                            'pada Level '
-                            '${category.order} '
-                            'telah selesai, '
-                            'level berikutnya '
-                            'akan terbuka.'
-                      : 'Selesaikan '
-                            '${category.totalPantun} '
-                            'pantun pada Level '
-                            '${category.order} '
-                            'untuk membuka '
-                            'level berikutnya.',
+                      ? 'Jika seluruh pantun pada Level @level telah selesai, level berikutnya akan terbuka.'.trParams({
+                          'level': '${category.order}',
+                        })
+                      : 'Selesaikan @total pantun pada Level @level untuk membuka level berikutnya.'.trParams({
+                          'total': '${category.totalPantun}',
+                          'level': '${category.order}',
+                        }),
 
                   textAlign: TextAlign.center,
                 ),
@@ -938,9 +924,8 @@ class LatihanController extends GetxController {
               if (resultSaved.value) ...[
                 const SizedBox(height: 12),
 
-                const Text(
-                  'Riwayat latihan '
-                  'telah tersimpan.',
+                Text(
+                  'Riwayat latihan telah tersimpan.'.tr,
 
                   textAlign: TextAlign.center,
                 ),
@@ -949,9 +934,8 @@ class LatihanController extends GetxController {
               if (progressSaved.value) ...[
                 const SizedBox(height: 5),
 
-                const Text(
-                  'Progres belajar '
-                  'telah diperbarui.',
+                Text(
+                  'Progres belajar telah diperbarui.'.tr,
 
                   textAlign: TextAlign.center,
                 ),
@@ -971,7 +955,7 @@ class LatihanController extends GetxController {
               restartQuiz();
             },
 
-            child: const Text('Ulangi'),
+            child: Text('Ulangi'.tr),
           ),
 
           // =============================
@@ -984,13 +968,13 @@ class LatihanController extends GetxController {
               Get.offNamed(Routes.materi, arguments: pantun);
             },
 
-            child: const Text('Lihat Terjemahan'),
+            child: Text('Lihat Terjemahan'.tr),
           ),
 
           // =============================
           // KEMBALI KE LEVEL
           // =============================
-          ElevatedButton(onPressed: backToCategory, child: const Text('Level')),
+          ElevatedButton(onPressed: backToCategory, child: Text('Level'.tr)),
         ],
       ),
 

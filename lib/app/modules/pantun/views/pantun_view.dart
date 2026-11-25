@@ -24,8 +24,8 @@ class PantunView extends GetView<PantunController> {
         backgroundColor: colors.surface,
         surfaceTintColor:
             Colors.transparent,
-        title: const Text(
-          'Pantun Serawai',
+        title: Text(
+          'Pantun Serawai'.tr,
           style: TextStyle(
             fontWeight: FontWeight.w800,
           ),
@@ -156,7 +156,7 @@ class PantunView extends GetView<PantunController> {
           CrossAxisAlignment.start,
       children: [
         Text(
-          'Pilih Pantun',
+          'Pilih Pantun'.tr,
           style:
               theme.textTheme.headlineSmall
                   ?.copyWith(
@@ -167,8 +167,7 @@ class PantunView extends GetView<PantunController> {
         const SizedBox(height: 6),
 
         Text(
-          'Udimkah pantun satu-satu '
-          'batan membuka pantun berikutnyau.',
+          ('Udimkah pantun satu-satu ' 'batan membuka pantun berikutnyau.').tr,
           style:
               theme.textTheme.bodyMedium
                   ?.copyWith(
@@ -191,8 +190,10 @@ class PantunView extends GetView<PantunController> {
             const SizedBox(width: 7),
 
             Text(
-              '$completed dari $total '
-              'pantun udim',
+              '@completed dari @total pantun udim'.trParams({
+                'completed': '$completed',
+                'total': '$total',
+              }),
               style:
                   theme.textTheme.bodySmall
                       ?.copyWith(
@@ -347,7 +348,7 @@ class PantunView extends GetView<PantunController> {
 
                     if (completed)
                       Text(
-                        'Udim',
+                        'Udim'.tr,
                         style: theme
                             .textTheme
                             .bodySmall
@@ -360,8 +361,7 @@ class PantunView extends GetView<PantunController> {
                       )
                     else if (!unlocked)
                       Text(
-                        'Udimkah pantun '
-                        'sebelumnyau',
+                        ('Udimkah pantun ' 'sebelumnyau').tr,
                         style: theme
                             .textTheme
                             .bodySmall
@@ -372,7 +372,7 @@ class PantunView extends GetView<PantunController> {
                       )
                     else
                       Text(
-                        'Siap dikerjau',
+                        'Siap dikerjau'.tr,
                         style: theme
                             .textTheme
                             .bodySmall
@@ -444,7 +444,7 @@ class PantunView extends GetView<PantunController> {
           const SizedBox(height: 16),
 
           Text(
-            'Ngambik pantun...',
+            'Ngambik pantun...'.tr,
             style: theme
                 .textTheme.bodyMedium
                 ?.copyWith(
@@ -491,7 +491,7 @@ class PantunView extends GetView<PantunController> {
           const SizedBox(height: 16),
 
           Text(
-            'Lum adau pantun',
+            'Lum adau pantun'.tr,
             textAlign:
                 TextAlign.center,
             style: theme
@@ -505,8 +505,7 @@ class PantunView extends GetView<PantunController> {
           const SizedBox(height: 6),
 
           Text(
-            'Data pantun batan tingkat '
-            'ni lum tersedia.',
+            ('Data pantun batan tingkat ' 'ni lum tersedia.').tr,
             textAlign:
                 TextAlign.center,
             style: theme
@@ -567,7 +566,7 @@ class PantunView extends GetView<PantunController> {
             const SizedBox(height: 18),
 
             Text(
-              'Pantun lum pacak dibukau',
+              'Pantun lum pacak dibukau'.tr,
               textAlign:
                   TextAlign.center,
               style: theme
@@ -582,7 +581,7 @@ class PantunView extends GetView<PantunController> {
 
             Text(
               controller
-                  .errorMessage.value,
+                  .errorMessage.value.tr,
               textAlign:
                   TextAlign.center,
               style: theme
@@ -601,8 +600,8 @@ class PantunView extends GetView<PantunController> {
               icon: const Icon(
                 Icons.refresh_rounded,
               ),
-              label: const Text(
-                'Cubau Lagi',
+              label: Text(
+                'Cubau Lagi'.tr,
               ),
             ),
           ],
@@ -635,8 +634,7 @@ class PantunView extends GetView<PantunController> {
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • '
-          'Bengkulu Selatan',
+          ('Pantun Serawai • ' 'Bengkulu Selatan').tr,
           textAlign:
               TextAlign.center,
           style: theme

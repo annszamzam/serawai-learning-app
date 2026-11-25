@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../localization/app_translations.dart';
+
 import '../controllers/latihan_controller.dart';
 
 class LatihanView extends GetView<LatihanController> {
@@ -20,8 +22,8 @@ class LatihanView extends GetView<LatihanController> {
         elevation: 0,
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Latihan Pantun',
+        title: Text(
+          'Latihan Pantun'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -126,8 +128,10 @@ class LatihanView extends GetView<LatihanController> {
           children: [
             Expanded(
               child: Text(
-                'Soal ${controller.currentNumber} '
-                'dari ${controller.totalQuestions}',
+                'Soal @current dari @total'.trParams({
+                  'current': '${controller.currentNumber}',
+                  'total': '${controller.totalQuestions}',
+                }),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -196,8 +200,10 @@ class LatihanView extends GetView<LatihanController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Level ${controller.category.order} '
-                '• ${controller.category.levelLabel}',
+                'Level @number • @level'.trParams({
+                  'number': '${controller.category.order}',
+                  'level': controller.category.levelLabel.tr,
+                }),
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -217,9 +223,8 @@ class LatihanView extends GetView<LatihanController> {
 
                   Flexible(
                     child: Text(
-                      '${controller.category.pantunTypeLabel} '
-                      '• '
-                      '${controller.isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban'}',
+                      '${controller.category.pantunTypeLabel.tr} • '
+                      '${controller.isTextInput ? 'Tulis Jawaban'.tr : 'Pilih Jawaban'.tr}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -327,7 +332,7 @@ class LatihanView extends GetView<LatihanController> {
             const SizedBox(width: 8),
 
             Text(
-              'Pilih Jawaban',
+              'Pilih Jawaban'.tr,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
@@ -338,8 +343,7 @@ class LatihanView extends GetView<LatihanController> {
         const SizedBox(height: 6),
 
         Text(
-          'Pilih satu kata yang paling pas '
-          'batan melengkapi pantun.',
+          ('Pilih satu kata yang paling pas ' 'batan melengkapi pantun.').tr,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: colors.onSurfaceVariant,
             height: 1.45,
@@ -367,8 +371,7 @@ class LatihanView extends GetView<LatihanController> {
 
                 Expanded(
                   child: Text(
-                    'Pilihan jawaban lum adau. '
-                    'Data soal perlu dicek.',
+                    ('Pilihan jawaban lum adau. ' 'Data soal perlu dicek.').tr,
                     style: TextStyle(color: colors.onErrorContainer),
                   ),
                 ),
@@ -533,7 +536,7 @@ class LatihanView extends GetView<LatihanController> {
             const SizedBox(width: 8),
 
             Text(
-              'Tulis Jawaban',
+              'Tulis Jawaban'.tr,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
@@ -544,8 +547,7 @@ class LatihanView extends GetView<LatihanController> {
         const SizedBox(height: 6),
 
         Text(
-          'Tulis kata Serawai yang paling pas '
-          'batan melengkapi pantun.',
+          ('Tulis kata Serawai yang paling pas ' 'batan melengkapi pantun.').tr,
           style: theme.textTheme.bodyMedium?.copyWith(
             height: 1.45,
             color: colors.onSurfaceVariant,
@@ -576,7 +578,7 @@ class LatihanView extends GetView<LatihanController> {
           },
 
           decoration: InputDecoration(
-            hintText: 'Tulis jawaban di sini...',
+            hintText: 'Tulis jawaban di sini...'.tr,
 
             prefixIcon: const Icon(Icons.edit_outlined),
 
@@ -663,7 +665,7 @@ class LatihanView extends GetView<LatihanController> {
 
               Expanded(
                 child: Text(
-                  result.isCorrect ? 'Jawaban Benagh' : 'Jawaban Lum Tepat',
+                  result.isCorrect ? 'Jawaban Benagh'.tr : 'Jawaban Lum Tepat'.tr,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w900,
                     color: result.isCorrect
@@ -682,7 +684,7 @@ class LatihanView extends GetView<LatihanController> {
           // =================================
           _buildScoreItem(
             context: context,
-            title: 'Makna',
+            title: 'Makna'.tr,
             score: result.semanticScore,
           ),
 
@@ -690,7 +692,7 @@ class LatihanView extends GetView<LatihanController> {
 
           _buildScoreItem(
             context: context,
-            title: 'Konteks',
+            title: 'Konteks'.tr,
             score: result.contextScore,
           ),
 
@@ -698,7 +700,7 @@ class LatihanView extends GetView<LatihanController> {
 
           _buildScoreItem(
             context: context,
-            title: 'Rima',
+            title: 'Rima'.tr,
             score: result.rhymeScore,
           ),
 
@@ -719,7 +721,7 @@ class LatihanView extends GetView<LatihanController> {
             children: [
               Expanded(
                 child: Text(
-                  'Nilai Akhir',
+                  'Nilai Akhir'.tr,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     color: result.isCorrect
@@ -748,7 +750,12 @@ class LatihanView extends GetView<LatihanController> {
             const SizedBox(height: 18),
 
             Text(
-              result.explanation,
+              localizedNlpExplanation(
+                semanticScore: result.semanticScore,
+                contextScore: result.contextScore,
+                rhymeScore: result.rhymeScore,
+                isCorrect: result.isCorrect,
+              ),
               style: theme.textTheme.bodyMedium?.copyWith(
                 height: 1.5,
                 color: result.isCorrect
@@ -782,8 +789,7 @@ class LatihanView extends GetView<LatihanController> {
 
                   Expanded(
                     child: Text(
-                      'Jawaban yang tepat: '
-                      '${question.referenceAnswer}',
+                      'Jawaban yang tepat: '.tr + question.referenceAnswer,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
@@ -875,7 +881,7 @@ class LatihanView extends GetView<LatihanController> {
               : const Icon(Icons.check_circle_outline_rounded),
 
           label: Text(
-            controller.isChecking.value ? 'Meriksau...' : 'Periksau Jawaban',
+            controller.isChecking.value ? 'Meriksau...'.tr : 'Periksau Jawaban'.tr,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
 
@@ -909,10 +915,10 @@ class LatihanView extends GetView<LatihanController> {
 
         label: Text(
           controller.isSavingResult.value
-              ? 'Nyimpan...'
+              ? 'Nyimpan...'.tr
               : controller.isLastQuestion
-              ? 'Liat Hasil'
-              : 'Lanjut Soal',
+              ? 'Liat Hasil'.tr
+              : 'Lanjut Soal'.tr,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
 
@@ -942,7 +948,7 @@ class LatihanView extends GetView<LatihanController> {
           const SizedBox(height: 16),
 
           Text(
-            'Ngambik soal...',
+            'Ngambik soal...'.tr,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -982,7 +988,7 @@ class LatihanView extends GetView<LatihanController> {
             const SizedBox(height: 18),
 
             Text(
-              'Soal lum pacak dibukau',
+              'Soal lum pacak dibukau'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -992,7 +998,7 @@ class LatihanView extends GetView<LatihanController> {
             const SizedBox(height: 8),
 
             Text(
-              controller.errorMessage.value,
+              controller.errorMessage.value.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -1004,7 +1010,7 @@ class LatihanView extends GetView<LatihanController> {
             FilledButton.icon(
               onPressed: controller.loadQuestions,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Cubau Lagi'),
+              label: Text('Cubau Lagi'.tr),
             ),
           ],
         ),
@@ -1031,7 +1037,7 @@ class LatihanView extends GetView<LatihanController> {
             const SizedBox(height: 16),
 
             Text(
-              'Lum adau soal pantun.',
+              'Lum adau soal pantun.'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,

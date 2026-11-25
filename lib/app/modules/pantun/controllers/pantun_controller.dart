@@ -213,9 +213,9 @@ class PantunController extends GetxController {
 
     if (!unlocked) {
       Get.snackbar(
-        'Pantun Lum Tebukau',
-        'Udimkah pantun sebelumnya '
-            'batan membuka pantun ni.',
+        'Pantun Lum Tebukau'.tr,
+        ('Udimkah pantun sebelumnya '
+            'batan membuka pantun ni.').tr,
         snackPosition:
             SnackPosition.BOTTOM,
         margin:

@@ -23,8 +23,8 @@ class KategoriView extends GetView<KategoriController> {
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
         titleSpacing: 20,
-        title: const Text(
-          'Tingkat Belajagh',
+        title: Text(
+          'Tingkat Belajagh'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -74,8 +74,8 @@ class KategoriView extends GetView<KategoriController> {
                 // =================================
                 _buildLevelSection(
                   context: context,
-                  title: 'Pemula',
-                  subtitle: 'Level 1–10 • Pilih jawaban',
+                  title: 'Pemula'.tr,
+                  subtitle: 'Level 1–10 • Pilih jawaban'.tr,
                   minLevel: 1,
                   maxLevel: 10,
                   icon: Icons.looks_one_outlined,
@@ -88,8 +88,8 @@ class KategoriView extends GetView<KategoriController> {
                 // =================================
                 _buildLevelSection(
                   context: context,
-                  title: 'Menengah',
-                  subtitle: 'Level 11–20 • Tulis jawaban',
+                  title: 'Menengah'.tr,
+                  subtitle: 'Level 11–20 • Tulis jawaban'.tr,
                   minLevel: 11,
                   maxLevel: 20,
                   icon: Icons.edit_note_rounded,
@@ -102,8 +102,8 @@ class KategoriView extends GetView<KategoriController> {
                 // =================================
                 _buildLevelSection(
                   context: context,
-                  title: 'Mahir',
-                  subtitle: 'Level 21–30 • Tingkat lanjutan',
+                  title: 'Mahir'.tr,
+                  subtitle: 'Level 21–30 • Tingkat lanjutan'.tr,
                   minLevel: 21,
                   maxLevel: 30,
                   icon: Icons.workspace_premium_outlined,
@@ -135,7 +135,7 @@ class KategoriView extends GetView<KategoriController> {
 
     final unlocked = controller.highestUnlockedCategory.value;
 
-    final userLevel = _capitalize(controller.userLevel.value);
+    final userLevel = _capitalize(controller.userLevel.value).tr;
 
     final progress = (unlocked / ProgressService.maxLevel)
         .clamp(0.0, 1.0)
@@ -179,7 +179,7 @@ class KategoriView extends GetView<KategoriController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Tingkat $userLevel',
+                      'Tingkat @level'.trParams({'level': userLevel}),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onPrimaryContainer,
                       ),
@@ -188,7 +188,7 @@ class KategoriView extends GetView<KategoriController> {
                     const SizedBox(height: 3),
 
                     Text(
-                      'Level $currentLevel',
+                      'Level @number'.trParams({'number': '$currentLevel'}),
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.w900,
                         color: colors.onPrimaryContainer,
@@ -215,7 +215,7 @@ class KategoriView extends GetView<KategoriController> {
             children: [
               Expanded(
                 child: Text(
-                  'Progres Belajagh',
+                  'Progres Belajagh'.tr,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colors.onPrimaryContainer,
@@ -246,9 +246,8 @@ class KategoriView extends GetView<KategoriController> {
 
           Text(
             unlocked >= ProgressService.maxLevel
-                ? 'Semua tingkat lah tebukau.'
-                : 'Udimkah duau pantun batan '
-                      'mbukau tingkat berikutau.',
+                ? 'Semua tingkat lah tebukau.'.tr
+                : ('Udimkah duau pantun batan ' 'mbukau tingkat berikutau.').tr,
             style: theme.textTheme.bodySmall?.copyWith(
               height: 1.45,
               color: colors.onPrimaryContainer,
@@ -428,7 +427,7 @@ class KategoriView extends GetView<KategoriController> {
                         children: [
                           Expanded(
                             child: Text(
-                              category.pantunTypeLabel,
+                              category.pantunTypeLabel.tr,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.titleMedium?.copyWith(
@@ -470,8 +469,8 @@ class KategoriView extends GetView<KategoriController> {
 
                           Text(
                             category.isTextInput
-                                ? 'Tulis Jawaban'
-                                : 'Pilih Jawaban',
+                                ? 'Tulis Jawaban'.tr
+                                : 'Pilih Jawaban'.tr,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
@@ -558,13 +557,13 @@ class KategoriView extends GetView<KategoriController> {
     String text;
 
     if (completed) {
-      text = 'UDIM';
+      text = 'UDIM'.tr;
     } else if (current && unlocked) {
-      text = 'SAAT NI';
+      text = 'SAAT NI'.tr;
     } else if (unlocked) {
-      text = 'TEBUKAU';
+      text = 'TEBUKAU'.tr;
     } else {
-      text = 'BELUM';
+      text = 'BELUM'.tr;
     }
 
     return Container(
@@ -601,7 +600,7 @@ class KategoriView extends GetView<KategoriController> {
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
+          'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
@@ -629,7 +628,7 @@ class KategoriView extends GetView<KategoriController> {
           const SizedBox(height: 16),
 
           Text(
-            'Ngambik data belajagh...',
+            'Ngambik data belajagh...'.tr,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -664,7 +663,7 @@ class KategoriView extends GetView<KategoriController> {
           const SizedBox(height: 16),
 
           Text(
-            'Lum adau tingkat belajagh.',
+            'Lum adau tingkat belajagh.'.tr,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
@@ -705,7 +704,7 @@ class KategoriView extends GetView<KategoriController> {
             const SizedBox(height: 18),
 
             Text(
-              'Data lum pacak dibukau',
+              'Data lum pacak dibukau'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -715,7 +714,7 @@ class KategoriView extends GetView<KategoriController> {
             const SizedBox(height: 7),
 
             Text(
-              controller.errorMessage.value,
+              controller.errorMessage.value.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -727,7 +726,7 @@ class KategoriView extends GetView<KategoriController> {
             FilledButton.icon(
               onPressed: controller.loadData,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Cubau Lagi'),
+              label: Text('Cubau Lagi'.tr),
             ),
           ],
         ),

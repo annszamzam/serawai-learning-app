@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../localization/app_translations.dart';
+
 import '../../../data/models/answer_history_model.dart';
 import '../../../data/models/latihan_history_model.dart';
 
@@ -32,8 +34,8 @@ class RiwayatDetailView extends StatelessWidget {
         elevation: 0,
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Riwayat Belajagh',
+        title: Text(
+          'Riwayat Belajagh'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -74,7 +76,7 @@ class RiwayatDetailView extends StatelessWidget {
                         const SizedBox(width: 9),
 
                         Text(
-                          'Rincian Jawaban',
+                          'Rincian Jawaban'.tr,
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(fontWeight: FontWeight.w900),
                         ),
@@ -84,7 +86,7 @@ class RiwayatDetailView extends StatelessWidget {
                     const SizedBox(height: 6),
 
                     Text(
-                      'Liat hasil tiap soal yang udim dikerjau.',
+                      'Liat hasil tiap soal yang udim dikerjau.'.tr,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -173,7 +175,7 @@ class RiwayatDetailView extends StatelessWidget {
                   children: [
                     Text(
                       history.pantunTitle.isEmpty
-                          ? 'Latihan Pantun'
+                          ? 'Latihan Pantun'.tr
                           : history.pantunTitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -218,7 +220,7 @@ class RiwayatDetailView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  passed ? 'LULUS' : 'LUM LULUS',
+                  passed ? 'LULUS'.tr : 'LUM LULUS'.tr,
                   style: theme.textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     color: passed ? colors.primary : colors.error,
@@ -290,7 +292,7 @@ class RiwayatDetailView extends StatelessWidget {
                   child: _buildMetric(
                     context: context,
                     value: '${history.correctCount}',
-                    label: 'Benagh',
+                    label: 'Benagh'.tr,
                   ),
                 ),
 
@@ -300,7 +302,7 @@ class RiwayatDetailView extends StatelessWidget {
                   child: _buildMetric(
                     context: context,
                     value: '${history.wrongCount}',
-                    label: 'Lum Tepat',
+                    label: 'Lum Tepat'.tr,
                   ),
                 ),
 
@@ -310,7 +312,7 @@ class RiwayatDetailView extends StatelessWidget {
                   child: _buildMetric(
                     context: context,
                     value: '${accuracy.toStringAsFixed(0)}%',
-                    label: 'Akurasi',
+                    label: 'Akurasi'.tr,
                   ),
                 ),
               ],
@@ -377,19 +379,19 @@ class RiwayatDetailView extends StatelessWidget {
     final items = <String>[];
 
     if (history.levelNumber > 0) {
-      items.add('Level ${history.levelNumber}');
+      items.add('Level @number'.trParams({'number': '${history.levelNumber}'}));
     }
 
     if (history.difficultyLevel.isNotEmpty) {
-      items.add(history.difficultyLevelLabel);
+      items.add(history.difficultyLevelLabel.tr);
     }
 
     if (history.pantunType.isNotEmpty) {
-      items.add(history.pantunTypeLabel);
+      items.add(history.pantunTypeLabel.tr);
     }
 
     if (history.answerMode.isNotEmpty) {
-      items.add(history.isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban');
+      items.add(history.isTextInput ? 'Tulis Jawaban'.tr : 'Pilih Jawaban'.tr);
     }
 
     return Wrap(
@@ -518,7 +520,7 @@ class RiwayatDetailView extends StatelessWidget {
 
               Expanded(
                 child: Text(
-                  'Soal $questionNumber',
+                  'Soal @number'.trParams({'number': '$questionNumber'}),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -543,7 +545,7 @@ class RiwayatDetailView extends StatelessWidget {
           _buildAnswerInformation(
             context: context,
             icon: Icons.edit_outlined,
-            title: 'Jawaban',
+            title: 'Jawaban'.tr,
             value: answer.selectedAnswer,
           ),
 
@@ -557,7 +559,7 @@ class RiwayatDetailView extends StatelessWidget {
             _buildAnswerInformation(
               context: context,
               icon: Icons.lightbulb_outline_rounded,
-              title: 'Jawaban yang Tepat',
+              title: 'Jawaban yang Tepat'.tr,
               value: answer.referenceAnswer,
             ),
           ],
@@ -567,15 +569,15 @@ class RiwayatDetailView extends StatelessWidget {
           // =================================
           // SCORES
           // =================================
-          _buildScore(context: context, label: 'Makna', score: semantic),
+          _buildScore(context: context, label: 'Makna'.tr, score: semantic),
 
           const SizedBox(height: 11),
 
-          _buildScore(context: context, label: 'Konteks', score: contextScore),
+          _buildScore(context: context, label: 'Konteks'.tr, score: contextScore),
 
           const SizedBox(height: 11),
 
-          _buildScore(context: context, label: 'Rima', score: rhyme),
+          _buildScore(context: context, label: 'Rima'.tr, score: rhyme),
 
           const SizedBox(height: 18),
 
@@ -586,7 +588,7 @@ class RiwayatDetailView extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Nilai Akhir',
+                  'Nilai Akhir'.tr,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -628,7 +630,12 @@ class RiwayatDetailView extends StatelessWidget {
 
                   Expanded(
                     child: Text(
-                      answer.explanation,
+                      localizedNlpExplanation(
+                        semanticScore: answer.semanticScore,
+                        contextScore: answer.contextScore,
+                        rhymeScore: answer.rhymeScore,
+                        isCorrect: answer.isCorrect,
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         height: 1.5,
                         color: colors.onSurfaceVariant,
@@ -765,7 +772,7 @@ class RiwayatDetailView extends StatelessWidget {
           const SizedBox(height: 12),
 
           Text(
-            'Rincian jawaban lum adau.',
+            'Rincian jawaban lum adau.'.tr,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
@@ -775,7 +782,7 @@ class RiwayatDetailView extends StatelessWidget {
           const SizedBox(height: 5),
 
           Text(
-            'Riwayat lama mungkin lum nyimpan rincian soal.',
+            'Riwayat lama mungkin lum nyimpan rincian soal.'.tr,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(
               height: 1.45,
@@ -801,8 +808,8 @@ class RiwayatDetailView extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Riwayat Belajagh',
+        title: Text(
+          'Riwayat Belajagh'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -829,7 +836,7 @@ class RiwayatDetailView extends StatelessWidget {
               const SizedBox(height: 18),
 
               Text(
-                'Riwayat lum pacak dibukau',
+                'Riwayat lum pacak dibukau'.tr,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -839,7 +846,7 @@ class RiwayatDetailView extends StatelessWidget {
               const SizedBox(height: 7),
 
               Text(
-                'Data riwayat lum ditemukan.',
+                'Data riwayat lum ditemukan.'.tr,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
@@ -851,7 +858,7 @@ class RiwayatDetailView extends StatelessWidget {
               FilledButton.icon(
                 onPressed: Get.back,
                 icon: const Icon(Icons.arrow_back_rounded),
-                label: const Text('Baliak'),
+                label: Text('Baliak'.tr),
               ),
             ],
           ),
@@ -875,7 +882,7 @@ class RiwayatDetailView extends StatelessWidget {
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
+          'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
@@ -903,7 +910,7 @@ class RiwayatDetailView extends StatelessWidget {
 
   String _formatDate(DateTime? date) {
     if (date == null) {
-      return 'Waktu lum tersedia';
+      return 'Waktu lum tersedia'.tr;
     }
 
     final day = date.day.toString().padLeft(2, '0');

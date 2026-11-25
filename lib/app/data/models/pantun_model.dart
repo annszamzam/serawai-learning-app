@@ -10,6 +10,7 @@ class PantunModel {
 
   final List<String> baris;
   final List<String> terjemahan;
+  final List<String> terjemahanSerawai;
 
   final String polaRima;
 
@@ -24,6 +25,7 @@ class PantunModel {
     required this.level,
     required this.baris,
     required this.terjemahan,
+    this.terjemahanSerawai = const [],
     required this.polaRima,
     required this.isActive,
   });
@@ -47,6 +49,7 @@ class PantunModel {
       baris: List<String>.from(map['baris'] ?? []),
 
       terjemahan: List<String>.from(map['terjemahan'] ?? []),
+      terjemahanSerawai: List<String>.from(map['terjemahanSerawai'] ?? []),
 
       polaRima: map['polaRima']?.toString() ?? '',
 
@@ -64,6 +67,7 @@ class PantunModel {
       'level': level,
       'baris': baris,
       'terjemahan': terjemahan,
+      'terjemahanSerawai': terjemahanSerawai,
       'polaRima': polaRima,
       'isActive': isActive,
     };

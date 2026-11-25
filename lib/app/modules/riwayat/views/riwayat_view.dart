@@ -22,8 +22,8 @@ class RiwayatView extends GetView<RiwayatController> {
         elevation: 0,
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,
-        title: const Text(
-          'Riwayat Belajagh',
+        title: Text(
+          'Riwayat Belajagh'.tr,
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -153,7 +153,7 @@ class RiwayatView extends GetView<RiwayatController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Progres Belajagh',
+                      'Progres Belajagh'.tr,
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w900,
                         color: colors.onPrimaryContainer,
@@ -163,7 +163,7 @@ class RiwayatView extends GetView<RiwayatController> {
                     const SizedBox(height: 3),
 
                     Text(
-                      'Ringkasan hasil latihan.',
+                      'Ringkasan hasil latihan.'.tr,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.onPrimaryContainer.withValues(
                           alpha: 0.78,
@@ -193,7 +193,7 @@ class RiwayatView extends GetView<RiwayatController> {
                   child: _buildMetric(
                     context: context,
                     value: '${controller.totalLatihan}',
-                    label: 'Latihan',
+                    label: 'Latihan'.tr,
                   ),
                 ),
 
@@ -203,7 +203,7 @@ class RiwayatView extends GetView<RiwayatController> {
                   child: _buildMetric(
                     context: context,
                     value: controller.averageScore.toStringAsFixed(0),
-                    label: 'Ratau Nilai',
+                    label: 'Ratau Nilai'.tr,
                   ),
                 ),
 
@@ -213,7 +213,7 @@ class RiwayatView extends GetView<RiwayatController> {
                   child: _buildMetric(
                     context: context,
                     value: '${accuracy.toStringAsFixed(0)}%',
-                    label: 'Akurasi',
+                    label: 'Akurasi'.tr,
                   ),
                 ),
               ],
@@ -229,7 +229,7 @@ class RiwayatView extends GetView<RiwayatController> {
             children: [
               Expanded(
                 child: Text(
-                  'Jawaban Benagh',
+                  'Jawaban Benagh'.tr,
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colors.onPrimaryContainer,
@@ -320,7 +320,7 @@ class RiwayatView extends GetView<RiwayatController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Latihan yang Udim',
+          'Latihan yang Udim'.tr,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w900,
           ),
@@ -330,8 +330,10 @@ class RiwayatView extends GetView<RiwayatController> {
 
         Text(
           controller.histories.isEmpty
-              ? 'Lum adau latihan yang tersimpan.'
-              : '${controller.histories.length} riwayat latihan tersimpan.',
+              ? 'Lum adau latihan yang tersimpan.'.tr
+              : '@count riwayat latihan tersimpan.'.trParams({
+                  'count': '${controller.histories.length}',
+                }),
           style: theme.textTheme.bodyMedium?.copyWith(
             color: colors.onSurfaceVariant,
           ),
@@ -405,7 +407,7 @@ class RiwayatView extends GetView<RiwayatController> {
                     // =================================
                     Text(
                       history.pantunTitle.isEmpty
-                          ? 'Latihan Pantun'
+                          ? 'Latihan Pantun'.tr
                           : history.pantunTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -446,7 +448,7 @@ class RiwayatView extends GetView<RiwayatController> {
                         const SizedBox(width: 5),
 
                         Text(
-                          passed ? 'Lulus' : 'Lum Lulus',
+                          passed ? 'Lulus'.tr : 'Lum Lulus'.tr,
                           style: theme.textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: passed ? colors.primary : colors.error,
@@ -511,21 +513,21 @@ class RiwayatView extends GetView<RiwayatController> {
     final values = <String>[];
 
     if (history.levelNumber > 0) {
-      values.add('Level ${history.levelNumber}');
+      values.add('Level @number'.trParams({'number': '${history.levelNumber}'}));
     }
 
     if (history.pantunType.isNotEmpty) {
-      values.add(history.pantunTypeLabel);
+      values.add(history.pantunTypeLabel.tr);
     } else if (history.kategori.isNotEmpty) {
-      values.add(history.kategori);
+      values.add(history.kategori.tr);
     }
 
     if (history.answerMode.isNotEmpty) {
-      values.add(history.isTextInput ? 'Tulis Jawaban' : 'Pilih Jawaban');
+      values.add(history.isTextInput ? 'Tulis Jawaban'.tr : 'Pilih Jawaban'.tr);
     }
 
     if (values.isEmpty) {
-      return 'Pantun Serawai';
+      return 'Pantun Serawai'.tr;
     }
 
     return values.join(' • ');
@@ -579,7 +581,7 @@ class RiwayatView extends GetView<RiwayatController> {
           const SizedBox(height: 16),
 
           Text(
-            'Lum adau riwayat',
+            'Lum adau riwayat'.tr,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
@@ -589,8 +591,7 @@ class RiwayatView extends GetView<RiwayatController> {
           const SizedBox(height: 6),
 
           Text(
-            'Udimkah latihan pantun batan '
-            'ngeliat progres belajagh di sini.',
+            ('Udimkah latihan pantun batan ' 'ngeliat progres belajagh di sini.').tr,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               height: 1.5,
@@ -619,7 +620,7 @@ class RiwayatView extends GetView<RiwayatController> {
           const SizedBox(height: 16),
 
           Text(
-            'Ngambik riwayat...',
+            'Ngambik riwayat...'.tr,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -659,7 +660,7 @@ class RiwayatView extends GetView<RiwayatController> {
             const SizedBox(height: 18),
 
             Text(
-              'Riwayat lum pacak dibukau',
+              'Riwayat lum pacak dibukau'.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -669,7 +670,7 @@ class RiwayatView extends GetView<RiwayatController> {
             const SizedBox(height: 8),
 
             Text(
-              controller.errorMessage.value,
+              controller.errorMessage.value.tr,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -681,7 +682,7 @@ class RiwayatView extends GetView<RiwayatController> {
             FilledButton.icon(
               onPressed: controller.loadHistories,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Cubau Lagi'),
+              label: Text('Cubau Lagi'.tr),
             ),
           ],
         ),
@@ -704,7 +705,7 @@ class RiwayatView extends GetView<RiwayatController> {
         const SizedBox(height: 7),
 
         Text(
-          'Pantun Serawai • Bengkulu Selatan',
+          'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: colors.onSurfaceVariant,
@@ -721,7 +722,7 @@ class RiwayatView extends GetView<RiwayatController> {
 
   String _formatDate(DateTime? date) {
     if (date == null) {
-      return 'Waktu lum tersedia';
+      return 'Waktu lum tersedia'.tr;
     }
 
     final day = date.day.toString().padLeft(2, '0');
