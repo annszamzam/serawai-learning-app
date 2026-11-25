@@ -37,7 +37,14 @@ class HomeView extends GetView<HomeController> {
                   // =====================================
                   _buildGreeting(context),
 
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 20),
+
+                  // =====================================
+                  // GAMIFIKASI
+                  // =====================================
+                  _buildGamificationCard(context),
+
+                  const SizedBox(height: 16),
 
                   // =====================================
                   // BELAJAR
@@ -180,6 +187,187 @@ class HomeView extends GetView<HomeController> {
   }
 
   // =====================================
+  // GAMIFICATION
+  // =====================================
+
+  Widget _buildGamificationCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Obx(() {
+      if (controller.isLoadingGamification.value &&
+          controller.gamification.value == null) {
+        return Container(
+          height: 118,
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: const Center(child: CircularProgressIndicator()),
+        );
+      }
+
+      final data = controller.gamification.value;
+
+      if (data == null) {
+        return Material(
+          color: colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(22),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(22),
+            onTap: controller.loadGamification,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Icon(Icons.refresh_rounded, color: colors.primary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Gagal memuat data gamifikasi. Ketuk untuk mencoba lagi.'.tr,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+
+      return Material(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
+          onTap: controller.openLeaderboard,
+          borderRadius: BorderRadius.circular(22),
+          child: Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: colors.outlineVariant),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: colors.tertiaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        Icons.emoji_events_rounded,
+                        color: colors.onTertiaryContainer,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Poin Belajar'.tr,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Ketuk untuk melihat papan peringkat'.tr,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right_rounded),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildGamificationStat(
+                        context,
+                        icon: Icons.stars_rounded,
+                        value: '${data.totalXp}',
+                        label: 'Total XP'.tr,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildGamificationStat(
+                        context,
+                        icon: Icons.local_fire_department_rounded,
+                        value: '${data.currentStreak}',
+                        label: 'Streak Hari'.tr,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _buildGamificationStat(
+                        context,
+                        icon: Icons.leaderboard_rounded,
+                        value: data.weeklyRank > 0
+                            ? '#${data.weeklyRank}'
+                            : '-',
+                        label: 'Mingguan'.tr,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  Widget _buildGamificationStat(
+    BuildContext context, {
+    required IconData icon,
+    required String value,
+    required String label,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 19, color: colors.primary),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================
   // MAIN LEARNING CARD
   // =====================================
 
@@ -265,9 +453,7 @@ class HomeView extends GetView<HomeController> {
           SizedBox(
             height: 56,
             child: FilledButton.icon(
-              onPressed: () {
-                Get.toNamed(Routes.kategori);
-              },
+              onPressed: controller.openLearning,
               icon: const Icon(Icons.play_arrow_rounded, size: 25),
               label: Text(
                 'Mulai Belajagh'.tr,

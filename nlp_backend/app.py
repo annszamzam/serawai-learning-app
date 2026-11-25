@@ -18,6 +18,16 @@ from pydantic import Field
 
 from nlp_engine import analyze_answer
 
+from gamification_service import GamificationError
+from gamification_service import complete_attempt
+from gamification_service import leaderboard_payload
+from gamification_service import now_wib
+from gamification_service import prepare_attempt
+from gamification_service import save_attempt_answer
+from gamification_service import summary_payload
+from gamification_service import week_id
+
+
 
 # ==========================================
 # FIREBASE ADMIN
@@ -38,7 +48,7 @@ db = firestore.client()
 
 app = FastAPI(
     title="Serawai NLP API",
-    version="2.1.0",
+    version="3.0.0",
 )
 
 
@@ -73,6 +83,23 @@ class AnalyzeRequest(BaseModel):
     userAnswer: str = Field(
         min_length=1,
         max_length=500,
+    )
+
+    attemptId: str = Field(
+        min_length=8,
+        max_length=150,
+    )
+
+
+class CompleteAttemptRequest(BaseModel):
+    attemptId: str = Field(
+        min_length=8,
+        max_length=150,
+    )
+
+    pantunId: str = Field(
+        min_length=1,
+        max_length=100,
     )
 
 
@@ -146,7 +173,7 @@ def root():
         "message": (
             "Serawai NLP API berjalan"
         ),
-        "version": "2.1.0",
+        "version": "3.0.0",
     }
 
 
@@ -190,6 +217,27 @@ def analyze(
                 "tidak ditemukan."
             ),
         )
+
+    # ======================================
+    # ATTEMPT GAMIFIKASI
+    # ======================================
+
+    try:
+        saved_result = prepare_attempt(
+            db=db,
+            uid=uid,
+            attempt_id=request.attemptId,
+            pantun_id=request.pantunId,
+            question_id=request.questionId,
+        )
+    except GamificationError as error:
+        raise HTTPException(
+            status_code=error.status_code,
+            detail=error.message,
+        )
+
+    if saved_result is not None:
+        return saved_result
 
     # ======================================
     # AMBIL QUESTION DARI FIRESTORE
@@ -513,7 +561,130 @@ def analyze(
         )
 
     # ======================================
-    # RESPONSE
+    # SIMPAN HASIL ATTEMPT + RESPONSE
     # ======================================
 
-    return result
+    return save_attempt_answer(
+        db=db,
+        uid=uid,
+        attempt_id=request.attemptId,
+        pantun_id=request.pantunId,
+        question_id=request.questionId,
+        result=result,
+    )
+
+
+# ==========================================
+# GAMIFICATION - COMPLETE
+# ==========================================
+
+@app.post("/gamification/complete")
+def gamification_complete(
+    request: CompleteAttemptRequest,
+    authorization: Optional[str] = Header(
+        default=None,
+    ),
+):
+    decoded_token = verify_firebase_user(
+        authorization
+    )
+
+    uid = str(
+        decoded_token.get("uid", "")
+    ).strip()
+
+    if not uid:
+        raise HTTPException(
+            status_code=401,
+            detail="UID pengguna tidak ditemukan.",
+        )
+
+    try:
+        return complete_attempt(
+            db=db,
+            uid=uid,
+            decoded_token=decoded_token,
+            attempt_id=request.attemptId,
+            pantun_id=request.pantunId,
+        )
+    except GamificationError as error:
+        raise HTTPException(
+            status_code=error.status_code,
+            detail=error.message,
+        )
+    except Exception as error:
+        print(
+            "ERROR GAMIFICATION COMPLETE:",
+            error,
+        )
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "Gagal menyimpan poin gamifikasi."
+            ),
+        )
+
+
+# ==========================================
+# GAMIFICATION - SUMMARY
+# ==========================================
+
+@app.get("/gamification/summary")
+def gamification_summary(
+    authorization: Optional[str] = Header(
+        default=None,
+    ),
+):
+    decoded_token = verify_firebase_user(
+        authorization
+    )
+
+    uid = str(
+        decoded_token.get("uid", "")
+    ).strip()
+
+    if not uid:
+        raise HTTPException(
+            status_code=401,
+            detail="UID pengguna tidak ditemukan.",
+        )
+
+    return summary_payload(
+        db=db,
+        uid=uid,
+    )
+
+
+# ==========================================
+# GAMIFICATION - LEADERBOARD
+# ==========================================
+
+@app.get("/gamification/leaderboard")
+def gamification_leaderboard(
+    authorization: Optional[str] = Header(
+        default=None,
+    ),
+):
+    decoded_token = verify_firebase_user(
+        authorization
+    )
+
+    uid = str(
+        decoded_token.get("uid", "")
+    ).strip()
+
+    if not uid:
+        raise HTTPException(
+            status_code=401,
+            detail="UID pengguna tidak ditemukan.",
+        )
+
+    current_week_id = week_id(
+        now_wib().date()
+    )
+
+    return leaderboard_payload(
+        db=db,
+        uid=uid,
+        current_week_id=current_week_id,
+    )

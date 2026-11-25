@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -5,9 +7,11 @@ import '../../../data/models/answer_history_model.dart';
 import '../../../data/models/category_model.dart';
 import '../../../data/models/latihan_history_model.dart';
 import '../../../data/models/nlp_result_model.dart';
+import '../../../data/models/xp_award_model.dart';
 import '../../../data/models/pantun_model.dart';
 import '../../../data/models/question_model.dart';
 import '../../../data/services/history_service.dart';
+import '../../../data/services/gamification_service.dart';
 import '../../../data/services/nlp_service.dart';
 import '../../../data/services/pantun_service.dart';
 import '../../../data/services/progress_service.dart';
@@ -22,6 +26,9 @@ class LatihanController extends GetxController {
   final PantunService _pantunService = Get.find<PantunService>();
 
   final HistoryService _historyService = Get.find<HistoryService>();
+
+  final GamificationService _gamificationService =
+      Get.find<GamificationService>();
 
   final NlpService _nlpService = Get.find<NlpService>();
 
@@ -77,6 +84,14 @@ class LatihanController extends GetxController {
   final resultSaved = false.obs;
 
   final progressSaved = false.obs;
+
+  final xpSaved = false.obs;
+
+  final xpAward = Rxn<XpAwardModel>();
+
+  final xpError = ''.obs;
+
+  late String attemptId;
 
   // =====================================
   // NLP
@@ -161,6 +176,8 @@ class LatihanController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
+    attemptId = _createAttemptId();
 
     final arguments = Get.arguments;
 
@@ -248,6 +265,10 @@ class LatihanController extends GetxController {
       resultSaved.value = false;
 
       progressSaved.value = false;
+
+      xpSaved.value = false;
+      xpAward.value = null;
+      xpError.value = '';
 
       nlpResult.value = null;
 
@@ -401,6 +422,7 @@ class LatihanController extends GetxController {
         pantunId: pantun.id,
         questionId: question.id,
         userAnswer: answer,
+        attemptId: attemptId,
       );
 
       // =================================
@@ -708,7 +730,15 @@ class LatihanController extends GetxController {
       }
 
       // =================================
-      // 4. TAMPILKAN HASIL
+      // 4. GAMIFIKASI / XP
+      // =================================
+
+      if (!xpSaved.value) {
+        await _syncGamification();
+      }
+
+      // =================================
+      // 5. TAMPILKAN HASIL
       // =================================
 
       showResult();
@@ -728,6 +758,48 @@ class LatihanController extends GetxController {
     } finally {
       isSavingResult.value = false;
     }
+  }
+
+  // =====================================
+  // GAMIFIKASI
+  // =====================================
+
+  String _createAttemptId() {
+    final randomPart = Random.secure().nextInt(0x7fffffff).toRadixString(16);
+    return '${DateTime.now().microsecondsSinceEpoch}_$randomPart';
+  }
+
+  Future<void> _syncGamification() async {
+    try {
+      xpError.value = '';
+
+      final award = await _gamificationService.completeAttempt(
+        attemptId: attemptId,
+        pantunId: pantun.id,
+      );
+
+      xpAward.value = award;
+      xpSaved.value = true;
+
+      debugPrint('==============================');
+      debugPrint('XP BERHASIL DISIMPAN');
+      debugPrint('Attempt ID  : $attemptId');
+      debugPrint('XP diperoleh: ${award.xpAwarded}');
+      debugPrint('XP mingguan : ${award.leaderboardXpAwarded}');
+      debugPrint('Total XP    : ${award.totalXp}');
+      debugPrint('==============================');
+    } catch (error) {
+      xpSaved.value = false;
+      xpError.value = error.toString();
+
+      debugPrint('ERROR GAMIFICATION: $error');
+    }
+  }
+
+  Future<void> retryGamification() async {
+    Get.back();
+    await _syncGamification();
+    showResult();
   }
 
   // =====================================
@@ -851,6 +923,54 @@ class LatihanController extends GetxController {
               const SizedBox(height: 12),
 
               // ===========================
+              // XP / GAMIFIKASI
+              // ===========================
+              if (xpSaved.value && xpAward.value != null) ...[
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Get.theme.colorScheme.tertiaryContainer,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        '+${xpAward.value!.xpAwarded} XP',
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        'Poin dasar: @base • Bonus kualitas: @quality • Bonus pantun baru: @discovery'.trParams({
+                          'base': '${xpAward.value!.baseXp}',
+                          'quality': '${xpAward.value!.qualityBonusXp}',
+                          'discovery': '${xpAward.value!.discoveryBonusXp}',
+                        }),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Total XP: @xp'.trParams({
+                          'xp': '${xpAward.value!.totalXp}',
+                        }),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ] else ...[
+                Text(
+                  'XP belum tersinkron.'.tr,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+              ],
+
+              // ===========================
               // STATUS LULUS
               // ===========================
               if (isPassed)
@@ -945,6 +1065,12 @@ class LatihanController extends GetxController {
         ),
 
         actions: [
+          if (!xpSaved.value)
+            TextButton(
+              onPressed: retryGamification,
+              child: Text('Sinkronkan XP'.tr),
+            ),
+
           // =============================
           // ULANGI
           // =============================
@@ -1023,6 +1149,11 @@ class LatihanController extends GetxController {
     resultSaved.value = false;
 
     progressSaved.value = false;
+
+    xpSaved.value = false;
+    xpAward.value = null;
+    xpError.value = '';
+    attemptId = _createAttemptId();
 
     selectedAnswer.value = '';
 

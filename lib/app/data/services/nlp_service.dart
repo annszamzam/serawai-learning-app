@@ -45,6 +45,7 @@ class NlpService {
     required String pantunId,
     required String questionId,
     required String userAnswer,
+    required String attemptId,
   }) async {
     try {
       // =================================
@@ -105,6 +106,7 @@ class NlpService {
               'pantunId': pantunId,
               'questionId': questionId,
               'userAnswer': userAnswer,
+              'attemptId': attemptId,
             }),
           )
           .timeout(

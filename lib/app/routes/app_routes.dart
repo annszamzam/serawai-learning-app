@@ -19,4 +19,6 @@ abstract class Routes {
   static const riwayatDetail = '/riwayat-detail';
 
   static const kategori = '/kategori';
+
+  static const leaderboard = '/leaderboard';
 }

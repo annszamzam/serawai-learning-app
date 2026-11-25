@@ -1,0 +1,15 @@
+Gamification Serawai Learning memakai backend Firebase Admin SDK.
+
+CLIENT FLUTTER TIDAK PERLU akses langsung ke:
+- users/{uid}/gamification/{doc}
+- users/{uid}/gamification_attempts/{doc}
+- users/{uid}/gamification_daily/{doc}
+- users/{uid}/gamification_pantun/{doc}
+- users/{uid}/xp_transactions/{doc}
+- leaderboards/{weekId}/entries/{uid}
+
+Jika Firestore Rules Anda saat ini tidak memiliki allow untuk path-path tersebut,
+maka akses client sudah DENY secara default. Pertahankan kondisi ini.
+
+Backend Firebase Admin tetap dapat mengaksesnya karena Admin SDK menggunakan
+server credentials dan tidak tunduk pada client Firestore Security Rules.

@@ -7,6 +7,9 @@ import '../modules/auth/views/register_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 
+import '../modules/gamification/bindings/leaderboard_binding.dart';
+import '../modules/gamification/views/leaderboard_view.dart';
+
 import '../modules/latihan/bindings/latihan_binding.dart';
 import '../modules/latihan/views/latihan_view.dart';
 
@@ -87,5 +90,12 @@ class AppPages {
       page: () => const KategoriView(),
       binding: KategoriBinding(),
     ),
+
+    GetPage(
+      name: Routes.leaderboard,
+      page: () => const LeaderboardView(),
+      binding: LeaderboardBinding(),
+    ),
+
   ];
 }
