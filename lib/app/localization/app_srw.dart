@@ -48,9 +48,6 @@ class AppSrw {
     'Arti Baso Indonesia': 'Arti Baso Indonesia',
     'Baso Indonesia': 'Baso Indonesia',
     'Ulangi': 'Ulangi',
-    'Lanjutkan': 'Lanjutka',
-    'Nilai minimal @score diperlukan untuk membuka pantun berikutnya.': 'Nilai paling kecik @score batan mbukau pantun berikutnyau.',
-    'Selesaikan seluruh pantun pada tingkat ini untuk membuka tingkat berikutnya.': 'Selesaika seluruh pantun di tingkat ni kudai batan mbukau tingkat berikutnyau.',
     'Lihat Terjemahan': 'Liat Terjemahan',
     'Lulus': 'Lulus',
     'LUM LULUS': 'LUM LULUS',
@@ -109,5 +106,10 @@ class AppSrw {
     'Total XP: @xp': 'Jumlah XP: @xp',
     'XP belum tersinkron.': 'XP lum tersinkron.',
     'Sinkronkan XP': 'Sinkronka XP',
+    'Jelajah Budaya Serawai': 'Jelajah Budaya Serawai',
+    'Kenali pantun, bedendang, tari, dan warisan budaya.': 'Kenali pantun, bedendang, tari, ngan warisan budaya.',
+    'Baca penjelasan dan tonton video budaya di aplikasi.': 'Bacau penjelasan ngan nonton video budaya dalam aplikasi.',
+    'Tautan sumber tidak dapat dibuka.': 'Tautan sumber lum pacak dibukau.',
+    'Video tidak dapat dibuka di YouTube.': 'Video lum pacak dibukau di YouTube.',
   };
 }

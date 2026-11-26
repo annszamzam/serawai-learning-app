@@ -52,6 +52,10 @@ class HomeController extends GetxController {
     await loadGamification();
   }
 
+  Future<void> openCulture() async {
+    await Get.toNamed(Routes.budaya);
+  }
+
   Future<void> logout() async {
     try {
       await _authService.logout();

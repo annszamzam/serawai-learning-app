@@ -21,4 +21,8 @@ abstract class Routes {
   static const kategori = '/kategori';
 
   static const leaderboard = '/leaderboard';
+
+  static const budaya = '/budaya';
+  static const budayaDetail = '/budaya-detail';
+  static const budayaVideo = '/budaya-video';
 }

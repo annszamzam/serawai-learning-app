@@ -54,6 +54,13 @@ class HomeView extends GetView<HomeController> {
                   const SizedBox(height: 16),
 
                   // =====================================
+                  // JELAJAH BUDAYA SERAWAI
+                  // =====================================
+                  _buildCultureCard(context),
+
+                  const SizedBox(height: 16),
+
+                  // =====================================
                   // RIWAYAT
                   // =====================================
                   _buildHistoryCard(context),
@@ -470,6 +477,101 @@ class HomeView extends GetView<HomeController> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+
+  // =====================================
+  // CULTURE EXPLORER
+  // =====================================
+
+  Widget _buildCultureCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Material(
+      color: colors.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: controller.openCulture,
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: colors.outlineVariant),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: colors.tertiaryContainer,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Icon(
+                      Icons.diversity_3_rounded,
+                      color: colors.onTertiaryContainer,
+                      size: 25,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Jelajah Budaya Serawai'.tr,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          'Kenali pantun, bedendang, tari, dan warisan budaya.'.tr,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: colors.onSurfaceVariant),
+                ],
+              ),
+              const SizedBox(height: 15),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  color: colors.primaryContainer.withValues(alpha: 0.55),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                  child: Row(
+                    children: [
+                      Icon(Icons.menu_book_rounded, size: 18, color: colors.primary),
+                      const SizedBox(width: 7),
+                      Expanded(
+                        child: Text(
+                          'Baca penjelasan dan tonton video budaya di aplikasi.'.tr,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onSurface,
+                          ),
+                        ),
+                      ),
+                      Icon(Icons.play_circle_fill_rounded, color: colors.primary),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -7,6 +7,11 @@ import '../modules/auth/views/register_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 
+import '../modules/budaya/data/budaya_content.dart';
+import '../modules/budaya/views/budaya_view.dart';
+import '../modules/budaya/views/budaya_detail_view.dart';
+import '../modules/budaya/views/budaya_video_view.dart';
+
 import '../modules/gamification/bindings/leaderboard_binding.dart';
 import '../modules/gamification/views/leaderboard_view.dart';
 
@@ -95,6 +100,23 @@ class AppPages {
       name: Routes.leaderboard,
       page: () => const LeaderboardView(),
       binding: LeaderboardBinding(),
+    ),
+
+    GetPage(
+      name: Routes.budaya,
+      page: () => const BudayaView(),
+    ),
+    GetPage(
+      name: Routes.budayaDetail,
+      page: () => BudayaDetailView(
+        article: Get.arguments as CultureArticle,
+      ),
+    ),
+    GetPage(
+      name: Routes.budayaVideo,
+      page: () => BudayaVideoView(
+        video: Get.arguments as CultureVideo,
+      ),
     ),
 
   ];

@@ -218,9 +218,6 @@ class AppId {
     'Bahasa Indonesia': 'Bahasa Indonesia',
     'Baso Indonesia': 'Bahasa Indonesia',
     'Ulangi': 'Ulangi',
-    'Lanjutkan': 'Lanjutkan',
-    'Nilai minimal @score diperlukan untuk membuka pantun berikutnya.': 'Nilai minimal @score diperlukan untuk membuka pantun berikutnya.',
-    'Selesaikan seluruh pantun pada tingkat ini untuk membuka tingkat berikutnya.': 'Selesaikan seluruh pantun pada tingkat ini untuk membuka tingkat berikutnya.',
     'Lihat Terjemahan': 'Lihat Terjemahan',
     'Lulus': 'Lulus',
     'Pantun ini telah diselesaikan.': 'Pantun ini telah diselesaikan.',
@@ -276,5 +273,10 @@ class AppId {
     'Total XP: @xp': 'Total XP: @xp',
     'XP belum tersinkron.': 'XP belum tersinkron.',
     'Sinkronkan XP': 'Sinkronkan XP',
+    'Jelajah Budaya Serawai': 'Jelajah Budaya Serawai',
+    'Kenali pantun, bedendang, tari, dan warisan budaya.': 'Kenali pantun, bedendang, tari, dan warisan budaya.',
+    'Baca penjelasan dan tonton video budaya di aplikasi.': 'Baca penjelasan dan tonton video budaya di aplikasi.',
+    'Tautan sumber tidak dapat dibuka.': 'Tautan sumber tidak dapat dibuka.',
+    'Video tidak dapat dibuka di YouTube.': 'Video tidak dapat dibuka di YouTube.',
   };
 }
