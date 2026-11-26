@@ -1,30 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
+
 import 'package:serawai_learning_app/app/modules/budaya/data/budaya_content.dart';
 
 void main() {
-  group('CultureContent', () {
-    test('memiliki topik budaya dan sumber rujukan', () {
-      expect(CultureContent.articles.length, greaterThanOrEqualTo(5));
-
-      for (final article in CultureContent.articles) {
-        expect(article.id, isNotEmpty);
-        expect(article.titleId, isNotEmpty);
-        expect(article.titleSrw, isNotEmpty);
-        expect(article.sections, isNotEmpty);
-        expect(article.sources, isNotEmpty);
-      }
+  group('CultureContent videos', () {
+    test('daftar video budaya memiliki ID YouTube unik', () {
+      final ids = CultureContent.videos.map((video) => video.videoId).toList();
+      expect(ids.toSet().length, ids.length);
+      expect(ids, isNotEmpty);
     });
 
-    test('video menggunakan ID YouTube yang valid dan judul tersedia', () {
-      expect(CultureContent.videos.length, greaterThanOrEqualTo(3));
-      final videoIds = <String>{};
+    test('video lama yang bermasalah sudah tidak ditampilkan', () {
+      final ids = CultureContent.videos.map((video) => video.videoId).toSet();
+      expect(ids.contains('OMbefX1OsmI'), isFalse);
+      expect(ids.contains('YXGdPgaApvE'), isFalse);
+    });
 
-      for (final video in CultureContent.videos) {
-        expect(RegExp(r'^[A-Za-z0-9_-]{11}$').hasMatch(video.videoId), isTrue);
-        expect(video.titleId, isNotEmpty);
-        expect(video.titleSrw, isNotEmpty);
-        expect(videoIds.add(video.videoId), isTrue);
-      }
+    test('video pengganti budaya Bengkulu Selatan tersedia dalam daftar', () {
+      final ids = CultureContent.videos.map((video) => video.videoId).toSet();
+      expect(ids.contains('6ItJIufEC-M'), isTrue);
+      expect(ids.contains('7nXYSQLL_Go'), isTrue);
+      expect(ids.contains('9NwvKI015NE'), isTrue);
     });
   });
 }

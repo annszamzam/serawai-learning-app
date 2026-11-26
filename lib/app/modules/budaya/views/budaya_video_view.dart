@@ -9,9 +9,12 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../../localization/language_controller.dart';
 import '../data/budaya_content.dart';
 
-/// Plays a YouTube video inside the Serawai Learning app using YouTube's
-/// official IFrame Player API. This page intentionally has no button that
-/// launches the YouTube app or an external browser for video playback.
+/// Memutar video YouTube langsung di aplikasi Serawai menggunakan IFrame API.
+///
+/// Video yang diketahui bermasalah sudah dikeluarkan dari daftar materi.
+/// Jika status video berubah di YouTube (dihapus/private/embed diblokir),
+/// halaman ini menangkap error player dan menawarkan video budaya berikutnya
+/// tanpa membuka aplikasi YouTube atau browser eksternal untuk playback.
 class BudayaVideoView extends StatefulWidget {
   const BudayaVideoView({super.key, required this.video});
 
@@ -27,6 +30,7 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
   @override
   void initState() {
     super.initState();
+
     _playerController = YoutubePlayerController.fromVideoId(
       videoId: widget.video.videoId,
       autoPlay: false,
@@ -54,10 +58,7 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Obx(() {
-          final isSerawai = languageController.languageCode.value == 'srw';
-          return Text(isSerawai ? 'Video Budaya Serawai' : 'Video Budaya Serawai');
-        }),
+        title: const Text('Video Budaya Serawai'),
       ),
       body: SafeArea(
         child: Center(
@@ -66,30 +67,39 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
               children: [
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final playerWidth = constraints.maxWidth;
-                    // YouTube requires an embedded player viewport of at least
-                    // 200 x 200 logical pixels. Keep 16:9 on normal screens,
-                    // but make the player slightly taller on narrow phones.
-                    final playerHeight = math.max(
-                      playerWidth * 9 / 16,
-                      200.0,
-                    ).toDouble();
+                YoutubeValueBuilder(
+                  controller: _playerController,
+                  builder: (context, value) {
+                    if (value.error != YoutubeError.none) {
+                      return _VideoUnavailableCard(
+                        error: value.error,
+                        onNextVideo: _openNextVideo,
+                      );
+                    }
 
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(18),
-                      child: SizedBox(
-                        width: playerWidth,
-                        height: playerHeight,
-                        child: ColoredBox(
-                          color: Colors.black,
-                          child: YoutubePlayer(
-                            controller: _playerController,
-                            aspectRatio: playerWidth / playerHeight,
+                    return LayoutBuilder(
+                      builder: (context, constraints) {
+                        final playerWidth = constraints.maxWidth;
+                        final playerHeight = math.max(
+                          playerWidth * 9 / 16,
+                          200.0,
+                        ).toDouble();
+
+                        return ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: SizedBox(
+                            width: playerWidth,
+                            height: playerHeight,
+                            child: ColoredBox(
+                              color: Colors.black,
+                              child: YoutubePlayer(
+                                controller: _playerController,
+                                aspectRatio: playerWidth / playerHeight,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     );
                   },
                 ),
@@ -103,17 +113,20 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.smartphone_rounded,
-                          color: colors.onPrimaryContainer),
+                      Icon(
+                        Icons.smartphone_rounded,
+                        color: colors.onPrimaryContainer,
+                      ),
                       const SizedBox(width: 9),
                       Expanded(
                         child: Obx(() {
                           final isSerawai =
                               languageController.languageCode.value == 'srw';
+
                           return Text(
                             isSerawai
-                                ? 'Video diputar langsung di aplikasi Serawai. Tekan tombol putar pada video untuk mulai.'
-                                : 'Video diputar langsung di aplikasi Serawai. Tekan tombol putar pada video untuk mulai.',
+                                ? 'Video diputar langsung di aplikasi Serawai. Video yang tidak tersedia akan dilewati.'
+                                : 'Video diputar langsung di aplikasi Serawai. Video yang tidak tersedia akan dilewati.',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall
@@ -129,7 +142,8 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
                 ),
                 const SizedBox(height: 18),
                 Obx(() {
-                  final isSerawai = languageController.languageCode.value == 'srw';
+                  final isSerawai =
+                      languageController.languageCode.value == 'srw';
                   final theme = Theme.of(context);
 
                   return Column(
@@ -148,6 +162,26 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
                           color: colors.onSurfaceVariant,
                           height: 1.55,
                         ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.verified_outlined,
+                            size: 17,
+                            color: colors.primary,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              widget.video.sourceLabel,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       if (widget.video.contextNote(isSerawai).isNotEmpty) ...[
                         const SizedBox(height: 12),
@@ -184,20 +218,12 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
                           onPressed: () => _openSource(widget.video.sourceUrl!),
                           icon: const Icon(Icons.menu_book_rounded, size: 18),
                           label: Text(
-                            isSerawai ? 'Bacau rujukan video' : 'Baca rujukan video',
+                            isSerawai
+                                ? 'Bacau rujukan materi'
+                                : 'Baca rujukan materi',
                           ),
                         ),
                       ],
-                      const SizedBox(height: 10),
-                      Text(
-                        isSerawai
-                            ? 'Jika video tidak dapat diputar, pemilik kanal mungkin membatasi pemutaran tertanam, atau video tidak tersedia. Coba video budaya lainnya.'
-                            : 'Jika video tidak dapat diputar, pemilik kanal mungkin membatasi pemutaran tertanam, atau video tidak tersedia. Coba video budaya lainnya.',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                          height: 1.45,
-                        ),
-                      ),
                     ],
                   );
                 }),
@@ -206,6 +232,28 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _openNextVideo() async {
+    final videos = CultureContent.videos;
+    final currentIndex = videos.indexWhere(
+      (item) => item.id == widget.video.id,
+    );
+
+    if (videos.length <= 1) {
+      return;
+    }
+
+    final nextIndex = currentIndex < 0
+        ? 0
+        : (currentIndex + 1) % videos.length;
+
+    final nextVideo = videos[nextIndex];
+
+    await Get.off(
+      () => BudayaVideoView(video: nextVideo),
+      transition: Transition.rightToLeft,
     );
   }
 
@@ -225,5 +273,74 @@ class _BudayaVideoViewState extends State<BudayaVideoView> {
         snackPosition: SnackPosition.BOTTOM,
       );
     }
+  }
+}
+
+class _VideoUnavailableCard extends StatelessWidget {
+  const _VideoUnavailableCard({
+    required this.error,
+    required this.onNextVideo,
+  });
+
+  final YoutubeError error;
+  final Future<void> Function() onNextVideo;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+
+    final message = switch (error) {
+      YoutubeError.videoNotFound =>
+        'Video sudah dihapus, dibuat privat, atau tidak lagi tersedia.',
+      YoutubeError.notEmbeddable =>
+        'Pemilik video tidak mengizinkan pemutaran tertanam di aplikasi.',
+      YoutubeError.html5Error =>
+        'Video tidak dapat diputar oleh pemutar pada perangkat ini.',
+      _ => 'Video ini tidak dapat diputar di dalam aplikasi.',
+    };
+
+    return Container(
+      constraints: const BoxConstraints(minHeight: 230),
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: colors.errorContainer,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.video_library_outlined,
+            size: 46,
+            color: colors.onErrorContainer,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Video tidak tersedia',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: colors.onErrorContainer,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colors.onErrorContainer,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () => onNextVideo(),
+            icon: const Icon(Icons.skip_next_rounded),
+            label: const Text('Putar video berikutnya'),
+          ),
+        ],
+      ),
+    );
   }
 }
