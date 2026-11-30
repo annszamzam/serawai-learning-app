@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../theme/serawai_theme.dart';
+import '../../../widgets/serawai_page_scaffold.dart';
+import '../../../widgets/serawai_section_card.dart';
 import '../controllers/materi_controller.dart';
 
 class MateriView extends GetView<MateriController> {
@@ -14,277 +18,184 @@ class MateriView extends GetView<MateriController> {
   bool get _useSerawaiTranslation =>
       _isSerawaiLanguage && _hasSerawaiTranslation;
 
-  List<String> get _activeTranslations => _useSerawaiTranslation
-      ? controller.pantun.terjemahanSerawai
-      : controller.pantun.terjemahan;
+  List<String> get _activeTranslations =>
+      _useSerawaiTranslation
+          ? controller.pantun.terjemahanSerawai
+          : controller.pantun.terjemahan;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    return SerawaiPageScaffold(
+      title: 'Pelajaghi Pantun'.tr,
+      onBack: Get.back,
+      child: Obx(() {
+        if (controller.errorMessage.value.isNotEmpty) {
+          return _buildError();
+        }
 
-    return Scaffold(
-      backgroundColor: colors.surface,
-
-      // =====================================
-      // APP BAR
-      // =====================================
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: colors.surface,
-        surfaceTintColor: Colors.transparent,
-        title: Text(
-          'Pelajaghi Pantun'.tr,
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
-      ),
-
-      // =====================================
-      // BODY
-      // =====================================
-      body: SafeArea(
-        top: false,
-        child: Obx(() {
-          if (controller.errorMessage.value.isNotEmpty) {
-            return _buildError(context);
-          }
-
-          return RefreshIndicator(
-            onRefresh: controller.refreshVocabulary,
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-              children: [
-                // =================================
-                // HEADER MATERI
-                // =================================
-                _buildHeader(context),
-
-                const SizedBox(height: 28),
-
-                // =================================
-                // PANTUN
-                // =================================
-                _buildSectionTitle(
-                  context: context,
-                  icon: Icons.auto_stories_outlined,
-                  title: 'Pantun Serawai'.tr,
-                ),
-
-                const SizedBox(height: 12),
-
-                _buildPantunCard(context),
-
-                const SizedBox(height: 28),
-
-                // =================================
-                // TERJEMAHAN
-                // =================================
-                _buildSectionTitle(
-                  context: context,
-                  icon: Icons.translate_rounded,
-                  title: _useSerawaiTranslation
-                      ? 'Arti Baso Serawai'.tr
-                      : 'Arti Baso Indonesia'.tr,
-                ),
-
-                const SizedBox(height: 12),
-
-                if (_isSerawaiLanguage && !_hasSerawaiTranslation)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(
-                      'Terjemahan Serawai belum tersedia. Saat ini ditampilkan terjemahan Bahasa Indonesia.'.tr,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-
-                _buildTranslationCard(context),
-
-                const SizedBox(height: 28),
-
-                // =================================
-                // KOSAKATA
-                // =================================
-                _buildSectionTitle(
-                  context: context,
-                  icon: Icons.menu_book_outlined,
-                  title: 'Kosakatau Serawai'.tr,
-                ),
-
-                const SizedBox(height: 12),
-
-                _buildVocabularySection(context),
-
-                const SizedBox(height: 30),
-
-                // =================================
-                // SELESAI
-                // =================================
-                SizedBox(
-                  height: 56,
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Get.back();
-                    },
-                    icon: const Icon(Icons.check_circle_outline_rounded),
-                    label: Text(
-                      'Udim Belajagh'.tr,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    style: FilledButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 26),
-
-                // =================================
-                // FOOTER
-                // =================================
-                _buildFooter(context),
-              ],
+        return RefreshIndicator(
+          color: SerawaiColors.blue,
+          onRefresh: controller.refreshVocabulary,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
             ),
-          );
-        }),
-      ),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 34),
+            children: [
+              _buildHero(),
+              const SizedBox(height: 22),
+
+              SerawaiSectionTitle(
+                icon: Icons.auto_stories_rounded,
+                title: 'Pantun Serawai'.tr,
+                subtitle:
+                    'Baca pantun asli dan perhatikan pola rimanya.'.tr,
+              ),
+              const SizedBox(height: 11),
+              _buildPantunCard(),
+
+              const SizedBox(height: 22),
+
+              SerawaiSectionTitle(
+                icon: Icons.translate_rounded,
+                title: _useSerawaiTranslation
+                    ? 'Arti Baso Serawai'.tr
+                    : 'Arti Baso Indonesia'.tr,
+                subtitle: 'Pahami makna setiap baris pantun.'.tr,
+              ),
+              const SizedBox(height: 11),
+
+              if (_isSerawaiLanguage &&
+                  !_hasSerawaiTranslation) ...[
+                _buildTranslationNotice(),
+                const SizedBox(height: 10),
+              ],
+
+              _buildTranslationCard(),
+
+              const SizedBox(height: 22),
+
+              SerawaiSectionTitle(
+                icon: Icons.menu_book_rounded,
+                title: 'Kosakatau Serawai'.tr,
+                subtitle:
+                    'Pelajari kosakata penting dari pantun ini.'.tr,
+              ),
+              const SizedBox(height: 11),
+              _buildVocabularySection(),
+
+              const SizedBox(height: 26),
+              _buildFinishButton(),
+              const SizedBox(height: 24),
+              _buildFooter(),
+            ],
+          ),
+        );
+      }),
     );
   }
 
-  // =====================================
-  // HEADER
-  // =====================================
-
-  Widget _buildHeader(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
+  Widget _buildHero() {
     return Container(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
       decoration: BoxDecoration(
-        color: colors.primaryContainer,
-        borderRadius: BorderRadius.circular(26),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF0E73D7),
+            Color(0xFF0755B8),
+            Color(0xFF063984),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(
+          color: SerawaiColors.gold,
+          width: 1.8,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: SerawaiColors.navy.withValues(alpha: 0.20),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          // =================================
-          // ICON + RIMA
-          // =================================
-          Row(
+          Positioned(
+            right: -15,
+            top: -18,
+            child: Icon(
+              Icons.auto_stories_rounded,
+              color: Colors.white.withValues(alpha: 0.10),
+              size: 120,
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Icon(
-                  Icons.auto_stories_rounded,
-                  size: 25,
-                  color: colors.primary,
-                ),
-              ),
-
-              const Spacer(),
-
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: colors.surface.withValues(alpha: 0.78),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.music_note_rounded,
-                      size: 16,
-                      color: colors.primary,
-                    ),
-
-                    const SizedBox(width: 5),
-
-                    Text(
-                      controller.pantun.polaRima,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: colors.primary,
+              Row(
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFFFFF3B8),
+                          Color(0xFFFFCF49),
+                        ],
                       ),
+                      borderRadius: BorderRadius.circular(17),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.75),
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.auto_stories_rounded,
+                      color: SerawaiColors.navy,
+                      size: 28,
+                    ),
+                  ),
+                  const Spacer(),
+                  SerawaiPill(
+                    icon: Icons.music_note_rounded,
+                    label: controller.pantun.polaRima,
+                    color: SerawaiColors.goldDark,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Text(
+                controller.pantun.judul,
+                style: GoogleFonts.breeSerif(
+                  color: Colors.white,
+                  fontSize: 28,
+                  height: 1.04,
+                  shadows: const [
+                    Shadow(
+                      color: Color(0x66001A52),
+                      blurRadius: 4,
+                      offset: Offset(0, 2),
                     ),
                   ],
                 ),
               ),
-            ],
-          ),
-
-          const SizedBox(height: 22),
-
-          // =================================
-          // TITLE
-          // =================================
-          Text(
-            controller.pantun.judul,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w900,
-              height: 1.2,
-              color: colors.onPrimaryContainer,
-            ),
-          ),
-
-          const SizedBox(height: 12),
-
-          // =================================
-          // META
-          // =================================
-          Row(
-            children: [
-              Icon(
-                Icons.category_outlined,
-                size: 16,
-                color: colors.onPrimaryContainer.withValues(alpha: 0.75),
-              ),
-
-              const SizedBox(width: 6),
-
-              Expanded(
-                child: Text(
-                  controller.pantun.kategori,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.onPrimaryContainer.withValues(alpha: 0.82),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  SerawaiPill(
+                    icon: Icons.category_rounded,
+                    label: controller.pantun.kategori,
                   ),
-                ),
-              ),
-
-              const SizedBox(width: 12),
-
-              Icon(
-                Icons.stairs_outlined,
-                size: 16,
-                color: colors.onPrimaryContainer.withValues(alpha: 0.75),
-              ),
-
-              const SizedBox(width: 5),
-
-              Text(
-                controller.pantun.level,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: colors.onPrimaryContainer.withValues(alpha: 0.82),
-                ),
+                  SerawaiPill(
+                    icon: Icons.stairs_rounded,
+                    label: controller.pantun.level,
+                  ),
+                ],
               ),
             ],
           ),
@@ -293,215 +204,178 @@ class MateriView extends GetView<MateriController> {
     );
   }
 
-  // =====================================
-  // SECTION TITLE
-  // =====================================
+  Widget _buildPantunCard() {
+    return SerawaiCulturalCard(
+      child: Column(
+        children: List.generate(
+          controller.pantun.baris.length,
+          (index) {
+            final line = controller.pantun.baris[index];
 
-  Widget _buildSectionTitle({
-    required BuildContext context,
-    required IconData icon,
-    required String title,
-  }) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return Row(
-      children: [
-        Icon(icon, size: 21, color: colors.primary),
-
-        const SizedBox(width: 8),
-
-        Expanded(
-          child: Text(
-            title,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
-          ),
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: index == controller.pantun.baris.length - 1
+                    ? 0
+                    : 13,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _NumberBadge(
+                    number: index + 1,
+                    color: SerawaiColors.blue,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      line,
+                      style: GoogleFonts.nunito(
+                        color: SerawaiColors.navy,
+                        fontSize: 17,
+                        height: 1.52,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
-      ],
+      ),
     );
   }
 
-  // =====================================
-  // PANTUN
-  // =====================================
-
-  Widget _buildPantunCard(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
+  Widget _buildTranslationNotice() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colors.outlineVariant),
+        color: SerawaiColors.goldSoft.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: SerawaiColors.gold),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: List.generate(controller.pantun.baris.length, (index) {
-          final line = controller.pantun.baris[index];
-
-          return Padding(
-            padding: EdgeInsets.only(
-              bottom: index == controller.pantun.baris.length - 1 ? 0 : 12,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: colors.primaryContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '${index + 1}',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: colors.onPrimaryContainer,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(width: 11),
-
-                Expanded(
-                  child: Text(
-                    line,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontSize: 17,
-                      height: 1.55,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
-    );
-  }
-
-  // =====================================
-  // TRANSLATION
-  // =====================================
-
-  Widget _buildTranslationCard(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: List.generate(_activeTranslations.length, (index) {
-          final translation = _activeTranslations[index];
-
-          return Padding(
-            padding: EdgeInsets.only(
-              bottom: index == _activeTranslations.length - 1 ? 0 : 12,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: colors.secondaryContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '${index + 1}',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: colors.onSecondaryContainer,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(width: 11),
-
-                Expanded(
-                  child: Text(
-                    translation,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 16,
-                      height: 1.55,
-                      color: colors.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
-    );
-  }
-
-  // =====================================
-  // VOCABULARY SECTION
-  // =====================================
-
-  Widget _buildVocabularySection(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    if (controller.isLoading.value) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 28),
-        child: Column(
-          children: [
-            const CircularProgressIndicator(),
-
-            const SizedBox(height: 13),
-
-            Text(
-              'Ngambik kosakatau...'.tr,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.info_outline_rounded,
+            color: SerawaiColors.goldDark,
+            size: 22,
+          ),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              'Terjemahan Serawai belum tersedia. Saat ini ditampilkan terjemahan Bahasa Indonesia.'
+                  .tr,
+              style: GoogleFonts.nunito(
+                color: SerawaiColors.navy,
+                fontSize: 12.5,
+                height: 1.35,
+                fontWeight: FontWeight.w700,
               ),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTranslationCard() {
+    return SerawaiCulturalCard(
+      borderColor: const Color(0xFF8E7AE7),
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Colors.white.withValues(alpha: 0.98),
+          SerawaiColors.purpleSoft.withValues(alpha: 0.68),
+        ],
+      ),
+      child: Column(
+        children: List.generate(
+          _activeTranslations.length,
+          (index) {
+            final translation = _activeTranslations[index];
+
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom:
+                    index == _activeTranslations.length - 1 ? 0 : 13,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _NumberBadge(
+                    number: index + 1,
+                    color: SerawaiColors.purple,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      translation,
+                      style: GoogleFonts.nunito(
+                        color: SerawaiColors.navy,
+                        fontSize: 16,
+                        height: 1.50,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVocabularySection() {
+    if (controller.isLoading.value) {
+      return SerawaiCulturalCard(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          child: Column(
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(height: 12),
+              Text(
+                'Ngambik kosakatau...'.tr,
+                style: GoogleFonts.nunito(
+                  color: SerawaiColors.textMuted,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
 
     if (controller.vocabularyList.isEmpty) {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
-        decoration: BoxDecoration(
-          color: colors.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: colors.outlineVariant),
-        ),
+      return SerawaiCulturalCard(
         child: Column(
           children: [
-            Icon(
-              Icons.menu_book_outlined,
-              size: 30,
-              color: colors.onSurfaceVariant,
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: SerawaiColors.blueSoft,
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: const Icon(
+                Icons.menu_book_rounded,
+                color: SerawaiColors.blue,
+                size: 28,
+              ),
             ),
-
-            const SizedBox(height: 10),
-
+            const SizedBox(height: 12),
             Text(
               'Lum adau kosakatau batan pantun ni.'.tr,
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
+              style: GoogleFonts.nunito(
+                color: SerawaiColors.textMuted,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -509,101 +383,101 @@ class MateriView extends GetView<MateriController> {
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colors.outlineVariant),
-      ),
+    return SerawaiCulturalCard(
+      padding: EdgeInsets.zero,
       child: Column(
-        children: List.generate(controller.vocabularyList.length, (index) {
-          final vocabulary = controller.vocabularyList[index];
+        children: List.generate(
+          controller.vocabularyList.length,
+          (index) {
+            final vocabulary = controller.vocabularyList[index];
+            final isLast =
+                index == controller.vocabularyList.length - 1;
 
-          final isLast = index == controller.vocabularyList.length - 1;
-
-          return Column(
-            children: [
-              _buildVocabularyItem(
-                context: context,
-                serawai: vocabulary.serawai,
-                indonesia: vocabulary.indonesia,
-                keterangan: vocabulary.keterangan,
-              ),
-
-              if (!isLast)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  child: Divider(height: 1, color: colors.outlineVariant),
+            return Column(
+              children: [
+                _buildVocabularyItem(
+                  serawai: vocabulary.serawai,
+                  indonesia: vocabulary.indonesia,
+                  keterangan: vocabulary.keterangan,
                 ),
-            ],
-          );
-        }),
+                if (!isLast)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 18),
+                    child: Divider(),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
 
-  // =====================================
-  // VOCABULARY ITEM
-  // =====================================
-
   Widget _buildVocabularyItem({
-    required BuildContext context,
     required String serawai,
     required String indonesia,
     required String keterangan,
   }) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 17,
+        vertical: 15,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color: colors.primaryContainer,
-              borderRadius: BorderRadius.circular(12),
+              gradient: const LinearGradient(
+                colors: [
+                  Color(0xFFE8F4FF),
+                  Color(0xFFD8EBFF),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: SerawaiColors.blue.withValues(alpha: 0.25),
+              ),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.translate_rounded,
-              size: 19,
-              color: colors.onPrimaryContainer,
+              color: SerawaiColors.blue,
+              size: 21,
             ),
           ),
-
-          const SizedBox(width: 13),
-
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   serawai,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: GoogleFonts.nunito(
+                    color: SerawaiColors.navy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
-
-                const SizedBox(height: 4),
-
+                const SizedBox(height: 3),
                 Text(
                   indonesia,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
+                  style: GoogleFonts.nunito(
+                    color: SerawaiColors.blueDark,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-
                 if (keterangan.trim().isNotEmpty) ...[
                   const SizedBox(height: 6),
-
                   Text(
                     keterangan,
-                    style: theme.textTheme.bodySmall?.copyWith(
+                    style: GoogleFonts.nunito(
+                      color: SerawaiColors.textMuted,
+                      fontSize: 12.5,
                       height: 1.4,
-                      color: colors.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
@@ -615,87 +489,179 @@ class MateriView extends GetView<MateriController> {
     );
   }
 
-  // =====================================
-  // FOOTER
-  // =====================================
+  Widget _buildFinishButton() {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: SerawaiColors.blue.withValues(alpha: 0.25),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: FilledButton.icon(
+        onPressed: Get.back,
+        icon: const Icon(Icons.check_circle_rounded),
+        label: Text(
+          'Udim Belajagh'.tr,
+          style: GoogleFonts.nunito(
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        style: FilledButton.styleFrom(
+          backgroundColor: SerawaiColors.blue,
+          foregroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+      ),
+    );
+  }
 
-  Widget _buildFooter(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
+  Widget _buildFooter() {
     return Column(
       children: [
-        Icon(Icons.auto_stories_outlined, size: 20, color: colors.primary),
-
-        const SizedBox(height: 7),
-
+        Row(
+          children: [
+            Expanded(
+              child: Container(
+                height: 2,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      Colors.transparent,
+                      SerawaiColors.gold,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              child: Icon(
+                Icons.auto_stories_rounded,
+                color: SerawaiColors.blue,
+                size: 28,
+              ),
+            ),
+            Expanded(
+              child: Container(
+                height: 2,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      SerawaiColors.gold,
+                      Colors.transparent,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
         Text(
           'Pantun Serawai • Bengkulu Selatan'.tr,
           textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: colors.onSurfaceVariant,
-            fontWeight: FontWeight.w500,
+          style: GoogleFonts.nunito(
+            color: SerawaiColors.navy,
+            fontSize: 13.5,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ],
     );
   }
 
-  // =====================================
-  // ERROR
-  // =====================================
-
-  Widget _buildError(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
+  Widget _buildError() {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 58,
-              height: 58,
-              decoration: BoxDecoration(
-                color: colors.errorContainer,
-                borderRadius: BorderRadius.circular(18),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: SerawaiCulturalCard(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 62,
+                height: 62,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFE8E6),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Icon(
+                  Icons.error_outline_rounded,
+                  color: SerawaiColors.danger,
+                  size: 32,
+                ),
               ),
-              child: Icon(
-                Icons.error_outline_rounded,
-                color: colors.onErrorContainer,
+              const SizedBox(height: 16),
+              Text(
+                'Materi lum pacak dibukau'.tr,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.breeSerif(
+                  color: SerawaiColors.navy,
+                  fontSize: 24,
+                ),
               ),
-            ),
-
-            const SizedBox(height: 18),
-
-            Text(
-              'Materi lum pacak dibukau'.tr,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
+              const SizedBox(height: 8),
+              Text(
+                controller.errorMessage.value.tr,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.nunito(
+                  color: SerawaiColors.textMuted,
+                  height: 1.45,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-
-            const SizedBox(height: 8),
-
-            Text(
-              controller.errorMessage.value.tr,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
+              const SizedBox(height: 18),
+              FilledButton.icon(
+                onPressed: controller.loadVocabulary,
+                icon: const Icon(Icons.refresh_rounded),
+                label: Text('Cubau Lagi'.tr),
               ),
-            ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
-            const SizedBox(height: 22),
+class _NumberBadge extends StatelessWidget {
+  const _NumberBadge({
+    required this.number,
+    required this.color,
+  });
 
-            FilledButton.icon(
-              onPressed: controller.loadVocabulary,
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text('Cubau Lagi'.tr),
-            ),
-          ],
+  final int number;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 29,
+      height: 29,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(
+          color: color.withValues(alpha: 0.32),
+        ),
+      ),
+      child: Text(
+        '$number',
+        style: GoogleFonts.nunito(
+          color: color,
+          fontSize: 12,
+          fontWeight: FontWeight.w900,
         ),
       ),
     );
