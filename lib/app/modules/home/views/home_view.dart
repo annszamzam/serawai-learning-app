@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../localization/language_controller.dart';
 import '../../../routes/app_routes.dart';
 import '../../../widgets/serawai_bottom_nav.dart';
+import '../../../widgets/animated_profile_avatar.dart';
 import '../controllers/home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -19,7 +20,7 @@ class HomeView extends GetView<HomeController> {
       body: SafeArea(
         child: RefreshIndicator(
           color: _HomeColors.blue,
-          onRefresh: controller.loadGamification,
+          onRefresh: controller.refreshHome,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final inset = constraints.maxWidth < 380 ? 14.0 : 20.0;
@@ -39,8 +40,6 @@ class HomeView extends GetView<HomeController> {
                         _buildGreeting(),
                         const SizedBox(height: 16),
                         _buildLearningBanner(),
-                        const SizedBox(height: 24),
-                        _buildGamification(),
                         const SizedBox(height: 24),
                         _buildMenu(),
                         const SizedBox(height: 16),
@@ -62,20 +61,15 @@ class HomeView extends GetView<HomeController> {
   Widget _buildHeader() {
     return Row(
       children: [
-        Container(
-          width: 50,
-          height: 50,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFFE8E1FF), Color(0xFFC4B4FF)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: const CustomPaint(painter: _LearnerPainter(avatar: true)),
-        ),
+        Obx(() {
+          final avatarController = ProfileAvatarController.ensure();
+          return AnimatedProfileAvatar(
+            style: avatarController.selectedStyle,
+            size: 50,
+            borderRadius: 18,
+            animate: true,
+          );
+        }),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
@@ -189,83 +183,6 @@ class HomeView extends GetView<HomeController> {
         ],
       ),
     );
-  }
-
-  Widget _buildGamification() {
-    return Obx(() {
-      final data = controller.gamification.value;
-      final loading = controller.isLoadingGamification.value;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _SectionTitle(
-            icon: Icons.emoji_events_rounded,
-            iconColor: const Color(0xFFE5A400),
-            title: 'Poin Belajar'.tr,
-          ),
-          const SizedBox(height: 12),
-          if (loading && data == null)
-            const SizedBox(
-              height: 112,
-              child: Center(child: CircularProgressIndicator(color: _HomeColors.blue)),
-            )
-          else if (data == null)
-            _WhiteAction(
-              icon: Icons.refresh_rounded,
-              accent: _HomeColors.blue,
-              title: 'Gagal memuat data gamifikasi. Ketuk untuk mencoba lagi.'.tr,
-              onTap: controller.loadGamification,
-            )
-          else ...[
-            // Only real values supplied by the existing HomeController.
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _StatTile(
-                    icon: Icons.workspace_premium_rounded,
-                    accent: const Color(0xFF29983C),
-                    background: const Color(0xFFE1F5E5),
-                    value: '${data.totalXp}',
-                    label: 'Total XP'.tr,
-                    onTap: controller.openLeaderboard,
-                  ),
-                ),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: _StatTile(
-                    icon: Icons.local_fire_department_rounded,
-                    accent: const Color(0xFFD97808),
-                    background: const Color(0xFFFFF0D6),
-                    value: '${data.currentStreak}',
-                    label: 'Streak Hari'.tr,
-                    onTap: controller.openLeaderboard,
-                  ),
-                ),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: _StatTile(
-                    icon: Icons.leaderboard_rounded,
-                    accent: const Color(0xFF7650E9),
-                    background: const Color(0xFFECE7FF),
-                    value: data.weeklyRank > 0 ? '#${data.weeklyRank}' : '—',
-                    label: 'Mingguan'.tr,
-                    onTap: controller.openLeaderboard,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            _WhiteAction(
-              icon: Icons.emoji_events_rounded,
-              accent: const Color(0xFFC88700),
-              title: 'Ketuk untuk melihat papan peringkat'.tr,
-              onTap: controller.openLeaderboard,
-            ),
-          ],
-        ],
-      );
-    });
   }
 
   Widget _buildMenu() {
@@ -407,44 +324,6 @@ class _GradientSurface extends StatelessWidget {
       ),
     );
   }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.icon, required this.accent, required this.background,
-    required this.value, required this.label, required this.onTap});
-  final IconData icon;
-  final Color accent, background;
-  final String value, label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Material(
-        color: background,
-        borderRadius: BorderRadius.circular(21),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(6, 13, 6, 12),
-            child: Column(
-              children: [
-                Icon(icon, size: 29, color: accent),
-                const SizedBox(height: 7),
-                SizedBox(
-                  width: double.infinity,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(value, style: _type(27, weight: FontWeight.w700)),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(label, textAlign: TextAlign.center,
-                    style: _type(12, color: _HomeColors.ink)),
-              ],
-            ),
-          ),
-        ),
-      );
 }
 
 class _LessonCard extends StatelessWidget {
@@ -714,22 +593,19 @@ class _SparklePainter extends CustomPainter {
 
 // A small cartoon learner drawn with Flutter Canvas; shared by the header and hero.
 class _LearnerPainter extends CustomPainter {
-  const _LearnerPainter({this.avatar = false});
-  final bool avatar;
+  const _LearnerPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
-    final scale = avatar
-        ? size.width / 105
-        : (size.width / 160).clamp(0.0, size.height / 190).toDouble();
-    if (avatar) {
-      canvas.translate(-28 * scale, -23 * scale);
-    } else {
-      canvas.translate((size.width - 160 * scale) / 2, (size.height - 190 * scale) / 2);
-    }
+    final scale =
+        (size.width / 160).clamp(0.0, size.height / 190).toDouble();
+    canvas.translate(
+      (size.width - 160 * scale) / 2,
+      (size.height - 190 * scale) / 2,
+    );
     canvas.scale(scale);
     final p = Paint()..isAntiAlias = true;
     void oval(double l, double t, double w, double h, Color c) {
@@ -797,5 +673,5 @@ class _LearnerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _LearnerPainter oldDelegate) => oldDelegate.avatar != avatar;
+  bool shouldRepaint(covariant _LearnerPainter oldDelegate) => false;
 }
