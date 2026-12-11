@@ -11,7 +11,6 @@ import '../modules/budaya/data/budaya_content.dart';
 import '../modules/budaya/views/budaya_view.dart';
 import '../modules/budaya/views/budaya_detail_view.dart';
 import '../modules/budaya/views/budaya_video_view.dart';
-
 import '../modules/gamification/bindings/leaderboard_binding.dart';
 import '../modules/gamification/views/leaderboard_view.dart';
 
@@ -23,7 +22,6 @@ import '../modules/materi/views/materi_view.dart';
 
 import '../modules/kategori/bindings/kategori_binding.dart';
 import '../modules/kategori/views/kategori_view.dart';
-
 import '../modules/riwayat/bindings/riwayat_binding.dart';
 import '../modules/riwayat/views/riwayat_detail_view.dart';
 import '../modules/riwayat/views/riwayat_view.dart';
@@ -31,6 +29,8 @@ import '../modules/riwayat/views/riwayat_view.dart';
 import '../modules/pantun/bindings/pantun_binding.dart';
 import '../modules/pantun/views/pantun_detail_view.dart';
 import '../modules/pantun/views/pantun_view.dart';
+
+import '../modules/profile/views/profile_view.dart';
 
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
@@ -58,7 +58,6 @@ class AppPages {
       page: () => const RegisterView(),
       binding: AuthBinding(),
     ),
-
     GetPage(
       name: Routes.home,
       page: () => const HomeView(),
@@ -71,8 +70,10 @@ class AppPages {
       binding: PantunBinding(),
     ),
 
-    GetPage(name: Routes.pantunDetail, page: () => const PantunDetailView()),
-
+    GetPage(
+      name: Routes.pantunDetail,
+      page: () => const PantunDetailView(),
+    ),
     GetPage(
       name: Routes.latihan,
       page: () => const LatihanView(),
@@ -88,8 +89,10 @@ class AppPages {
       page: () => const RiwayatView(),
       binding: RiwayatBinding(),
     ),
-
-    GetPage(name: Routes.riwayatDetail, page: () => const RiwayatDetailView()),
+    GetPage(
+      name: Routes.riwayatDetail,
+      page: () => const RiwayatDetailView(),
+    ),
     GetPage(
       name: Routes.kategori,
       page: () => const KategoriView(),
@@ -101,7 +104,6 @@ class AppPages {
       page: () => const LeaderboardView(),
       binding: LeaderboardBinding(),
     ),
-
     GetPage(
       name: Routes.budaya,
       page: () => const BudayaView(),
@@ -119,5 +121,9 @@ class AppPages {
       ),
     ),
 
+    GetPage(
+      name: Routes.profile,
+      page: () => const ProfileView(),
+    ),
   ];
 }

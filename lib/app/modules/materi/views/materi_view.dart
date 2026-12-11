@@ -514,7 +514,7 @@ class MateriView extends GetView<MateriController> {
         style: FilledButton.styleFrom(
           backgroundColor: SerawaiColors.blue,
           foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(56),
+          minimumSize: const Size(64, 56),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),

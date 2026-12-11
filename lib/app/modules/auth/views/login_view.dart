@@ -351,6 +351,7 @@ class LoginView extends GetView<AuthController> {
             final loading = controller.isLoading.value;
 
             return SizedBox(
+              width: double.infinity,
               height: 56,
               child: FilledButton.icon(
                 onPressed: loading
@@ -521,7 +522,8 @@ class LoginView extends GetView<AuthController> {
 
           FilledButton.tonal(
             onPressed: () {
-              Get.toNamed(Routes.register);
+              FocusScope.of(context).unfocus();
+              Get.offNamed(Routes.register);
             },
             child: Text('Daftar'.tr),
           ),
@@ -576,4 +578,5 @@ class LoginView extends GetView<AuthController> {
       ],
     );
   }
+
 }
